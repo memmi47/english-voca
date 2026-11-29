@@ -15,7 +15,10 @@ export const BAT = { cap: 40, min: 20, max: 80, test: 25, up: 0.9, down: 0.7, st
 //   batRest: never two bats in a row (batRested). On since 2026-11-29 (user): alone it let the backlog grow for a child who
 //            skips the monster, so tile runs carry up to 30 reviews (tileDueMax 20 -> 30) while the monster is brought onto the
 //            map and offered at the end of a run. Lower tileDueMax again once the children play the monster.
-export const RULES = { tileDue: 8, tileDueMax: 30, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0, batRest: true };
+//   dueDaily: reviews in a day after which tile runs carry no more due cards and the overdue (debt) bat stays away (0 = off)
+//   tileDueNew: due cards in a tile run at most this many times its new words (0 = off)
+//   batDebtDaily: bats called by overdue reviews (not by a full gauge) at most this many a day (0 = no limit)
+export const RULES = { tileDue: 8, tileDueMax: 30, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0, batRest: true, dueDaily: 0, tileDueNew: 0, batDebtDaily: 0 };
 // Tile triage (docs/LEARNING_VALUE_SPEC.md 2.3, 2.4; card T-003). on: false = every new word is asked one card at a time, as before.
 //   spotFrom: this many passed words get two spot checks (fewer: one)   sample: cards per bunch check   auditDays: when a bunch is checked
 //   splitDays: a bunch with a miss: the other words get their first check this many days later   auditsPerRun: bunches checked in one run
@@ -77,6 +80,17 @@ export const waitingCount = (state, today) => Object.values(state.words).filter(
 export function overdueCount(state, today) { const edge = RULES.batGrace ? addDays(today, -RULES.batGrace) : today; return Object.values(state.words).filter((r) => waiting(r, today) && r.due < edge).length; }
 export const ripeCount = (state) => Object.values(state.words).filter(SEEN_OK).length;
 export const tileDue = (backlog) => Math.max(RULES.tileDue, Math.min(RULES.tileDueMax, Math.ceil(backlog * RULES.tileDueShare)));
+// Words scored today that were met before today: what the child has already reviewed today (bat, monster, tile dues, checks).
+export const reviewedToday = (state, today) => Object.values(state.words).filter((r) => r && r.lastDay === today && r.firstDay && r.firstDay !== today).length;
+export const batsToday = (state, today) => (state.runs || []).filter((r) => r && r.day === today && r.tag === 'bat').length;
+export const dueSpent = (state, today) => RULES.dueDaily > 0 && reviewedToday(state, today) >= RULES.dueDaily;
+// Due cards for a tile run: by the backlog (tileDue), at most tileDueNew x its new words, and none once the day's reviews are spent.
+export function tileDueFor(state, today, backlog, newCount) {
+  let n = tileDue(backlog);
+  if (RULES.tileDueNew > 0) n = Math.min(n, Math.max(2, Math.ceil(newCount * RULES.tileDueNew)));
+  if (RULES.dueDaily > 0) n = Math.min(n, Math.max(0, RULES.dueDaily - reviewedToday(state, today)));
+  return n;
+}
 // What a bat test would ask: overdue reviews (oldest first), then words met since the last test. Capped at BAT.test.
 export function batPool(state, today, rng = null) {
   const m = ensureMap(state);
@@ -98,7 +112,7 @@ export function batRested(state) {
 export function batState(state, today) {
   const m = ensureMap(state); const pool = batPool(state, today); const has = pool.due.length + pool.fresh.length > 0;
   const overdue = overdueCount(state, today); const limit = RULES.batOverdue > 0 ? Math.round(RULES.batOverdue * (RULES.batDebtFixed ? BAT.cap : m.bat.cap)) : 0;
-  const byDebt = limit > 0 && overdue >= limit; const rested = RULES.batRest && batRested(state);
+  const byDebt = limit > 0 && overdue >= limit && !dueSpent(state, today) && !(RULES.batDebtDaily > 0 && batsToday(state, today) >= RULES.batDebtDaily); const rested = RULES.batRest && batRested(state);
   const shown = Math.min(m.bat.cap, Math.max(m.bat.fill, limit > 0 ? Math.floor(overdue / limit * m.bat.cap) : 0));
   return { fill: shown, raw: m.bat.fill, cap: m.bat.cap, overdue, limit, byDebt, rested, full: has && !rested && (m.bat.fill >= m.bat.cap || byDebt) };
 }

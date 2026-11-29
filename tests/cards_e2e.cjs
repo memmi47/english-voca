@@ -1130,8 +1130,11 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     JSON.stringify({effortStart,effortAfter}));
   await shop.reload(); await shop.waitForSelector('.profiles'); await shop.click('[data-act=pick][data-id=daughter]'); await shop.waitForSelector('#rider');
   const shopKept=await shop.evaluate(()=>!!document.querySelector('#rider use[href="#c023-carry-hourglass-back-0"]'));
+  const mapStars=await shop.evaluate(()=>{const c=document.querySelector('.maphud .stars-chip');return {text:c.textContent.trim(),title:c.title};});
+  ok('stars: the map shows the stars that can still be spent first (14,500 after buying), the total collected only in its title',
+    mapStars.text==='14,500'&&/지금까지 모은 별 21,000/.test(mapStars.title)&&/별 \d+개 더 모으면 선물|선물을 모두 열었어요/.test(await shop.textContent('.gift-chip small')), JSON.stringify(mapStars));
   ok('C023: a met goal shows the 왕짐 for sale, unmet ones show their goal; a second tap buys it, the star total stays, the next one costs 3x, words untouched, kept after reload',
-    shopStart.goose&&shopStart.hourglass&&shopStart.letter&&/모은 별 ★ 21,000 · 쓸 수 있는 별 ★ 21,000/.test(shopStart.head)&&notYet&&
+    shopStart.goose&&shopStart.hourglass&&shopStart.letter&&/쓸 수 있는 별 ★ 21,000 \(지금까지 모은 별 21,000개\)/.test(shopStart.head)&&notYet&&
     shopAfter.stars===21000&&shopAfter.bought?.['w-hourglass']?.price===5000&&shopAfter.words===shopWords&&shopAfter.wearing==='w-hourglass'&&
     /쓸 수 있는 별 ★ 16,000/.test(shopAfter.head)&&/15,000/.test(shopAfter.next)&&shopAfter.rider&&shopKept,
     JSON.stringify({shopStart,notYet,shopAfter:{...shopAfter,words:undefined},shopKept}));
@@ -1333,7 +1336,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
       const locked=buttons.filter(b=>b.disabled);
       const artIds=buttons.every(b=>b.dataset.slot===slot&&(b.dataset.id.startsWith('c023-')?b.querySelector('use').getAttribute('href').startsWith(`#c023-${slot}-`):b.querySelector('use').getAttribute('href').startsWith(slot==='pet'?'#c023-carry-':`#c016-${slot}-`)));   // C-023: the pet slot holds 왕짐; effort hats and coats
       const starNames=starred.length===legacy.length&&legacy.every(([id,name,stars])=>starred.some(b=>b.dataset.id===id&&
-        b.querySelector('b').textContent===name&&(!b.disabled||b.querySelector('small').textContent===`★ ${stars}에 열려요`)));
+        b.querySelector('b').textContent===name&&(!b.disabled||b.querySelector('small').textContent===`별 ${stars}개 모으면 열려요`)));
       const silhouettes=locked.length>0&&locked.every(b=>{
         const drawing=b.querySelector('svg.gear-art'), use=drawing?.querySelector('use');
         if(!use) return false;

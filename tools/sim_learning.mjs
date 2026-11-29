@@ -15,7 +15,7 @@
 //   "know" anyway with probability `falseClaim`, and on a 3-choice card guesses with probability `guess`.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Run, newState, CFG, mulberry32, addDays, shuffle, gradeOf } from '../cards/js/deck.js';
-import { ensureMap, settleRun, batPool, batState, dueCount, overdueCount, tileDue, BAT, RULES, MONSTER_AT } from '../cards/js/map.js';
+import { ensureMap, settleRun, batPool, batState, dueCount, overdueCount, tileDueFor, BAT, RULES, MONSTER_AT } from '../cards/js/map.js';
 const CASTLE_CARDS = 12, CASTLE_PASS = 0.8;            // world castle (cards/js/world.js CASTLE)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,10 +54,11 @@ export const CHILD = {
   bull: { known: { P1: 0.75, P2: 0.45, P3: 0.25 }, sight: 0.95, S0: 9.5, growth: 2.8, failKeep: 0.6, pShort: 0.96, slip: 0.98, falseClaim: 0.05, guess: 0.6, sec: 0.80, minutes: 20, days: 6, skip: 0.03, loadN: 10, loadK: 0.25 },
 };
 const T = { judge: 3.5, check: 5.5, ok: 0.9, miss: 3.0, run: 20 };       // seconds: card kinds, reveal after a right / wrong answer, per-run overhead
-export const OLD_RULES = { tileDue: 8, tileDueMax: 8, tileDueShare: 0, monsterPerDay: 1, batOverdue: 0, batDebtFixed: false, batGrace: 0 };   // the rules before this study
+export const OLD_RULES = { tileDue: 8, tileDueMax: 8, tileDueShare: 0, monsterPerDay: 1, batOverdue: 0, batDebtFixed: false, batGrace: 0, batRest: false, dueDaily: 0, tileDueNew: 0, batDebtDaily: 0 };   // the rules before this study
 const GAME_RULES = { ...RULES };                             // what cards/js/map.js ships with
 
 // One simulated child over `weeks`. opt: { child, seed, weeks, tileSize, pMonster, lapse, dueOrder, rules, bat, contCards, contPass, castlePass }
+//   trip: { at, days }   the child does not play from day `at` for `days` days (result.after: the first 3 days back)
 // Options of docs/LEARNING_VALUE_SPEC.md (all off by default, so the older scenario sets are unchanged):
 //   real: true        play the real worlds (4,489 cards; function words left out)
 //   gradient: { P1: [hi, lo], ... }   chance to know a word beforehand falls from hi to lo across the worlds of a band
@@ -130,7 +131,7 @@ export function simulate(words, opt) {
   for (let d = 0; d < weeks * 7; d++) {
     const today = addDays(START, d); const dayRec = { d, played: false, due: dueCount(state, today), overdue: overdueCount(state, today), cards: 0, fresh: 0, reviews: 0, sec: 0 };
     newToday = 0;
-    if (d % 7 < C.days && rng() >= C.skip) {
+    if (d % 7 < C.days && rng() >= C.skip && !(opt.trip && d >= opt.trip.at && d < opt.trip.at + opt.trip.days)) {
       dayRec.played = true; tot.playDays++; const budget = C.minutes * 60; let castleFails = 0, contTries = 0;
       if (placeSec) { dayRec.sec += placeSec; placeSec = 0; }
       // sample checks that are due: n cards from the bunch; all right -> the bunch is done, else every word of it gets its own 7-day check
@@ -148,7 +149,7 @@ export function simulate(words, opt) {
         else if (!pendingCont && wi < worlds.length) {
           const w = worlds[wi];
           if (placedWorlds.has(w.id)) ti = w.tiles.length;                      // every tile was passed at placement: straight to the castle
-          if (ti < w.tiles.length) node = { kind: 'tile', tag: w.tiles[ti].id, scope: { newIds: w.tiles[ti].words, newPerRun: w.tiles[ti].words.length, duePerRun: tileDue(due) } };
+          if (ti < w.tiles.length) node = { kind: 'tile', tag: w.tiles[ti].id, scope: { newIds: w.tiles[ti].words, newPerRun: w.tiles[ti].words.length, duePerRun: tileDueFor(state, today, due, w.tiles[ti].words.filter((id) => !state.words[id]).length) } };
           else if (castleFails < 2) node = { kind: 'castle', tag: 'castle:' + w.id, scope: { castle: shuffle(w.tiles.flatMap((t) => t.words), rng).slice(0, CASTLE_CARDS) } };
         }
         if (!node && monsterOk) node = { kind: 'monster', tag: 'monster', scope: { noNew: true, duePerRun: 14 } };
@@ -161,8 +162,8 @@ export function simulate(words, opt) {
             const right = rng() < (mem[id].known ? C.slip : 1 / 3); tot.spot++; dayRec.sec += checkSec(right); dayRec.cards++; tot.cards++;
             if (!right) { tot.spotMiss++; passed = passed.filter((x) => x !== id); tapped.push(id); } }
           passWords(passed, today, d, node.tag); forced = new Set(tapped);
-          node.scope = tapped.length ? { newIds: tapped, newPerRun: tapped.length, duePerRun: tileDue(due) } : { noNew: true, duePerRun: tileDue(due) };
-          if (!tapped.length && !due) { ti++; tot.tiles++; continue; }           // nothing to learn and nothing to review: the tile is done
+          const tdue = tileDueFor(state, today, due, tapped.length); node.scope = tapped.length ? { newIds: tapped, newPerRun: tapped.length, duePerRun: tdue } : { noNew: true, duePerRun: tdue };
+          if (!tapped.length && (!due || !tdue)) { ti++; tot.tiles++; continue; }           // nothing to learn and nothing to review: the tile is done
         }
         const { run, rec, sec } = play(node, d, today, forced); dayRec.sec += sec; dayRec.cards += rec.cards; dayRec.fresh += rec.fresh; dayRec.reviews += rec.reviews;
         if (node.kind === 'tile') { settleRun(state, node, run, rec, today, rng); ti++; tot.tiles++; tot.tileCards += rec.cards; tot.tileSec += sec; }
@@ -189,8 +190,11 @@ export function simulate(words, opt) {
     days.push(dayRec);
   }
   Object.assign(BAT, bat0); Object.assign(RULES, GAME_RULES);
+  const back = opt.trip ? days.filter((x) => x.played && x.d >= opt.trip.at + opt.trip.days).slice(0, 3) : [];
+  const after = back.map((x) => ({ d: x.d, due: x.due, cards: x.cards, fresh: x.fresh, reviews: x.reviews, min: Math.round(x.sec / 60) }));
+  const before = opt.trip ? days.filter((x) => x.played && x.d < opt.trip.at && x.d >= opt.trip.at - 14).map((x) => ({ d: x.d, due: x.due, cards: x.cards, fresh: x.fresh, reviews: x.reviews })) : [];
   const played = days.filter((x) => x.played); const q = (arr, p) => { const s = arr.slice().sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
-  return { opt, unknownTotal, weeks: days.filter((x) => x.week).map((x) => x.week), marks, contLog, tot,
+  return { opt, after, before, unknownTotal, weeks: days.filter((x) => x.week).map((x) => x.week), marks, contLog, tot,
     perDay: { cards: tot.cards / Math.max(1, tot.playDays), minutes: tot.sec / 60 / Math.max(1, tot.playDays), dueMed: q(played.map((x) => x.due), 0.5), dueP90: q(played.map((x) => x.due), 0.9), dueMax: Math.max(0, ...days.map((x) => x.due)), overdueMed: q(played.map((x) => x.overdue), 0.5) },
     passRate: tot.reviews ? tot.reviewOk / tot.reviews : 0, lateDays: tot.lateN ? tot.late / tot.lateN : 0, batAcc: tot.bats ? tot.batAcc / tot.bats : 0 };
 }
