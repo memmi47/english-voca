@@ -3,7 +3,7 @@
 // GAME = the rules chosen from it, as shipped in cards/js/map.js (RULES) and cards/js/deck.js (CFG.dueOrder)
 const U = { monsterPerDay: 99 }, A = { tileDueShare: 0.1, tileDueMax: 20 };
 const D = (k) => ({ batOverdue: k });
-export const CHOSEN = { ...U, tileDueShare: 0.5, tileDueMax: 30, batRest: true, ...D(1) };   // 2026-11-29: tileDueMax 20 -> 30 and never two bats in a row (map.js RULES)
+export const CHOSEN = { ...U, tileDueShare: 0.5, tileDueMax: 30, batRest: true, batDebtDaily: 1, ...D(1) };   // + 2026-11-29 the overdue bat at most once a day   // 2026-11-29: tileDueMax 20 -> 30 and never two bats in a row (map.js RULES)
 const OLD = { rules: {}, dueOrder: 'oldest' }, GAME = { rules: CHOSEN, dueOrder: 'recent' };
 const child = (c, o = {}) => ({ child: c, pMonster: 0.5, ...o });
 const kids = (base, extra = {}) => ['bear', 'base', 'bull'].flatMap((c) => [0.1, 0.5, 0.9].map((p) => ({ name: `${c} · 몬스터 ${p * 100}%`, opt: child(c, { pMonster: p, ...base, ...extra }) })));

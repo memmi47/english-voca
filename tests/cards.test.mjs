@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Run, newState, planRun, gradeOf, gradeCounts, verifyRate, addDays, mulberry32, CFG, INTERVALS, bunchLeft } from '../cards/js/deck.js';
 import { reviewPrompt } from '../cards/js/study_prompts.js';
-import { ensureMap, settleRun, chooseBag, takeBag, dueCount, overdueCount, batState, tileDue, Lightning, settleLightning, batPool, MONSTER_AT, ITEMS, BAT, RULES, TRIAGE, triagePlan, triageScope, auditPick, setHardness, checkPick } from '../cards/js/map.js';
+import { ensureMap, settleRun, chooseBag, takeBag, dueCount, overdueCount, batState, tileDue, tileDueFor, reviewedToday, batsToday, Lightning, settleLightning, batPool, MONSTER_AT, ITEMS, BAT, RULES, TRIAGE, triagePlan, triageScope, auditPick, setHardness, checkPick } from '../cards/js/map.js';
 import { indexWorlds, worldView, atlasView, currentWorld, nodeRun, finaleRun, settleWorld, enterWorld, stampGame, worldWords, worldOpen, reach, crowned, FINALE, setLeftOutKinds, leftOutKinds, startTile, sortView, sortPage, FINAL, finishCastle, finishFinale, examPending } from '../cards/js/world.js';
 // The castle word games (FINAL, docs/MINIGAMES.md 7) are tested in their own section (CF*); the older castle tests pass on the exam alone.
 FINAL.on = false;
@@ -473,7 +473,7 @@ test('G6: reviews put off also bring the bat: overdue cards as many as the capac
 });
 
 test('G6b: never two bats in a row (RULES.batRest): right after a finished bat test the gauge waits for one other run, however big the backlog (user 2026-11-29)', () => {
-  const was = RULES.batRest; RULES.batRest = true; try {
+  const was = { ...RULES }; Object.assign(RULES, { batRest: true, batDebtDaily: 0 }); try {   // batDebtDaily (G6d) off: this checks the rest alone
   const s = newState('son'); const m = ensureMap(s); m.bat.cap = 20; const d = addDays(D1, 3);
   WORDS.slice(0, 60).forEach((w) => { s.words[w.id] = { st: 'review', step: 1, due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 }; });
   assert.equal(batState(s, d).full, true);
@@ -484,7 +484,7 @@ test('G6b: never two bats in a row (RULES.batRest): right after a finished bat t
   const quit = newState('son'); WORDS.slice(0, 60).forEach((w) => { quit.words[w.id] = { st: 'review', step: 1, due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 }; });
   ensureMap(quit).bat.cap = 20; quit.runs.push({ day: d, n: 1, tag: 'bat', reason: 'left', endedAt: '2026-11-20T10:00:00.000Z' });
   assert.equal(batState(quit, d).full, true);                                                                    // a test left halfway does not count
-  } finally { RULES.batRest = was; }
+  } finally { Object.assign(RULES, was); }
 });
 
 test('G6c: a world whose post office still has letters to sort is not blocked by a full gauge; the bat comes once the letters are sorted (user 2026-11-29)', () => {
@@ -494,6 +494,35 @@ test('G6c: a world whose post office still has letters to sort is not blocked by
   assert.equal(nodeRun(IX, before, 'bat', s, WORDS, mulberry32(1)), null);
   m.worlds[W1.id] = { castle: null, cleared: {}, stamps: {}, seen: D1, sorted: 1e9 };
   const after = view(s, D1); assert.equal(after.sort.left, 0); assert.equal(after.bat.full, true);
+});
+
+test('G6d: the bat called by overdue reviews comes at most RULES.batDebtDaily times a day; a full gauge still calls it; a bat left halfway does not count (user 2026-11-29: after a trip only reviews)', () => {
+  const was = { ...RULES }; Object.assign(RULES, { batRest: true, batDebtDaily: 1 }); try {
+  const s = newState('son'); const m = ensureMap(s); m.bat.cap = 20; const d = addDays(D1, 3);
+  WORDS.slice(0, 60).forEach((w) => { s.words[w.id] = { st: 'review', step: 1, due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 }; });
+  assert.deepEqual([batState(s, d).full, batState(s, d).byDebt], [true, true]);
+  s.runs.push({ day: d, n: 1, tag: 'bat', reason: 'left', endedAt: '2026-11-20T09:00:00.000Z' });
+  assert.deepEqual([batsToday(s, d), batState(s, d).full], [0, true]);                                           // left halfway: still due today
+  s.runs.push({ day: d, n: 2, tag: 'bat', reason: 'done', endedAt: '2026-11-20T10:00:00.000Z' }); m.bat.last = '2026-11-20T10:00:00.000Z';
+  s.runs.push({ day: d, n: 3, tag: 'tile:A1', reason: 'done', endedAt: '2026-11-20T10:05:00.000Z' });
+  assert.deepEqual([batsToday(s, d), batState(s, d).byDebt, batState(s, d).full], [1, false, false]);            // one debt bat today is enough
+  m.bat.fill = 20; assert.equal(batState(s, d).full, true);                                                       // a gauge filled by new words still calls it
+  m.bat.fill = 0; assert.deepEqual([batState(s, addDays(d, 1)).byDebt, batState(s, addDays(d, 1)).full], [true, true]);   // the next day it may come again
+  } finally { Object.assign(RULES, was); }
+});
+
+test('G6e: tileDueFor: with the limits off it is tileDue; tileDueNew caps the dues by the new words; dueDaily stops them once the day has had that many reviews', () => {
+  const was = { ...RULES }; try {
+  const s = newState('son'); const d = addDays(D1, 3);
+  Object.assign(RULES, { dueDaily: 0, tileDueNew: 0 }); assert.equal(tileDueFor(s, d, 500, 4), tileDue(500));
+  Object.assign(RULES, { tileDueNew: 2 }); assert.equal(tileDueFor(s, d, 500, 4), 8); assert.equal(tileDueFor(s, d, 500, 0), 2);
+  Object.assign(RULES, { tileDueNew: 0, dueDaily: 10 });
+  WORDS.slice(0, 6).forEach((w) => { s.words[w.id] = { st: 'review', step: 2, due: addDays(d, 3), lastDay: d, firstDay: D1, lapses: 0 }; });
+  WORDS.slice(6, 9).forEach((w) => { s.words[w.id] = { st: 'learn', step: 0, due: addDays(d, 1), lastDay: d, firstDay: d, lapses: 0 }; });   // met today: not a review
+  assert.deepEqual([reviewedToday(s, d), tileDueFor(s, d, 500, 4)], [6, 4]);
+  WORDS.slice(9, 13).forEach((w) => { s.words[w.id] = { st: 'review', step: 2, due: addDays(d, 3), lastDay: d, firstDay: D1, lapses: 0 }; });
+  assert.equal(tileDueFor(s, d, 500, 4), 0);
+  } finally { Object.assign(RULES, was); }
 });
 
 oldTest('G7: a tile run carries more reviews when more are waiting: half of the backlog, between 8 and 30 (30 since 2026-11-29, was 20)', () => {

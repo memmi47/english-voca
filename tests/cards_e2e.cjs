@@ -616,9 +616,9 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await startNode(b10, 'bat'); await play(b10, () => true); await b10.waitForSelector('.tiles'); const page10 = await b10.textContent('.page');
   const title10 = await b10.textContent('h1');
   const notAgain = await (async () => { await toMap(b10); return !(await b10.$('.dockbtn[data-id=bat]')); })();
-  // the gauge is only resting: the debt is still there, so one other run brings the bat back (unit G6b plays that run)
-  const backAfterOne = await b10.evaluate(async () => { const { batState } = await import('./js/map.js'); const b = batState(window.__cards.st, '2026-11-20'); return b.rested && b.byDebt && !b.full; });
-  ok('F10: the bat test is done and put-off reviews remain: it says the bat comes back after another run, never twice in a row (user 2026-11-29), and it does', /박쥐를 쫓아냈어요/.test(title10) && !/0으로 돌아가요/.test(page10) && /다른 판을 한 번 하면 박쥐가 다시 와요/.test(page10) && /25\/25장/.test(page10) && notAgain && backAfterOne, JSON.stringify({ notAgain, backAfterOne, page: page10.slice(0, 160) }));
+  // the debt is still there, but the overdue bat comes once a day (RULES.batDebtDaily, unit G6d): it is back tomorrow
+  const backAfterOne = await b10.evaluate(async () => { const { batState } = await import('./js/map.js'); const b = batState(window.__cards.st, '2026-11-20'), t = batState(window.__cards.st, '2026-11-21'); return b.tomorrow && !b.byDebt && !b.full && t.byDebt && t.full; });
+  ok('F10: the bat test is done and put-off reviews remain: it says the bat is done for today and comes back tomorrow, never twice in a row (user 2026-11-29), and it does', /박쥐를 쫓아냈어요/.test(title10) && !/0으로 돌아가요/.test(page10) && /오늘 박쥐는 여기까지, 내일 다시 와요/.test(page10) && /25\/25장/.test(page10) && notAgain && backAfterOne, JSON.stringify({ notAgain, backAfterOne, page: page10.slice(0, 160) }));
   await b10.close(); await f10.close();
 
   // 14. 회오리 (card T-008): the delivery rider and the whirlwind on the map, and the storm run of word forms. Every section

@@ -3,7 +3,7 @@
 // unfinished (startTile marks it, settleWorld clears the mark when a run reaches its end). Nothing here writes to a word's
 // schedule or grade.
 import { shuffle } from './deck.js';
-import { ensureMap, dueCount, waitingCount, batState, batPool, tileDue, MONSTER_AT, RULES, LIGHTNING_MIN, ripeCount, TRIAGE, auditPick, passWord, checkPick } from './map.js';
+import { ensureMap, dueCount, waitingCount, batState, batPool, tileDue, tileDueFor, MONSTER_AT, RULES, LIGHTNING_MIN, ripeCount, TRIAGE, auditPick, passWord, checkPick } from './map.js';
 import { stormBlocks } from './storm.js';
 
 export const FREE = new Set(['start', 'junction', 'plaza']);          // nodes anyone can walk through
@@ -190,7 +190,7 @@ export function nodeRun(ix, view, id, state, words, rng) {
   if (id === 'review') return view.review.present ? { kind: 'review', wid: w.id, tag: 'review', scope: audit({ noNew: true, duePerRun: 14 }) } : null;
   // With world sorting on, a tile waits until the post office is done; then its new words are taught and passed words checked.
   const unitRun = (u, bonus) => { if (sortOn() && view.sort?.left) return { kind: 'sort', wid: w.id };
-    const node = { kind: 'tile', wid: w.id, tag: u.id, unit: u.id, bonus, scope: audit({ newIds: u.words, newPerRun: u.words.length, duePerRun: tileDue(view.monster.count) }) };
+    const node = { kind: 'tile', wid: w.id, tag: u.id, unit: u.id, bonus, scope: audit({ newIds: u.words, newPerRun: u.words.length, duePerRun: tileDueFor(state, view.today, view.monster.count, u.words.filter((x) => !state.words[x] || state.words[x].st === 'learn').length) }) };
     if (sortOn()) { node.scope.teach = true; const ck = checkPick(state, worldWords(w), rng); if (ck.length) node.scope.checks = ck; return node; }
     const unseen = u.words.filter((x) => !state.words[x]); if (TRIAGE.on && unseen.length) node.triage = unseen; return node; };
   // A tile (or house) already cleared can be played again as practice: its met words as check cards. Practice changes no
