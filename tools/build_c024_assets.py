@@ -183,6 +183,9 @@ def main():
     badges=ET.Element('svg',svg.attrib)
     badges.extend(node for node in svg if node.get('id').startswith('c024-combo-'))
     files[ASSETS/'badges.svg']=ET.tostring(badges,encoding='utf-8')+b'\n'
+    thief=ET.Element('svg',svg.attrib)
+    thief.extend(node for node in svg if node.get('id')=='c024-sealed-letter' or node.get('id').startswith('c024-reply-'))
+    files[ASSETS/'thief.svg']=ET.tostring(thief,encoding='utf-8')+b'\n'
     if args.sheet:
         files[SHEET]=sheet_art(sections,args.font)
     for path,data in files.items():

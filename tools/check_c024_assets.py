@@ -68,12 +68,21 @@ def check_postal_palette(sprites, root):
     print(f'Postal palette: {len(used)}/{len(used)} colours from the original sheets; 3 runtime badges match')
 
 
+def check_thief_sheet(root):
+    symbols=ET.parse(BASE/'thief.svg').getroot()
+    expected=[node for node in root if node.get('id')=='c024-sealed-letter' or node.get('id').startswith('c024-reply-')]
+    assert len(symbols)==len(expected)==10
+    assert [ET.tostring(node) for node in symbols]==[ET.tostring(node) for node in expected]
+    print('Thief sheet: the sealed letter and 9 replies match their originals')
+
+
 def main():
     root=ET.parse(BASE/'sprites.svg').getroot()
     keys=[node.attrib['id'] for node in root]
     assert len(set(keys))==len(keys)==65
     sprites={key.removeprefix('c024-'):read_pixels(node) for key,node in zip(keys,root)}
     check_postal_palette(sprites,root)
+    check_thief_sheet(root)
     index=json.loads((BASE/'manifest.json').read_text())
     assert set(index['symbols'])==set(sprites)
     distinct=set()
