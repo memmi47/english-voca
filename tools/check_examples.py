@@ -16,6 +16,18 @@ BAN = set('alcohol beer wine whisky whiskey vodka drunk gun guns rifle murder mu
           'politics election president voter party slogan sexy sex dating'.split()) - {'party'}
 BE = ('am', 'is', 'are', 'was', 'were', 'been', 'being', 'be')
 SOMEONE = ('me', 'you', 'him', 'her', 'us', 'them', 'someone')
+CONTEXT_THEMES = {'관계·평가·특성', '생각·감정·사건', '기초 보완·상태와 부사', '교과 주제 보완'}
+CONTEXT_WORDS = set(
+    'abandon adapt advocate analyze approximate articulate assume astonish compare compensate comprehend '
+    'concentrate conclude conflict consequence '
+    'consider convince deduce demonstrate depict detect determine devise differentiate disagree distinguish '
+    'estimate evaluate eventually evidence examine exclude explain explore hesitate illustrate infer interpret '
+    'investigate justify observe obvious occur peculiar perceive persist persuade '
+    'predict presume prioritize process reason recognize reflect reliable resolve retain suggest summarize '
+    'suspect suspicious transform verify'.split()
+)
+STORY_TARGETS = {'horror', 'terror'}
+
 POSSESSIVE = ('my', 'your', 'his', 'her', 'its', 'our', 'their')
 
 
@@ -114,7 +126,7 @@ def lexicon(words, forms):
     return easy
 
 
-def issues(sentence, matcher, easy):
+def issues(sentence, matcher, easy, form=''):
     words = re.findall(TOKEN,normalize(sentence))
     if not re.fullmatch(r"[A-Z][a-zA-Z0-9 '\u2019,\-]*[.!?]",sentence):
         yield '한 문장·영문 형식'
@@ -128,7 +140,11 @@ def issues(sentence, matcher, easy):
         context=[m.group() for m in re.finditer(TOKEN,normalize(sentence)) if m.end()<=start or m.start()>=end]
         if context and sum(w in easy or w.isdecimal() for w in context) / len(context) < .75:
             yield '문맥의 P1·기능어 비율 75% 미만'
-    if BAN.intersection(words):
+    banned = BAN.intersection(words)
+    # These two catalogue targets are used in a story setting. They remain banned as incidental words.
+    if form in STORY_TARGETS and re.search(r'\b(?:story|book)\b', normalize(sentence)):
+        banned.discard(form)
+    if banned:
         yield '금지어'
 
 
@@ -136,32 +152,59 @@ def is_required(card):
     return bool(card.get('phrase') or ' ' in card['form'])
 
 
-def review_sample(words, examples):
-    rng=random.Random(25)
-    spellings=Counter(normalize(w['form']) for w in words.values())
-    groups={source:[] for source in SOURCES}
-    for key,value in examples.items():
-        groups[value['src']].append(key)
+def context_priorities():
+    source = json.loads((ROOT / 'reference/weekly-tool/vocabulary.json').read_text())
+    lemmas = {row['id']: row for row in source['lemmas']}
+    senses = defaultdict(set)
+    for card in source['cards']:
+        gloss = ' '.join(card['single_meaning_ko'].split())
+        if card['kind'] == '기본' and gloss:
+            senses[card['lemma_link']].add(gloss)
+    meaning_counts = {}
+    multiple, demanding = set(), set()
+    for card in load('catalogue.json')['words']:
+        key, lemma_id = card['id'], card['lemmaId']
+        count = len(senses[lemma_id])
+        meaning_counts[key] = count
+        if count >= 3:
+            multiple.add(key)
+        low_frequency_context = (card['band'] in ('P2', 'P3') and card['theme'] in CONTEXT_THEMES
+                                 and not lemmas[lemma_id]['high_freq'])
+        if low_frequency_context or card['form'] in CONTEXT_WORDS:
+            demanding.add(key)
+    return meaning_counts, multiple, demanding
+
+
+def review_sample(words, examples, meaning_counts, priorities):
+    rng = random.Random(25)
+    groups = defaultdict(list)
+    for key, value in examples.items():
+        reasons = tuple(label for label, cards in priorities.items() if key in cards)
+        primary = '일반' if not reasons else reasons[0]
+        groups[(value['src'], primary)].append((key, reasons))
     for group in groups.values():
         rng.shuffle(group)
-        group.sort(key=lambda k: (spellings[normalize(words[k]['form'])] < 2, not is_required(words[k])))
-    picks=[]
-    while len(picks)<min(200,len(examples)):
+        group.sort(key=lambda item: -meaning_counts.get(item[0], 0))
+    picks = []
+    while len(picks) < min(200, len(examples)):
         for group in groups.values():
-            if group and len(picks)<200:
+            if group and len(picks) < 200:
                 picks.append(group.pop(0))
-    lines=['# C-025 예문 검토 표본 200개','',
-           '출처별로 번갈아 뽑되, 같은 철자의 뜻이 여러 개면 먼저 뽑았다. 각 출처 안에서는 표현을 우선했다. '
-           '판단할 점은 문장이 카드의 뜻으로 읽히는지와 주변 상황이 그 뜻을 떠올리게 하는지다.', '',
-           '| 카드 ID | 단계 | 표제어 | 카드 뜻 | 영어 예문 | 출처 | 검토 메모 |',
-           '|---|---|---|---|---|---|---|']
+    lines = ['# C-025 예문 검토 표본 200개', '',
+             '출처와 선정 이유별로 번갈아 뽑았다. 각 묶음에서는 원본에 뜻이 많은 표제어를 먼저 뽑았다. '
+             '예문을 읽고 카드의 뜻이 떠오르는지 확인하는 표다.', '',
+             '| 카드 ID | 단계 | 표제어 | 카드 뜻 | 영어 예문 | 출처 | 원본 뜻 수 | 선정 이유 | 검토 메모 |',
+             '|---|---|---|---|---|---|---:|---|---|']
+
     def cell(value):
-        return str(value).replace('|', '\\|').replace('\n',' ')
-    for key in picks:
-        card=words[key]
-        example=examples[key]
-        lines.append('| '+' | '.join(map(cell,(key,card['band'],card['form'],card['ko'],example['en'],example['src'],' ')))+' |')
-    return '\n'.join(lines)+'\n'
+        return str(value).replace('|', '\\|').replace('\n', ' ')
+
+    for key, reasons in picks:
+        card, example = words[key], examples[key]
+        fields = (key, card['band'], card['form'], card['ko'], example['en'], example['src'],
+                  meaning_counts.get(key, 0), '·'.join(reasons) or '일반', ' ')
+        lines.append('| ' + ' | '.join(map(cell, fields)) + ' |')
+    return '\n'.join(lines) + '\n'
 
 
 def main():
@@ -172,6 +215,9 @@ def main():
     forms=irregular(load('forms.json')['forms'])
     easy=lexicon(list(words.values()),forms)
     examples=load('examples.json')
+    meaning_counts, multiple, demanding = context_priorities()
+    priorities = {'표현': {key for key, word in words.items() if is_required(word)},
+                  '다의어': multiple, '어려운 문맥': demanding}
     errors=[]
     signatures={}
     counts=Counter()
@@ -184,20 +230,23 @@ def main():
         if source not in SOURCES:
             errors.append((key,'출처'))
         counts[w['band'],source]+=1
-        errors.extend((key,error) for error in issues(sentence,pattern(w['form'],forms),easy))
+        errors.extend((key,error) for error in issues(sentence,pattern(w['form'],forms),easy,w['form']))
         signature=normalize(w['form']),normalize(sentence).rstrip('.?!')
         if signature in signatures:
             errors.append((key,f'같은 철자 예문 중복 {signatures[signature]}'))
         signatures[signature]=key
-    missing=[key for key,w in words.items() if is_required(w) and key not in examples]
-    errors.extend((key,'필수 표현에 예문 없음') for key in missing)
+    coverage = []
+    for label, keys in priorities.items():
+        missing = keys.difference(examples)
+        errors.extend((key, f'{label} 예문 없음') for key in sorted(missing))
+        coverage.append(f'{label} {len(keys)-len(missing)}/{len(keys)}')
     for key,error in errors:
         print(f'{key}: {error}')
     counts_text=', '.join(f'{band}/{src}={n}' for (band,src),n in sorted(counts.items()))
-    print(f'{len(examples)} examples; required expressions {sum(map(is_required,words.values()))-len(missing)}/{sum(map(is_required,words.values()))}; {len(errors)} failures')
+    print(f'{len(examples)} examples; {", ".join(coverage)}; {len(errors)} failures')
     print(counts_text)
     if args.sample and not errors:
-        (ROOT / 'docs/reviews/c025-sample.md').write_text(review_sample(words,examples))
+        (ROOT / 'docs/reviews/c025-sample.md').write_text(review_sample(words, examples, meaning_counts, priorities))
     return bool(errors)
 
 
