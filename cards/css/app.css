@@ -607,6 +607,7 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 .thief-flight{position:fixed;inset:0 auto auto 0;z-index:3;pointer-events:none}
 .delivery-result{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}
 .delivery-result .delivery-road{flex:1;margin:0;max-width:660px}
+.reply-upside{display:grid;justify-items:center;line-height:0}.reply-upside .spr:first-child{transform:scaleY(-1)}   /* the world's bat hanging upside down over a stamp */
 .run-reply{display:grid;justify-items:center;gap:4px;padding:4px 8px;background:var(--paper);border:2px solid var(--ink);color:var(--ink);animation:post-reply .4s steps(4)}
 @keyframes post-reply{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .motion-quiet .run-reply,.motion-quiet .letter-bat .spr{animation:none!important}

@@ -10,13 +10,13 @@ export function canChase(card, pending, prompt, sight) {
     card.options?.length === 3;
 }
 
-const village = ['fish', 'teapot', 'laundry'];
-const review = ['paper-hat', 'accordion', 'snail'];
-const bat = ['upside-stamp', 'moon', 'well'];
+// C-024 art rule 4 (only creatures the world already has): the blue bat (upside-stamp), the teal bat (well) and the
+// paper-hat creature are left out (Claude review 2026-11-29). 'upside-stamp' is drawn from the world's own bat and stamp (main.js).
+export const REPLIES = { village: ['fish', 'teapot', 'laundry'], review: ['accordion', 'snail'], bat: ['moon', 'upside-stamp'] };
 
 function replyFamily(kind) {
-  if (kind === 'bat') return bat;
-  return ['review', 'monster'].includes(kind) ? review : village;
+  if (kind === 'bat') return REPLIES.bat;
+  return ['review', 'monster'].includes(kind) ? REPLIES.review : REPLIES.village;
 }
 
 // A reply follows the completed runs already in the record. Nothing about the reply is saved.

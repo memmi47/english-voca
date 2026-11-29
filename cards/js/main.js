@@ -1219,7 +1219,11 @@ function showThiefResult(res, card, picked) {
   const { pending } = G.thief;
   const id = current.id;
   let event;
-  if (res.ok && pending.delete(id)) {
+  // A letter is won back on the chase (a meaning check), not on the "알아요" relearn cards that come first; only when no
+  // meaning check of the word is left (a missed review comes back as a practice card) does any right answer bring it back.
+  const laterCheck = queue.some((q, k) => k > i && q.id === id && q.form === 'check');
+  if (res.ok && pending.has(id) && (card.classList.contains('bat-chase') || current.form === 'check' || current.verifying || !laterCheck)) {
+    pending.delete(id);
     G.thief.recovered++;
     event = 'recovered';
   } else if (res.said === 'wrong' && pending.has(id)) {
@@ -1283,7 +1287,7 @@ function runReply(node) {
   const reply = chooseReply(node.kind, G.st.runs, previousReply.get(G.pid));
   previousReply.set(G.pid, reply);
   const { stolen, recovered } = G.thief;
-  return `<div class="run-reply"><span class="reply-picture" role="img" aria-label="도착 답장">${spr('c024-reply-' + reply,96)}</span>${stolen ? `<b>되찾은 편지 ${recovered}/${stolen}</b>` : ''}</div>`;
+  return `<div class="run-reply"><span class="reply-picture" role="img" aria-label="도착 답장">${reply === 'upside-stamp' ? `<span class="reply-upside">${spr('bat-a',64)}${spr('stamp',40)}</span>` : spr('c024-reply-' + reply,96)}</span>${stolen ? `<b>되찾은 편지 ${recovered}/${stolen}</b>` : ''}</div>`;
 }
 
 function optionButtons(it) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canSteal, canChase, chooseReply } from '../cards/js/thief.js';
+import { canSteal, canChase, chooseReply, REPLIES } from '../cards/js/thief.js';
 
 test('C024 thief: a wrong meaning check steals only when the same id remains in the queue', () => {
   const check = { id: 'a', form: 'check' };
@@ -40,7 +40,7 @@ test('C024 thief: replies rotate within a run family and never repeat consecutiv
     assert.ok(!seen.has(chooseReply('tile', runs)));
     assert.equal(chooseReply('bat', runs), reply);
   }
-  assert.equal(seen.size, 3);
+  assert.equal(seen.size, REPLIES.bat.length);   // every bat reply comes round (2 since the Claude review: world creatures only)
   // The aggregate may have just compacted older runs.
   assert.equal(chooseReply('tile', [], 'fish'), 'teapot');
 });

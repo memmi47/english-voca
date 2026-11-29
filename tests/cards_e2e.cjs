@@ -2101,14 +2101,18 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     await nextCard(chase).click();
     await chase.waitForSelector(READY);
     await answer(chase,'.act.no');
-    // Ordinary rehearing of this word can also recover a letter. Leave it for the final meaning check here.
+    // C-024 review: "알아요" on the relearn cards of the missed word keeps the letter for the meaning check (the chase).
+    let relearnYes=0;
     for (let i=0;i<70;i++) {
       await chase.waitForSelector(READY);
       if (await chase.locator('.bat-chase').count()) break;
       const it=await cur(chase);
       if (!it) throw Error('Missing chase for '+missed.id);
-      await answer(chase,it.form==='check'||it.verifying?`.opt[data-i="${it.ans}"]`:it.id===missed.id?'.act.no':'.act.yes');
+      if (it.id===missed.id && it.form!=='check' && !it.verifying) relearnYes++;
+      await answer(chase,it.form==='check'||it.verifying?`.opt[data-i="${it.ans}"]`:'.act.yes');
     }
+    if (capture) ok('C024 thief: "알아요" on the relearn cards does not take the letter back; the chase still comes',
+      relearnYes>0 && await chase.locator('.bat-chase').count()===1 && await chase.textContent('.thief-status')==='되찾을 편지 1', 'relearnYes='+relearnYes);
     return missed;
   };
   const missed = await reachChase(true);
