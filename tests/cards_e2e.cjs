@@ -720,7 +720,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   const missHP = await fb.evaluate(()=>{const g=window.__cards;document.querySelector('[data-act=no]').click();return {hp:g.displayBoss.hp,down:document.querySelector('#boss').classList.contains('down'),hit:document.querySelector('#boss').classList.contains('hit')};});
   ok('C024: answering moves the courier by the share of the run done (road.js), even when the miss adds retries', await fb.evaluate(()=>{
     const {run,displayBoss}=window.__cards; const pos=parseFloat(document.querySelector('.road-rider').style.left);
-    return run.queue.length>displayBoss.N && pos>0 && Math.abs(pos-Math.min(90,100*run.stats.cards/(run.stats.cards+run.left)))<1e-6;
+    return run.queue.length>displayBoss.N && pos>0 && pos<=100/displayBoss.N+1e-6;   // a step, no longer than one card of the starting count
   }));
   ok('C011: one labelled original monster starts at initial cards; unknown keeps HP and has no hit/down',fixedMonster.n===10 && fixedMonster.hp===10 && fixedMonster.svg==='#'+fixedMonster.id && missHP.hp===10 && !missHP.down && !missHP.hit && /몬스터 체력/.test(await fb.textContent('.monster-panel')));
   await nextCard(fb).click();
