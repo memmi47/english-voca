@@ -123,7 +123,7 @@ export function batState(state, today) {
 
 // Settle a finished run: stars, item drops, the gauge. rec = run.finish() record, run = the Run.
 // node.kind: tile (node.bonus doubles the stars) | monster | castle | finale | bat. World results come from world.settleWorld.
-export function settleRun(state, node, run, rec, today, rng) {
+export function settleRun(state, node, run, rec, today, rng, bonus) {
   const m = ensureMap(state); const out = { stars: 0, mult: 1, item: null, monster: false };
   if (run.items.shield > 0) { m.items.shield += run.items.shield; }                  // an unused shield comes back
   if (node.kind === 'monster') {
@@ -131,7 +131,17 @@ export function settleRun(state, node, run, rec, today, rng) {
     if (rec.reason === 'done') { m.monsterN = m.monsterDay === today ? (m.monsterN || 1) + 1 : 1; m.monsterDay = today; out.item = rng() < 0.5 ? 'shield' : 'flame'; m.items[out.item]++; out.monster = true; }
   } else if (node.kind === 'tile' && node.bonus) out.mult = 2;
   if (node.kind === 'bat') out.mult = 0;                              // the forced test pays no stars: nobody should fill the gauge on purpose
-  out.stars = rec.stars * out.mult; m.stars += out.stars;
+  out.stars = rec.stars * out.mult;
+  if (bonus && ['tile', 'monster', 'review'].includes(node.kind)) {
+    // A fever card doubles its share of the regular payout. A chest awards a flat three stars.
+    const stars = bonus.feverStars * out.mult + bonus.chestStars;
+    if (stars) { out.stars += stars; out.eventStars = stars; }
+    if (bonus.items.length) {
+      out.eventItems = bonus.items.filter(item => Object.hasOwn(ITEMS, item));
+      for (const item of out.eventItems) m.items[item]++;
+    }
+  }
+  m.stars += out.stars;
   const b = m.bat;
   if (node.kind === 'bat') {
     const total = rec.testOk + rec.testMiss; const acc = total ? rec.testOk / total : 0; out.bat = { ok: rec.testOk, total, acc, done: rec.reason === 'done', cap: b.cap };

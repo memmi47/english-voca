@@ -186,6 +186,12 @@ def main():
     thief=ET.Element('svg',svg.attrib)
     thief.extend(node for node in svg if node.get('id')=='c024-sealed-letter' or node.get('id').startswith('c024-reply-'))
     files[ASSETS/'thief.svg']=ET.tostring(thief,encoding='utf-8')+b'\n'
+    events=ET.Element('svg',svg.attrib)
+    events.extend(node for node in svg if node.get('id') in {
+        'c024-fever-sky','c024-paper-shot','c024-hit','c024-chest-closed','c024-chest-shake','c024-chest-open',
+        'c024-loot-star','c024-loot-shield','c024-loot-flame',
+    })
+    files[ASSETS/'events.svg']=ET.tostring(events,encoding='utf-8')+b'\n'
     if args.sheet:
         files[SHEET]=sheet_art(sections,args.font)
     for path,data in files.items():

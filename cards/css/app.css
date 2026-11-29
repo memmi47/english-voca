@@ -591,13 +591,13 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 }
 
 /* The same option buttons sit inside the card when a letter is in play. */
-.card.bat-chase{background:var(--card);padding:40px 12px 35px;gap:12px}
-.bat-chase .hear{top:8px;bottom:auto}
-.bat-chase .tag{background:var(--ink);color:var(--cream)}
-.bat-chase .word{font-size:clamp(34px,7vw,76px)}
-.bat-chase .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bat-chase .act.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;font-size:clamp(16px,3vw,24px);box-shadow:0 4px var(--ink)}
-.bat-chase .act.opt.long-option{font-size:clamp(14px,2.6vw,21px)}
+.card:is(.bat-chase,.fever-shot){background:var(--card);padding:40px 12px 35px;gap:12px}
+:is(.bat-chase,.fever-shot) .hear{top:8px;bottom:auto}
+:is(.bat-chase,.fever-shot) .tag{background:var(--ink);color:var(--cream)}
+:is(.bat-chase,.fever-shot) .word{font-size:clamp(34px,7vw,76px)}
+:is(.bat-chase,.fever-shot) .opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:is(.bat-chase,.fever-shot) .act.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;font-size:clamp(16px,3vw,24px);box-shadow:0 4px var(--ink)}
+:is(.bat-chase,.fever-shot) .act.opt.long-option{font-size:clamp(14px,2.6vw,21px)}
 .letter-bat{display:inline-block;position:relative;line-height:0;flex:none}
 .letter-bat .anim2{display:block}
 .letter-bat .bat-letter{position:absolute;left:25%;bottom:0;width:50%;height:50%}
@@ -619,11 +619,49 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
   .thief-flight{display:none}
 }
 @media(max-width:560px),(max-height:580px){
-  .card.bat-chase{padding:35px 7px 27px;gap:6px}
-  .bat-chase .opts{gap:5px}
-  .bat-chase .act.opt{padding:3px;min-height:74px;border-width:2px}
-  .bat-chase .letter-bat .anim2>.spr,.road-thief .anim2>.spr{width:32px;height:32px}
+  .card:is(.bat-chase,.fever-shot){padding:35px 7px 27px;gap:6px}
+  :is(.bat-chase,.fever-shot) .opts{gap:5px}
+  :is(.bat-chase,.fever-shot) .act.opt{padding:3px;min-height:74px;border-width:2px}
+  :is(.bat-chase,.fever-shot) .letter-bat .anim2>.spr,.road-thief .anim2>.spr{width:32px;height:32px}
   .road-thief{bottom:29px;margin-left:7px}
-  .bat-chase .hear{width:44px;height:44px;right:5px;top:4px}
+  :is(.bat-chase,.fever-shot) .hear{width:44px;height:44px;right:5px;top:4px}
   .run-reply .spr{width:48px;height:48px}
+}
+
+
+/* Events sit around the word, leaving the card's type and answer sizes intact. */
+.fever-sky{display:none;position:fixed;inset:0;pointer-events:none;background:#172c43;z-index:-1}
+.fever-active{isolation:isolate}
+.fever-choices .fever-sky{display:block}
+.fever-sky .spr{width:100%;height:100%}
+.fever-active .card{outline-color:var(--cream)}
+.fever-choices .left,.fever-choices .combo:not(.hot){color:var(--cream);text-shadow:2px 2px var(--ink)}
+.fever-choices .actions .link{color:var(--cream)}
+.event-hud{position:fixed;top:max(72px,10vh);left:50%;transform:translateX(-50%);width:min(calc(100% - 50px),840px);z-index:3;pointer-events:none;display:flex;align-items:flex-start;justify-content:flex-end;gap:6px}
+#fever-status,.study-event-fx>b{display:block;padding:3px 8px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);font-weight:750}
+#fever-status:empty,.study-event-fx:empty{display:none}
+.study-event-fx{display:grid;justify-items:center}
+.event-motion{position:absolute;top:30px;left:calc(50% - 24px);width:48px;height:48px}
+.event-motion .spr{position:absolute}
+.event-shot{animation:event-shot .24s ease-out both}
+.event-hit{animation:event-burst .38s .22s steps(4) both}
+.chest-icon{position:absolute;top:7px;left:9px}
+.card.chest-card{box-shadow:0 0 0 4px #b7793f,10px 10px var(--ink);outline-color:#f7bf55}
+.chest-shake{animation:event-shake .24s steps(4) both}
+.chest-open,.event-loot{animation:event-open .42s .23s steps(5) both}
+.event-loot{margin-left:40px;margin-top:-8px}
+.event-stars{font-size:.68em;color:var(--ink);background:var(--paper);padding:2px 5px}
+@keyframes event-shot{0%{transform:translate(0,55vh)}95%{opacity:1}100%{transform:translate(var(--aim-x,0),var(--aim-y,60px));opacity:0}}
+@keyframes event-burst{0%{transform:translate(var(--aim-x,0),var(--aim-y,60px)) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(var(--aim-x,0),var(--aim-y,60px)) scale(1);opacity:0}}
+@keyframes event-shake{0%,85%{opacity:1}40%{transform:translateX(3px)}65%{transform:translateX(-3px)}100%{opacity:0}}
+@keyframes event-open{0%{transform:translateY(6px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.motion-quiet .event-motion .spr{animation:none!important}
+.motion-quiet .event-shot,.motion-quiet .chest-shake{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  .event-motion .spr{animation:none!important}
+  .event-shot,.chest-shake{visibility:hidden}
+}
+@media(max-width:560px),(max-height:580px){
+  .fever-target,.chest-icon .spr{width:32px;height:32px}
+  .event-hud{top:58px;font-size:13px}
 }

@@ -76,6 +76,16 @@ def check_thief_sheet(root):
     print('Thief sheet: the sealed letter and 9 replies match their originals')
 
 
+def check_event_sheet(root):
+    assets=ET.parse(BASE/'events.svg').getroot()
+    expected={'c024-'+key for key in ('fever-sky','paper-shot','hit','chest-closed','chest-shake','chest-open',
+                                     'loot-star','loot-shield','loot-flame')}
+    assert len(assets)==len(expected) and {asset.get('id') for asset in assets}==expected
+    for asset in assets:
+        assert ET.tostring(asset)==ET.tostring(root.find(f'*[@id="{asset.get("id")}"]'))
+    print('Event sheet: the nine runtime assets match their originals')
+
+
 def main():
     root=ET.parse(BASE/'sprites.svg').getroot()
     keys=[node.attrib['id'] for node in root]
@@ -83,6 +93,7 @@ def main():
     sprites={key.removeprefix('c024-'):read_pixels(node) for key,node in zip(keys,root)}
     check_postal_palette(sprites,root)
     check_thief_sheet(root)
+    check_event_sheet(root)
     index=json.loads((BASE/'manifest.json').read_text())
     assert set(index['symbols'])==set(sprites)
     distinct=set()

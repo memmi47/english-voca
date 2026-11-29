@@ -2184,6 +2184,165 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     await chase.locator('.run-reply').textContent()==='되찾은 편지 0/1' && await chase.locator('.page .go').isEnabled());
   await thiefCtx.close();
 
+  // C024 fever and chests use the real review queue and ordinary option indices.
+  const eventCtx = await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});
+  const eventShots = '/tmp/c024-fever-screens';
+  fs.mkdirSync(eventShots,{recursive:true});
+  const eventPage = await eventCtx.newPage();
+  eventPage.on('pageerror',e=>errs.push(String(e)));
+  await eventPage.goto(BASE+'?today=2026-11-20&triage=off&sound=off&seed=47&nosync=1&storm=off');
+  await eventPage.waitForSelector('.profiles');
+  const eventFixture = async (kind='monster') => {
+    if (!await eventPage.locator('.profiles').count()) {
+      await eventPage.reload();
+      await eventPage.waitForSelector('.profiles');
+    }
+    await eventPage.evaluate(async kind=>{
+      const g=window.__cards, {newState}=await import('./js/deck.js'), record=newState('son');
+      const words=g.words.filter(w=>w.ko && w.track!=='sight').slice(0,14);
+      for (const w of words) record.words[w.id]={st:'review',step:2,due:'2026-11-20'};
+      if(kind==='bat') {
+        const {ensureMap}=await import('./js/map.js');
+        Object.assign(ensureMap(record).bat,{fill:40,met:words.map(w=>w.id)});
+      }
+      localStorage.setItem('cards.v0.p.son',JSON.stringify(record));
+    },kind);
+    await eventPage.click('[data-act=pick][data-id=son]');
+    await eventPage.waitForSelector('.world');
+    await startNode(eventPage,kind);
+  };
+  const eventPick = async (right=true) => {
+    const it=await cur(eventPage);
+    await answer(eventPage,`.opt[data-i="${right?it.ans:(it.ans+1)%3}"]`);
+  };
+  const eventShot = (name,width,height) => eventPage.screenshot({path:`${eventShots}/${name}-${width}x${height}.png`,animations:'disabled'});
+  const captureSizes = async name => {
+    for(const [width,height] of [[1024,768],[768,1024]]){
+      await eventPage.setViewportSize({width,height});
+      await eventShot(name,width,height);
+    }
+  };
+  const warmFever = async () => {
+    for(let i=0;i<5;i++)await eventPick();
+  };
+  await eventFixture();
+  await warmFever();
+  ok('C024 events: five correct answers light fever and the sky stays outside the card',
+    await eventPage.textContent('#fever-status')==='피버 1/3 · 별 ×2' &&
+    await eventPage.locator('.fever-sky').isVisible() && await eventPage.locator('#card .fever-sky').count()===0);
+  await captureSizes('start');
+  if (!await eventPage.locator('.fever-shot').count()) await eventPick();
+  ok('C024 events: fever monsters are from this world and carry the ordinary labels and indices',
+    await eventPage.evaluate(()=>{
+      const g=window.__cards, choices=[...document.querySelectorAll('.fever-shot .opt')];
+      return choices.length===3 && choices.every((el,i)=>
+        el.textContent===g.run.current.options[i].ko && +el.dataset.i===i &&
+        g.world.bossSprites.includes(el.querySelector('.fever-target use').getAttribute('href').slice(1)));
+    }));
+  for(const [width,height] of [[1024,768],[768,1024]]){
+    await eventPage.setViewportSize({width,height});
+    ok(`C024 events: all fever choices fit within the card at ${width}x${height}`,await eventPage.evaluate(()=>{
+      const card=document.querySelector('.fever-shot').getBoundingClientRect();
+      return [...document.querySelectorAll('.fever-shot .opt')].every(el=>{
+        const bounds=el.getBoundingClientRect();
+        return bounds.left>=card.left && bounds.right<=card.right && bounds.top>=card.top && bounds.bottom<=card.bottom &&
+          document.elementFromPoint(bounds.x+bounds.width/2,bounds.y+bounds.height/2)?.closest('button')===el;
+      });
+    }));
+    await eventShot('fever',width,height);
+  }
+  const baseAnswer=await cur(eventPage);
+  await eventPick();
+  ok('C024 events: a monster answer records the same card through Run.pick and reduced motion is still',
+    await eventPage.evaluate(id=>{
+      const {st}=window.__cards, row=st.log.at(-1), hit=document.querySelector('.event-hit');
+      return row.id===id && row.ok && row.verified && row.said==='know' && !row.fmt &&
+        hit && getComputedStyle(hit).animationName==='none' && getComputedStyle(document.querySelector('.event-shot')).visibility==='hidden';
+    },baseAnswer.id));
+  while(await eventPage.evaluate(()=>window.__cards.events.feverLeft>0)) await eventPick();
+  const earned=await eventPage.evaluate(()=>window.__cards.events.bonus.feverStars);
+  while(await eventPage.evaluate(()=>!!window.__cards.run)) await eventPick();
+  await eventPage.waitForSelector('.tiles');
+  ok('C024 events: all three fever wins add the second share to result stars without saving event fields',
+    earned===9 && await eventPage.evaluate(()=>{
+      const g=window.__cards,r=g.st.runs.at(-1);
+      const extra=18+g.events.bonus.chestStars;
+      return g.st.map.stars===r.stars*2+extra && document.querySelector('.event-stars').textContent.includes('+'+extra) &&
+        Object.keys(r).every(key=>!key.startsWith('event'));
+    }));
+  await captureSizes('result');
+
+  await eventFixture();
+  await warmFever();
+  await eventPick(false);
+  ok('C024 events: a wrong answer ends fever and returns to the usual cards',
+    await eventPage.locator('.fever-active').count()===0 && await eventPage.locator('.fever-shot').count()===0);
+
+  await eventFixture();
+  await eventPage.evaluate(()=>{
+    const g=window.__cards;
+    g.thief.pending.add(g.run.queue[5].id);
+  });
+  await warmFever();
+  // The C-022 check can be the first of the three; use the next ordinary card for this comparison.
+  if(!await eventPage.locator('.bat-chase').count()){
+    await eventPage.evaluate(()=>window.__cards.thief.pending.add(window.__cards.run.queue[window.__cards.run.i+1].id));
+    await eventPick();
+  }
+  const beforeChase=await eventPage.evaluate(()=>window.__cards.events.feverLeft);
+  ok('C024 events: a pending letter outranks fever and still occupies one of its three cards',
+    await eventPage.locator('.bat-chase').count()===1 && await eventPage.locator('.fever-shot').count()===0 &&
+    await (async()=>{
+      await eventPick();
+      return await eventPage.evaluate(left=>window.__cards.events.feverLeft===left-1,beforeChase);
+    })());
+
+  for(const [result,random] of [['star',.70],['shield',.05],['wrong',.70]]){
+    await eventFixture();
+    // A forced threshold lets each outcome be checked on the same ordinary second card.
+    await eventPage.evaluate(value=>{const events=window.__cards.events;events.chestAt=1;events.random=()=>value;},random);
+    await eventPick();
+    const closed=await eventPage.locator('.chest-card use[href="#c024-chest-closed"]').count()===1;
+    if(result==='star') await captureSizes('closed');
+    if(result==='wrong'){
+      const it=await cur(eventPage);
+      await eventPage.click(`.opt[data-i="${(it.ans+1)%3}"]`);
+      await eventPage.locator('#card.back.learn').waitFor();
+      ok('C024 events: wrong treasure stays unopened and pays nothing', closed &&
+        await eventPage.locator('.study-event-fx').textContent()==='' &&
+        await eventPage.evaluate(()=>window.__cards.events.bonus.chestStars===0 && !window.__cards.events.bonus.items.length));
+      continue;
+    }
+    await eventPick();
+    const openArt=await eventPage.locator('.study-event-fx use[href="#c024-chest-open"]').count()===1 &&
+      await eventPage.locator(`.study-event-fx use[href="#c024-loot-${result}"]`).count()===1;
+    if(result==='star')await captureSizes('open');
+    await eventPage.click('[data-act=quit]');
+    await eventPage.waitForSelector('.tiles');
+    ok(`C024 events: a correct chest opens and settles its ${result} reward`, closed && openArt &&
+      (result==='star' ? /\+3/.test(await eventPage.textContent('.event-stars')) :
+        await eventPage.evaluate(()=>window.__cards.st.map.items.shield===1 && /방패 버섯/.test(document.querySelector('.page').textContent))));
+  }
+
+  await eventFixture();
+  await eventPage.evaluate(()=>{
+    const {events,run}=window.__cards;
+    events.chestAt=run.queue.length-1;
+    events.feverStarts=2;
+    events.random=()=>.70;
+  });
+  while(await eventPage.evaluate(()=>!!window.__cards.run)) await eventPick();
+  ok('C024 events: a chest on the last card opens on the result without blocking the next action',
+    await eventPage.locator('.study-event-fx use[href="#c024-chest-open"]').count()===1 &&
+    await eventPage.locator('.page .go').isEnabled());
+
+  await eventFixture('bat');
+  for(let i=0;i<10;i++)await eventPick();
+  ok('C024 events: the forced bat test has no fever or chest',
+    await eventPage.locator('.event-hud,.fever-shot,.chest-card').count()===0 &&
+    await eventPage.evaluate(()=>window.__cards.events===null && window.__cards.run.combo>=5));
+  await eventCtx.close();
+
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();
   const fails = results.filter((r) => r[0] === 'FAIL').length;
