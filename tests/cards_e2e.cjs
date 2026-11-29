@@ -212,7 +212,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     const ids = window.__cards.words.slice(0, 10).map((w) => w.id); for (const id of ids) st.words[id] = { st: 'review', step: 0, due: '2026-12-02', firstDay: '2026-12-01', lastDay: '2026-12-01', lapses: 0 };
     localStorage.setItem('cards.v0.p.daughter', JSON.stringify(st)); });
   await m1.click('[data-act=home]'); await m1.click('[data-act=pick][data-id=daughter]'); await m1.waitForSelector('.world');
-  ok('10 due reviews put a monster on the map', !!(await m1.$('[data-id=monster]')) && /몬스터 10/.test(await m1.textContent('[data-id=monster]')));
+  ok('10 due reviews put a monster on the map', !!(await m1.$('.dockbtn[data-id=monster]')) && /몬스터 10/.test(await m1.textContent('.dockbtn[data-id=monster]')) && !!(await m1.$('#world .map-monster')));
   ok('F6: with a monster on the map there is no review button', !(await m1.$('[data-id=review]')));
   ok('the monster blocks nothing: road tiles stay open', /\bopen\b/.test(await nodeStatus(m1, 'A1')) && /\bopen\b/.test(await nodeStatus(m1, 'C1')));
   ok('the parent view lists the overdue reviews and the gauge', await (async () => { await m1.click('[data-act=home]'); await m1.click('[data-act=parent]'); const t = await m1.textContent('.parent'); await m1.click('[data-act=home]'); await m1.click('[data-act=pick][data-id=daughter]'); await m1.waitForSelector('.world'); return /밀린 복습 10장/.test(t) && /박쥐 0\/40/.test(t); })());
@@ -614,7 +614,11 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await b10.click('[data-act=pick][data-id=daughter]'); await b10.waitForSelector('.world');
   ok('F10: 80 put-off reviews bring the bat', !!(await b10.$('[data-id=bat]')));
   await startNode(b10, 'bat'); await play(b10, () => true); await b10.waitForSelector('.tiles'); const page10 = await b10.textContent('.page');
-  ok('F10: the bat test is done but bats will come again: no "goes back to 0"', /박쥐를 쫓아냈어요/.test(await b10.textContent('h1')) && !/0으로 돌아가요/.test(page10) && /25\/25장/.test(page10) && await (async () => { await toMap(b10); return !!(await b10.$('[data-id=bat]')); })(), page10.slice(0, 160));
+  const title10 = await b10.textContent('h1');
+  const notAgain = await (async () => { await toMap(b10); return !(await b10.$('.dockbtn[data-id=bat]')); })();
+  // the gauge is only resting: the debt is still there, so one other run brings the bat back (unit G6b plays that run)
+  const backAfterOne = await b10.evaluate(async () => { const { batState } = await import('./js/map.js'); const b = batState(window.__cards.st, '2026-11-20'); return b.rested && b.byDebt && !b.full; });
+  ok('F10: the bat test is done and put-off reviews remain: it says the bat comes back after another run, never twice in a row (user 2026-11-29), and it does', /박쥐를 쫓아냈어요/.test(title10) && !/0으로 돌아가요/.test(page10) && /다른 판을 한 번 하면 박쥐가 다시 와요/.test(page10) && /25\/25장/.test(page10) && notAgain && backAfterOne, JSON.stringify({ notAgain, backAfterOne, page: page10.slice(0, 160) }));
   await b10.close(); await f10.close();
 
   // 14. 회오리 (card T-008): the delivery rider and the whirlwind on the map, and the storm run of word forms. Every section
@@ -1132,6 +1136,31 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     /쓸 수 있는 별 ★ 16,000/.test(shopAfter.head)&&/15,000/.test(shopAfter.next)&&shopAfter.rider&&shopKept,
     JSON.stringify({shopStart,notYet,shopAfter:{...shopAfter,words:undefined},shopKept}));
   await shopCtx.close();
+
+  // User 2026-11-29: the review monster stands on the map, the end screen offers the monster or the lightning round as the big
+  // button, and the lightning house shows how many more right answers open the next 왕짐.
+  const mmCtx=await browser.newContext({viewport:{width:1180,height:820}});
+  const mm=await open(mmCtx,'today=2026-12-01&triage=off&seed=7&sound=off&fast=1');
+  const seedDue=(n)=>mm.evaluate(async(n)=>{const{newState}=await import('./js/deck.js'),{ensureMap}=await import('./js/map.js');const g=window.__cards,s=newState('son'),m=ensureMap(s);m.at='d1-01';m.best=12;
+    m.worlds['d1-01']={castle:null,cleared:{},stamps:{},seen:'2026-11-30'};
+    const inWorld=new Set(g.ix.byId['d1-01'].map.nodes.flatMap(x=>x.words||[]));
+    for(const w of g.words.filter(w=>w.ko&&!inWorld.has(w.id)).slice(0,n))s.words[w.id]={st:'review',step:1,due:'2026-11-30',lastDay:'2026-11-27',firstDay:'2026-11-20',lapses:0};
+    localStorage.setItem('cards.v0.p.son',JSON.stringify(s));},n);
+  await seedDue(30); await mm.click('[data-act=pick][data-id=son]'); await mm.waitForSelector('.world');
+  const onMap=await mm.evaluate(()=>({monster:!!document.querySelector('#world .map-monster[data-id=monster]'),goal:document.querySelector('.dockbtn[data-id=bonus] .lbl')?.textContent||''}));
+  await startNode(mm,'A1'); await play(mm); await mm.waitForSelector('.tiles');
+  const afterTile=await mm.evaluate(()=>{const b=document.querySelector('.go');return{act:b.dataset.act,id:b.dataset.id,text:b.textContent};});
+  await mm.click('.go'); await mm.waitForSelector(READY); const chained=await mm.evaluate(()=>window.__cards.node?.kind);
+  await play(mm); await mm.waitForSelector('.tiles');
+  const afterMonster=await mm.evaluate(()=>{const b=document.querySelector('.go');return{act:b.dataset.act,id:b.dataset.id,text:b.textContent};});
+  ok('MM1: the monster stands on the map; after a village run the big button is the monster, after the monster it is the lightning round with the 왕짐 goal',
+    onMap.monster&&/왕짐까지 8개/.test(onMap.goal)&&afterTile.act==='chain'&&afterTile.id==='monster'&&/몬스터가 나타났어요/.test(afterTile.text)&&chained==='monster'&&
+    afterMonster.act==='chain'&&afterMonster.id==='bonus'&&/번개 라운드 준비 완료! \(왕짐까지 8개\)/.test(afterMonster.text),JSON.stringify({onMap,afterTile,chained,afterMonster}));
+  await mm.goto(BASE+'?set=demo&today=2026-12-01&triage=off&seed=7&sound=off&fast=1&storm=off&final=off&pin=off'); await mm.waitForSelector('.profiles');
+  await seedDue(30); await mm.click('[data-act=pick][data-id=son]'); await mm.waitForSelector('.world');
+  await mm.click('#world .map-monster'); await mm.waitForSelector(READY);
+  ok('MM2: pressing the monster on the map starts the review monster run',await mm.evaluate(()=>window.__cards.node?.kind==='monster'));
+  await mmCtx.close();
 
   // C-017 identity overlays and measured idle movement.
   const kidsOut='/tmp/c017-screens';

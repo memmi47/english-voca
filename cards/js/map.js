@@ -12,9 +12,10 @@ export const BAT = { cap: 40, min: 20, max: 80, test: 25, up: 0.9, down: 0.7, st
 //   batOverdue: the bat also comes when overdue reviews reach this many times the gauge capacity (0 = off)
 //   batDebtFixed: measure that against the starting capacity (BAT.cap), not the capacity the last test left
 //   batGrace: a review counts as overdue only after this many days past its date (0 = from the next day)
-//   batRest: never two bats in a row (batRested). Off until the user chooses (2026-11-29): alone it lets the backlog grow for a
-//            child who skips the monster; with tileDueMax 40 the simulation keeps memory as before but village runs get longer.
-export const RULES = { tileDue: 8, tileDueMax: 20, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0, batRest: false };
+//   batRest: never two bats in a row (batRested). On since 2026-11-29 (user): alone it let the backlog grow for a child who
+//            skips the monster, so tile runs carry up to 30 reviews (tileDueMax 20 -> 30) while the monster is brought onto the
+//            map and offered at the end of a run. Lower tileDueMax again once the children play the monster.
+export const RULES = { tileDue: 8, tileDueMax: 30, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0, batRest: true };
 // Tile triage (docs/LEARNING_VALUE_SPEC.md 2.3, 2.4; card T-003). on: false = every new word is asked one card at a time, as before.
 //   spotFrom: this many passed words get two spot checks (fewer: one)   sample: cards per bunch check   auditDays: when a bunch is checked
 //   splitDays: a bunch with a miss: the other words get their first check this many days later   auditsPerRun: bunches checked in one run

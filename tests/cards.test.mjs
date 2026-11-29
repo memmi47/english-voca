@@ -496,8 +496,8 @@ test('G6c: a world whose post office still has letters to sort is not blocked by
   const after = view(s, D1); assert.equal(after.sort.left, 0); assert.equal(after.bat.full, true);
 });
 
-oldTest('G7: a tile run carries more reviews when more are waiting: half of the backlog, between 8 and 20', () => {
-  assert.deepEqual([0, 10, 16, 17, 30, 40, 500].map(tileDue), [8, 8, 8, 9, 15, 20, 20]);
+oldTest('G7: a tile run carries more reviews when more are waiting: half of the backlog, between 8 and 30 (30 since 2026-11-29, was 20)', () => {
+  assert.deepEqual([0, 10, 16, 17, 30, 40, 60, 500].map(tileDue), [8, 8, 8, 9, 15, 20, 30, 30]);
   const s = newState('son'); WORDS.slice(20, 60).forEach((w) => { s.words[w.id] = { st: 'review', step: 1, due: D1, lastDay: '2026-11-01', firstDay: '2026-11-01', lapses: 0 }; });
   ensureMap(s).bat.cap = 80; const node = nodeRun(IX, view(s), 'A1', s, WORDS, mulberry32(1)); assert.equal(node.scope.duePerRun, 20);
   const run = mkRun(s, node); assert.equal(run.queue.filter((q) => q.role === 'review').length, 20);

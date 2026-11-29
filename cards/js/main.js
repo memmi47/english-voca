@@ -3,7 +3,7 @@ import { Run, newState, gradeOf, gradeCounts, mulberry32, shuffle, isSight, CFG,
 import { Sound } from './sound.js';
 import { GAME_NAMES, GAME_TYPES, gamePlan, playLevel, mountGame } from './games.js';
 import { HANG, hangmanPick, spellable, buildCrossword, mountHangman, mountCrossword } from './wordgames.js';
-import { ensureMap, dueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
+import { ensureMap, batState, dueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
 import { indexWorlds, worldView, atlasView, currentWorld, nodeRun, finaleRun, settleWorld, enterWorld, stampGame, goldStamp, finishCastle, finishFinale, FINAL, worldWords, worldOpen, reach, setLeftOutKinds, startTile, sortView, sortPage } from './world.js';
 import { Sync, mergeCards } from './sync.js';
 import { loadRecord, compact, totals, readBackup, migrate, setAside } from './store.js';
@@ -397,12 +397,12 @@ function today(id, msg = '', wid = null) {
   <div class="batgauge ${v.bat.full ? 'full' : ''}" id="batgauge" title="새 단어를 만나면 차고 복습하면 줄어요. 복습을 미뤄도 차요. 가득 차면 박쥐 시험!">${anim('bat-a', 'bat-b', 32)}<div class="batbar"><i style="width:${Math.min(100, Math.round(v.bat.fill / v.bat.cap * 100))}%"></i></div><b>${v.bat.fill}/${v.bat.cap}</b></div></div>
   ${castleGate(v.gate,v.castle.status === 'cleared')}${giftNote(w.id)}
   ${firstTileHint ? '<p class="first-tile-hint">봉투 하나를 골라 눌러 봐!</p>' : ''}
-  <div class="world" id="world" data-world="${esc(w.id)}">${terrain(w)}${!FAST && v.bat.full ? anim('bat-a','bat-b',48,'flying-bats') : ''}${nodes.join('')}${houses.join('')}${stormLayer(w, st, storm, ev, held, at)}</div>
+  <div class="world" id="world" data-world="${esc(w.id)}">${terrain(w)}${!FAST && v.bat.full ? anim('bat-a','bat-b',48,'flying-bats') : ''}${nodes.join('')}${houses.join('')}${stormLayer(w, st, storm, ev, held, at)}${monsterLayer(w, st, v, at, storm)}</div>
   <p class="msg" id="msg">${esc(hint)}</p>
   <div class="dock">${v.sort?.left ? dock('post', big('post-office'), `우체국 편지 ${v.sort.left}`, v.bat.full ? 'blocked' : 'open', 'post') : ''}${v.bat.full ? dock('bat', anim('bat-a', 'bat-b', 48, 'fast'), '박쥐 시험', 'open', 'mon') : ''}
     ${v.monster.present ? dock('monster', anim('monster-a', 'monster-b', 48), `복습 몬스터 ${v.monster.count}`, 'open', 'mon') : ''}
     ${v.review.present ? dock('review', spr('envelope', 48), `복습 ${v.review.count}장`, v.bat.full ? 'blocked' : 'open') : ''}
-    ${dock('bonus', `<svg class="spr" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><use href="#mailbox" width="64" height="64"/></svg>`, '번개 집', v.bonus.status === 'used' ? 'cleared' : v.bonus.status === 'open' ? 'open' : 'locked')}</div>
+    ${dock('bonus', `<svg class="spr" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><use href="#mailbox" width="64" height="64"/></svg>`, `번개 집${lightningGoal(st) ? ' · ' + lightningGoal(st) : ''}`, v.bonus.status === 'used' ? 'cleared' : v.bonus.status === 'open' ? 'open' : 'locked')}</div>
   <div class="bag"><b class="bag-title">아이템 가방</b><button class="help-q" data-act="items-help" aria-label="아이템은 어떻게 얻고 써요?">?</button>${Object.entries(ITEMS).map(([k, it]) => `<button class="item ${v.bag === k ? 'sel' : ''}" data-act="bag" data-item="${k}" ${m.items[k] < 1 ? 'disabled' : ''} title="${esc(it.info)}"><span class="item-pic">${spr(ITEM_SPR[k], 40)}<b>×${m.items[k]}</b></span><small class="item-what">${ITEM_SHORT[k]}</small></button>`).join('')}
     <span class="mut small">${v.bag ? esc(ITEMS[v.bag].name + ': ' + ITEMS[v.bag].info) : '아이템을 눌러 고르면 다음 판에서 저절로 써요'}</span>
     <p class="bag-how" id="baghow" hidden>얻는 법: 복습 몬스터를 물리치면 하나, 번개 집에서 3개 이상 맞히면 하나(하루 한 번). 쓰는 법: 눌러서 고르면 다음 판에서 저절로 써요. 안 쓴 방패 버섯은 돌아와요.</p></div>
@@ -423,6 +423,27 @@ function stormLayer(w, st, storm, ev, held, at) {
   if (storm && !FAST) out += `<span class="storm-leaf" style="${at(w._nodes[storm.node])}">${spr('c014-leaf',27)}</span>`;
   if (ev && ev.event === 'gone' && w._nodes[ev.node]) out += `<div class="stormfx gone" id="stormgone" style="${at(w._nodes[ev.node])}">${spr('fx-storm-gone', 48)}</div>`;
   return out;
+}
+// The review monster stands on the map (user 2026-11-29: the dock button was rarely pressed): on the way from the courier
+// to the nearest new village, one step ahead, so it is seen where the child is going. Pressing it starts the monster run.
+function monsterLayer(w, st, v, at, storm) {
+  if (!v.monster.present || v.bat.full) return '';
+  const here = w._nodes[hereOf(st, w)] ? hereOf(st, w) : w.map.startNodeId;
+  const open = new Set(v.nodes.filter((n) => n.status === 'open').map((n) => n.id));
+  const prev = new Map([[here, null]]), q = [here]; let goal = null;
+  for (const id of q) { if (open.has(id)) { goal = id; break; } for (const nx of w._adj[id] || []) if (!prev.has(nx)) { prev.set(nx, id); q.push(nx); } }
+  let spot = here; if (goal) { let id = goal; while (prev.get(id) && prev.get(id) !== here) id = prev.get(id); spot = id; }
+  if (storm && storm.node === spot) spot = here;
+  const a = w._nodes[here], n = w._nodes[spot]; if (!a || !n) return '';
+  // Halfway along the path from the courier, so it never covers a village stone that a child means to press.
+  const mid = spot === here ? { x: a.x + 60, y: a.y } : { x: (a.x + n.x) / 2, y: (a.y + n.y) / 2 };
+  return `<button class="map-monster" data-act="node" data-id="monster" data-node="${esc(spot)}" style="${at(mid)}" aria-label="복습 몬스터 ${v.monster.count}장: 물리치면 별 2배">${anim('monster-a', 'monster-b', 48)}<span class="mm-say">별 2배!</span></button>`;
+}
+// The next 왕짐 a better lightning score opens (user 2026-11-29: a goal makes the bonus house worth a visit).
+function lightningGoal(st) {
+  const best = st?.map?.best || 0;
+  const next = CARRIES.filter((c) => c.goal === 'best' && !st?.map?.bought?.[c.id] && c.n > best).sort((a, b) => a.n - b.n)[0];
+  return next ? `왕짐까지 ${next.n - best}개` : '';
 }
 function slideStorm(w, ev, storm) {
   if (!storm || !ev || ev.event !== 'move' || FAST) return; const b = $('#storm'); const n = w._nodes[storm.node]; if (!b || !n) return;
@@ -1260,7 +1281,8 @@ function endRun(reason) {
   if (ww.castle?.final || ww.finale?.final) lines.push(`<div class="gain" id="finalnext">${spr('envelope', 32)} 마지막 관문이 남았어요: ${ww.castle?.final ? '단어 맞히기' : '십자말풀이'}</div>`);
   if (ww.finale?.pass && !ww.finale.final && ww.finale.outro) lines.push(`<p class="story">${esc(ww.finale.outro)}</p>`);
   if (ww.finale?.pass && !ww.finale.final) lines.push(`<p class="story">${ww.nextContinent ? `${esc(ro(ww.nextContinent.name))} 가는 길이 열렸어요!` : '모든 편지를 전했어요. 집으로 돌아가요!'}</p>`);
-  if (rw.bat) lines.push(rw.bat.done ? `<p class="mut">${rw.bat.ok}/${rw.bat.total}장 맞혔어요 (${pc(rw.bat.acc)}%). ${rw.batFull ? '' : '박쥐 게이지가 0으로 돌아가요. '}${rw.bat.acc >= 0.9 ? '아주 잘 외우고 있어요. 다음 박쥐는 더 늦게 와요.' : rw.bat.acc < 0.7 ? '다음 박쥐는 조금 더 일찍 올 거예요. 틀린 카드는 다시 나와요.' : ''}</p>` : '<p class="mut">시험을 다 마치면 박쥐가 사라져요.</p>');
+  const batLeft = rw.bat?.done && !rw.batFull ? batState(G.st, todayISO()) : null;   // never two bats in a row: put-off reviews may bring it back after one run
+  if (rw.bat) lines.push(rw.bat.done ? `<p class="mut">${rw.bat.ok}/${rw.bat.total}장 맞혔어요 (${pc(rw.bat.acc)}%). ${rw.batFull ? '' : batLeft?.byDebt ? `미뤄 둔 복습이 ${batLeft.overdue}장 남았어요. 다른 판을 한 번 하면 박쥐가 다시 와요. ` : '박쥐 게이지가 0으로 돌아가요. '}${rw.bat.acc >= 0.9 ? '아주 잘 외우고 있어요. 다음 박쥐는 더 늦게 와요.' : rw.bat.acc < 0.7 ? '다음 박쥐는 조금 더 일찍 올 거예요. 틀린 카드는 다시 나와요.' : ''}</p>` : '<p class="mut">시험을 다 마치면 박쥐가 사라져요.</p>');
   if (batNow && node.kind !== 'bat') lines.push(`<div class="gain bat">${anim('bat-a', 'bat-b', 32)} 박쥐 게이지가 가득 찼어요!</div>`);
   if (batNow && node.kind === 'bat') lines.push('<p class="mut">미뤄 둔 복습이 아직 많아요. 박쥐가 한 번 더 와요.</p>');
   const exam = ww.castle || ww.finale; if (exam && !exam.pass) lines.push(`<p class="mut">${exam.ok}/${exam.total}장 맞혔어요. ${pc(exam.need)}% 이상이면 통과예요. 틀린 카드는 내일 다시 나와요.</p>`);
@@ -1270,8 +1292,13 @@ function endRun(reason) {
   const giftGain = giftResults(owned);
   const resultCards = exam ? `<span>뜻을 맞힌 단어</span> <b>${exam.ok}개 / ${exam.total}</b>` : `<b>${rec.cards}</b><span>푼 카드</span>`;
   const finalNext = ww.castle?.final ? ['node', '▶ 마지막 관문', G.world.map.castleNodeId] : ww.finale?.final ? ['finale', '▶ 마지막 관문', node.cid] : node.tag === 'practice:final' && G.finalAgain ? G.finalAgain : null;
-  const go = finalNext ? finalNext : celebration ? ['celebration-atlas','세계 지도 보기'] : batNow ? ['bat-go', '박쥐 시험'] : ww.key && ww.nextWorld ? ['goworld', `▶ ${ro(ww.nextWorld.name)}`] : ww.finale?.pass && ww.nextContinent ? ['goworld', `▶ ${ro(ww.nextContinent.name)}`] : ['today', '▶ 지도로'];
-  const goId = finalNext ? finalNext[2] : ww.key && ww.nextWorld ? ww.nextWorld.id : ww.finale?.pass && ww.nextContinent ? ww.nextContinent.worlds[0].id : '';
+  let go = finalNext ? finalNext : celebration ? ['celebration-atlas','세계 지도 보기'] : batNow ? ['bat-go', '박쥐 시험'] : ww.key && ww.nextWorld ? ['goworld', `▶ ${ro(ww.nextWorld.name)}`] : ww.finale?.pass && ww.nextContinent ? ['goworld', `▶ ${ro(ww.nextContinent.name)}`] : ['today', '▶ 지도로'];
+  let goId = finalNext ? finalNext[2] : ww.key && ww.nextWorld ? ww.nextWorld.id : ww.finale?.pass && ww.nextContinent ? ww.nextContinent.worlds[0].id : '';
+  // The review monster and the lightning round are offered right here, as the big button (user 2026-11-29: the map buttons
+  // were rarely pressed). Only when nothing more important comes next, and never right after the same kind of run.
+  if (go[0] === 'today' && G.world && !G.readonly && !G.stormEv && !stormBlocks(G.st, G.world.id, G.ix)) { const after = worldView(G.ix, G.world, G.st, todayISO());
+    if (after.monster.present && node.kind !== 'monster' && !after.bat.full) { go = ['chain', `몬스터가 나타났어요! 물리치면 별 2배`]; goId = 'monster'; }
+    else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
   $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
   <div class="tiles"><div class="result-cards">${resultCards}</div><div><b>1</b><span>몬스터와 한 판</span></div><div><b>${rec.learned}</b><span>새로 배운 카드</span></div></div>
   ${ups.length ? `<p class="mut">등급이 오른 카드</p><div class="minis">${ups.map((c) => miniCard(G.byId[c.id], c.to)).join('')}</div>` : ''}
@@ -1689,6 +1716,7 @@ async function onClick(e) {
     case 'finale': { const c = atlasView(G.ix, G.st).find((x) => x.id === b.dataset.id); if (c.finale.status === 'open') return start('finale:' + c.id);
       $('#msg').textContent = c.finale.status === 'cleared' ? '이 큰 성은 이미 깼어요.' : c.finale.status === 'pending' ? MSG.soon : c.gate ? `${c.name}: ${continentGateText(c.gate)}. 세계 성을 모두 깨고 마을을 더 돌아봐요. 왕관은 선택해서 모아요.` : `${c.name}의 왕관을 모두 모으면 열려요 (${c.crowns}/${c.total}).`; return; }
     case 'node': return nodeClick(b.dataset.id);
+    case 'chain': return b.dataset.id === 'bonus' ? startLightning() : start(b.dataset.id);   // offered on the end screen of a run
     case 'storm': if (G.view === 'today' && worldView(G.ix, G.world, G.st, todayISO()).bat.full) { $('#msg').textContent = MSG.blocked; return; } return startStorm();
     case 'st-opt': return stormPick(Number(b.dataset.i));
     case 'st-next': return stormNext();

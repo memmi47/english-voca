@@ -540,3 +540,10 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 .gear.shop{background:#fff4d5;border-color:#c99a3b}.gear.shop .buy{margin-top:2px;padding:4px 8px;font-size:13px;font-weight:700;background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .gear.shop .buy:disabled{opacity:.55;box-shadow:none}.gear.shop.asking .buy{background:#ffe08a}.gear.shop .buy-no{font-size:12px;min-height:0;padding:2px 8px}
 .gear .goal-now{opacity:.75}
+
+/* Review monster on the map (user 2026-11-29): one step ahead of the courier, bobbing, with a short reward note. */
+.map-monster{position:absolute;z-index:4;width:min(6.4vw,64px);height:min(6.4vw,64px);transform:translate(-50%,-75%);padding:0;border:0;background:none;line-height:0}
+.map-monster .anim2,.map-monster .spr{width:100%;height:100%;filter:drop-shadow(3px 3px 0 rgba(35,63,58,.45))}.map-monster>.anim2{animation:hop .9s steps(2) infinite}
+.map-monster .mm-say{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;line-height:1;background:var(--paper);border:2px solid var(--ink);padding:2px 5px}
+.motion-quiet .map-monster>.anim2{animation:none}
+@media(prefers-reduced-motion:reduce){.map-monster>.anim2{animation:none}}
