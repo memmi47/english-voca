@@ -4524,35 +4524,20 @@
     "src": "wiktionary",
     "ref": "alien@544391"
   },
-  "W0414:기본:boy:1": {
-    "en": "The boy is smiling.",
-    "src": "tatoeba",
-    "ref": "13131838"
-  },
   "W0446:기본:brother:1": {
     "en": "My brother still lives with our parents.",
     "src": "wordnet",
     "ref": "09876454-n"
   },
   "W0532:기본:captain:1": {
-    "en": "The captain is the last to abandon ship.",
-    "src": "wiktionary",
-    "ref": "captain@526706"
-  },
-  "W0633:기본:child:1": {
-    "src": "tatoeba",
-    "ref": "68326",
-    "en": "That child is full of mischief."
+    "en": "The captain is the leader of the ship.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0891:기본:crowd:1": {
     "en": "The crowd were asked to go home.",
     "src": "wiktionary",
     "ref": "crowd@476204"
-  },
-  "W0932:기본:dad:1": {
-    "en": "My dad is not home at the moment.",
-    "src": "tatoeba",
-    "ref": "453910"
   },
   "W0953:기본:daughter:1": {
     "en": "I am her father and she is my daughter.",
@@ -4568,11 +4553,6 @@
     "en": "She's been a friend of mine for many years.",
     "src": "wiktionary",
     "ref": "friend@555666"
-  },
-  "W1566:기본:girl:1": {
-    "en": "The girl in a blue coat is my daughter.",
-    "src": "tatoeba",
-    "ref": "34116"
   },
   "W1610:기본:grandfather:1": {
     "en": "My grandfather cannot walk without a walking stick.",
@@ -4590,9 +4570,9 @@
     "ref": "group@556871"
   },
   "W1992:기본:kid:1": {
-    "en": "They were able to send their kids to college.",
-    "src": "wordnet",
-    "ref": "09918248-n"
+    "en": "The kids played tag in the park.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2189:기본:man:1": {
     "en": "He was a young man with blue eyes.",
@@ -4609,11 +4589,6 @@
     "src": "tatoeba",
     "ref": "44690"
   },
-  "W2339:기본:mother:1": {
-    "en": "My mother said that she was all right.",
-    "src": "tatoeba",
-    "ref": "320821"
-  },
   "W2593:기본:parent:1": {
     "en": "Did you show this to your parents too?",
     "src": "tatoeba",
@@ -4625,9 +4600,9 @@
     "ref": "person@560111"
   },
   "W3113:기본:robot:1": {
-    "en": "Robots are used to manufacture cars.",
-    "src": "tatoeba",
-    "ref": "681422"
+    "en": "The robot can clean the whole house.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3147:기본:ruler:1": {
     "en": "A ruler helps one to draw a straight line.",
@@ -4650,14 +4625,14 @@
     "ref": "witch@529821"
   },
   "W4219:기본:woman:1": {
-    "en": "My wife is a good woman.",
-    "src": "wiktionary",
-    "ref": "woman@543815"
+    "en": "A woman is waiting at the bus stop.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0005:기본:able:1": {
-    "en": "You will not be able to catch the train.",
-    "src": "tatoeba",
-    "ref": "16566"
+    "en": "Birds are able to fly high in the sky.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0061:기본:afraid:1": {
     "en": "I'm a little afraid of making mistakes.",
@@ -4670,9 +4645,9 @@
     "ref": "alone@539411"
   },
   "W0121:기본:angry:1": {
-    "en": "He embarrassed her, so she was angry.",
-    "src": "wiktionary",
-    "ref": "angry@530911"
+    "en": "She was angry when he broke her toy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0251:기본:bad:1": {
     "en": "Skipping school is a bad thing to do.",
@@ -4700,9 +4675,9 @@
     "ref": "dangerous@560104"
   },
   "W1045:기본:difficult:1": {
-    "en": "It is not so difficult as you think.",
-    "src": "tatoeba",
-    "ref": "42500"
+    "en": "This puzzle is too difficult for me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1170:기본:easy:1": {
     "en": "The teacher gave an easy test to her students.",
@@ -4750,9 +4725,9 @@
     "ref": "ready@508655"
   },
   "W2965:기본:real:1": {
-    "en": "Strange as the story sounded, the story was real.",
-    "src": "wiktionary",
-    "ref": "real@544297"
+    "en": "Is that a real dinosaur bone?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3157:기본:sad:1": {
     "en": "It was a sad movie.",
@@ -4770,14 +4745,14 @@
     "ref": "3259481"
   },
   "W3350:기본:silly:1": {
-    "en": "Sometimes it's hard to believe how silly students can be.",
-    "src": "wiktionary",
-    "ref": "silly@563537"
+    "en": "The clown made silly faces at us.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3355:기본:simple:1": {
-    "en": "She was poor and only had a simple dress.",
-    "src": "wiktionary",
-    "ref": "simple@530103"
+    "en": "The rules of this game are simple.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3679:기본:sure:1": {
     "en": "The student was sure that his answer was correct.",
@@ -4785,14 +4760,14 @@
     "ref": "sure@544163"
   },
   "W3773:기본:terrible:1": {
-    "en": "Please don't say such terrible things.",
-    "src": "tatoeba",
-    "ref": "5251896"
+    "en": "I had a terrible dream last night.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4250:기본:wrong:1": {
-    "en": "I think that what you're doing is wrong.",
-    "src": "tatoeba",
-    "ref": "7136875"
+    "en": "That answer is wrong, so try again.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1338:기본:famous:1": {
     "en": "Her uncle is a famous doctor.",
@@ -4820,14 +4795,14 @@
     "ref": "heavy@544775"
   },
   "W1812:기본:human:1": {
-    "en": "Every person has human rights.",
-    "src": "wiktionary",
-    "ref": "human@563890"
+    "en": "The human body has many bones.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1860:기본:important:1": {
-    "en": "Since it's so important, I'll take care of it.",
-    "src": "tatoeba",
-    "ref": "9580599"
+    "en": "It is important to brush your teeth.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2064:기본:left:1": {
     "en": "The shop is on your left.",
@@ -4845,9 +4820,9 @@
     "ref": "old@543843"
   },
   "W2657:기본:perfect:1": {
-    "en": "That's a perfect example of how to start a business.",
-    "src": "wiktionary",
-    "ref": "perfect@544906"
+    "en": "She got a perfect score on the test.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2764:기본:poor:1": {
     "en": "This work is to help the poor.",
@@ -4860,14 +4835,14 @@
     "ref": "13163536"
   },
   "W3406:기본:slow:1": {
-    "en": "He was slow in reacting to the news.",
-    "src": "wordnet",
-    "ref": "00980527-a"
+    "en": "A snail is very slow.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4189:기본:wild:1": {
-    "en": "We were lost in the wild for a week.",
-    "src": "wiktionary",
-    "ref": "wild@553165"
+    "en": "Wild animals live in the forest.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4272:기본:young:1": {
     "en": "The young lion plays with his brothers and sisters.",
@@ -4875,14 +4850,14 @@
     "ref": "young@549788"
   },
   "W0069:기본:agree:1": {
-    "en": "We agree that it will probably rain this afternoon.",
-    "src": "wiktionary",
-    "ref": "agree@545687"
+    "en": "We agree that the movie was fun.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0087:기본:allow:1": {
-    "en": "I allow food in my car.",
-    "src": "wiktionary",
-    "ref": "allow@557077"
+    "en": "Mom will allow us to play after dinner.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0193:기본:ask:1": {
     "en": "Let me ask my mom if I can go.",
@@ -4895,14 +4870,14 @@
     "ref": "be@562171"
   },
   "W0319:기본:begin:1": {
-    "src": "wiktionary",
-    "ref": "begin@549626",
-    "en": "A journey always begins with a first step."
+    "en": "School begins at nine in the morning.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0324:기본:believe:1": {
-    "en": "I believe that the man told the truth.",
-    "src": "wiktionary",
-    "ref": "believe@537087"
+    "en": "I believe you, because you never lie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0406:기본:bounce:1": {
     "en": "The tennis ball bounced off the wall.",
@@ -4915,9 +4890,9 @@
     "ref": "7148569"
   },
   "W0539:기본:care:1": {
-    "en": "Most people don't care about things like that.",
-    "src": "tatoeba",
-    "ref": "11099218"
+    "en": "I care about my little sister.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0616:기본:check:1": {
     "en": "Please check your test before handing it to the teacher.",
@@ -4980,9 +4955,9 @@
     "ref": "decide@544045"
   },
   "W1108:기본:double:1": {
-    "en": "We need to double the number of people buying it.",
-    "src": "wiktionary",
-    "ref": "double@543342"
+    "en": "If you double two, you get four.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1128:기본:dress:1": {
     "en": "I dressed my little sister for school this morning.",
@@ -4990,9 +4965,9 @@
     "ref": "dress@550341"
   },
   "W1132:기본:drive:1": {
-    "en": "I am busy this week because I practice driving.",
-    "src": "tatoeba",
-    "ref": "3120701"
+    "en": "Dad will drive us to school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1171:기본:eat:1": {
     "en": "What did you eat for dinner last night?",
@@ -5015,9 +4990,9 @@
     "ref": "feel@564481"
   },
   "W1392:기본:find:1": {
-    "en": "It's hard to find a job in this country.",
-    "src": "tatoeba",
-    "ref": "5988095"
+    "en": "I can't find my other sock.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1396:기본:finish:1": {
     "en": "I just want to finish this today.",
@@ -5035,9 +5010,9 @@
     "ref": "1487419"
   },
   "W1462:기본:forget:1": {
-    "en": "I forget every thing that you tell me.",
-    "src": "wiktionary",
-    "ref": "forget@535327"
+    "en": "Don't forget your lunch box.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1567:기본:give:1": {
     "en": "My mother gave me this stone when I was young.",
@@ -5050,14 +5025,14 @@
     "ref": "7393978"
   },
   "W1643:기본:grow:1": {
-    "src": "wordnet",
-    "ref": "00231557-v",
-    "en": "Her hair doesn't grow much anymore."
+    "en": "Plants grow fast in the warm sun.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1682:기본:hang:1": {
-    "en": "The picture was still hanging on the wall this morning.",
-    "src": "wiktionary",
-    "ref": "hang@560384"
+    "en": "Hang your coat on the hook.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1716:기본:hear:1": {
     "src": "wiktionary",
@@ -5090,9 +5065,9 @@
     "ref": "imagine@544294"
   },
   "W1868:기본:include:1": {
-    "en": "The store always includes the tax in their price.",
-    "src": "wiktionary",
-    "ref": "include@540041"
+    "en": "The price includes a drink and a cookie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1958:기본:join:1": {
     "en": "I will join you on your walk.",
@@ -5115,9 +5090,9 @@
     "en": "I know that I left the key on the table."
   },
   "W2043:기본:laugh:1": {
-    "en": "A teacher should never laugh at his students' mistakes.",
-    "src": "tatoeba",
-    "ref": "19056"
+    "en": "We laugh at the funny clown.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2059:기본:learn:1": {
     "en": "You have to learn from your own mistakes.",
@@ -5155,9 +5130,9 @@
     "ref": "265917"
   },
   "W2400:기본:need:1": {
-    "en": "We need to learn to live with what we have.",
-    "src": "tatoeba",
-    "ref": "9688156"
+    "en": "Plants need water and sun to grow.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2455:기본:notice:1": {
     "en": "You didn't even notice that I cut my hair.",
@@ -5175,14 +5150,14 @@
     "ref": "paint@563152"
   },
   "W2717:기본:plan:1": {
-    "en": "When do you plan on starting the new job?",
-    "src": "wiktionary",
-    "ref": "plan@564729"
+    "en": "We plan to visit Grandma this weekend.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2800:기본:practice:1": {
-    "en": "The class was going to practice writing skills for homework.",
-    "src": "wiktionary",
-    "ref": "practice@530481"
+    "en": "I practice the piano every day.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2813:기본:prepare:1": {
     "en": "The mother prepared food for the meal.",
@@ -5230,9 +5205,9 @@
     "ref": "remember@530631"
   },
   "W3033:기본:repeat:1": {
-    "en": "I don't want to have to repeat typing this.",
-    "src": "wiktionary",
-    "ref": "repeat@544607"
+    "en": "Please repeat the word after me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3073:기본:return:1": {
     "en": "I will have finished the work before you return.",
@@ -5255,9 +5230,9 @@
     "en": "We could see the sunset from the window."
   },
   "W3263:기본:sell:1": {
-    "en": "If I were you, I wouldn't sell your land.",
-    "src": "tatoeba",
-    "ref": "8525170"
+    "en": "We sell lemonade in front of our house.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3265:기본:send:1": {
     "en": "Could you send the photo that was taken yesterday?",
@@ -5305,14 +5280,14 @@
     "ref": "sleep@543596"
   },
   "W3417:기본:smile:1": {
-    "en": "She smiled her thanks.",
-    "src": "wordnet",
-    "ref": "01067512-v"
+    "en": "She smiled when she saw the puppy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3494:기본:speak:1": {
-    "en": "He speaks with him daily.",
-    "src": "wiktionary",
-    "ref": "speak@535052"
+    "en": "Please speak more slowly.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3503:기본:spend:1": {
     "src": "wordnet",
@@ -5340,9 +5315,9 @@
     "ref": "01925338-v"
   },
   "W3601:기본:stop:1": {
-    "en": "She stopped in front of a store window.",
-    "src": "wordnet",
-    "ref": "01860795-v"
+    "en": "The car stopped at the red light.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3709:기본:swim:1": {
     "en": "I don't like boats because I can't swim.",
@@ -5365,9 +5340,9 @@
     "ref": "think@534253"
   },
   "W3882:기본:touch:1": {
-    "en": "After the accident, he lost his sense of touch.",
-    "src": "wiktionary",
-    "ref": "touch@543838"
+    "en": "Don't touch the hot stove.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3912:기본:travel:1": {
     "en": "I usually keep a diary when I travel.",
@@ -5375,9 +5350,9 @@
     "ref": "255509"
   },
   "W3945:기본:try:1": {
-    "en": "As much as I tried, I couldn't understand it.",
-    "src": "wiktionary",
-    "ref": "try@545059"
+    "en": "Try to catch the ball with both hands.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3986:기본:understand:1": {
     "src": "tatoeba",
@@ -5385,9 +5360,9 @@
     "en": "There are many words that I don't understand."
   },
   "W4034:기본:use:1": {
-    "en": "Why didn't you use a pay phone?",
-    "src": "tatoeba",
-    "ref": "1886497"
+    "en": "You can use my pencil.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4082:기본:visit:1": {
     "en": "How often do you visit your grandparents?",
@@ -5405,14 +5380,14 @@
     "ref": "wake@459416"
   },
   "W4112:기본:want:1": {
-    "en": "You might want to study more for your tests.",
-    "src": "wiktionary",
-    "ref": "want@544157"
+    "en": "I want a glass of water.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4121:기본:watch:1": {
-    "en": "Watch how the dog chases the cats away.",
-    "src": "wordnet",
-    "ref": "02131963-v"
+    "en": "We watch the birds from the window.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4192:기본:will:1": {
     "en": "I will go to the store.",
@@ -5420,9 +5395,9 @@
     "ref": "will@562664"
   },
   "W4196:기본:win:1": {
-    "en": "I knew it would be impossible for me to win.",
-    "src": "tatoeba",
-    "ref": "2952307"
+    "en": "Our team will win the game today.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4210:기본:wish:1": {
     "en": "I wish I could go home now.",
@@ -5430,9 +5405,9 @@
     "ref": "01824339-v"
   },
   "W4236:기본:worry:1": {
-    "en": "I don't know why she is this worried.",
-    "src": "tatoeba",
-    "ref": "1265240"
+    "en": "Don't worry, I will help you.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4247:기본:write:1": {
     "en": "Listen to what I say and write it down.",
@@ -5455,9 +5430,9 @@
     "ref": "aloud@551192"
   },
   "W1203:기본:else:1": {
-    "en": "OK, he's cute, but what else has he got?",
-    "src": "wiktionary",
-    "ref": "else@532656"
+    "en": "Who else is coming to the party?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2423:기본:nice:1": {
     "en": "I wanted to do something nice for you.",
@@ -5465,9 +5440,9 @@
     "ref": "2025908"
   },
   "W0033:기본:action:1": {
-    "en": "It's now time to take action.",
-    "src": "tatoeba",
-    "ref": "9009282"
+    "en": "His quick action saved the little cat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0749:기본:company:1": {
     "en": "He works for a big company.",
@@ -5478,11 +5453,6 @@
     "en": "I keep my gold in a safe.",
     "src": "wiktionary",
     "ref": "gold@543752"
-  },
-  "W1660:기본:guy:1": {
-    "en": "That guy is always asking his parents for money.",
-    "src": "tatoeba",
-    "ref": "72016"
   },
   "W1768:기본:hole:1": {
     "en": "They dug a hole in the ground for the tree.",
@@ -5524,16 +5494,6 @@
     "src": "wiktionary",
     "ref": "balloon@549625"
   },
-  "W0282:기본:baseball:1": {
-    "en": "What's so interesting about baseball?",
-    "src": "tatoeba",
-    "ref": "3380565"
-  },
-  "W0340:기본:bicycle:1": {
-    "en": "Why don't you buy a bicycle?",
-    "src": "tatoeba",
-    "ref": "7989229"
-  },
   "W0342:기본:bike:1": {
     "en": "The children are riding their bikes.",
     "src": "tatoeba",
@@ -5550,9 +5510,9 @@
     "ref": "60675"
   },
   "W0598:기본:chance:1": {
-    "en": "I might have a chance to do that soon.",
-    "src": "tatoeba",
-    "ref": "7735755"
+    "en": "I finally had a chance to ride a horse.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0650:기본:chorus:1": {
     "en": "He is in the school chorus.",
@@ -5574,15 +5534,10 @@
     "src": "tatoeba",
     "ref": "6260921"
   },
-  "W1765:기본:hockey:1": {
-    "en": "I don't like such sports as boxing and hockey.",
-    "src": "tatoeba",
-    "ref": "33583"
-  },
   "W2273:기본:middle:1": {
-    "en": "A whole is that which has beginning, middle, and end.",
-    "src": "wordnet",
-    "ref": "05868272-n"
+    "en": "The cat sat in the middle of the road.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2686:기본:piano:1": {
     "en": "My older sister plays the piano every day.",
@@ -5603,11 +5558,6 @@
     "en": "This car has only one door on each side.",
     "src": "wiktionary",
     "ref": "side@543908"
-  },
-  "W3446:기본:soccer:1": {
-    "en": "How many times a week does the soccer team practice?",
-    "src": "tatoeba",
-    "ref": "266412"
   },
   "W3471:기본:song:1": {
     "en": "That song sounds beautiful.",
@@ -5639,20 +5589,10 @@
     "src": "wiktionary",
     "ref": "bee@530110"
   },
-  "W0349:기본:bird:1": {
-    "en": "We can have dogs, cats, birds, and so on.",
-    "src": "tatoeba",
-    "ref": "23018"
-  },
   "W0559:기본:cat:1": {
     "en": "Our pet cat has just had kittens.",
     "src": "wiktionary",
     "ref": "cat@563265"
-  },
-  "W0852:기본:cow:1": {
-    "en": "You cannot sell the cow and drink the milk.",
-    "src": "tatoeba",
-    "ref": "19485"
   },
   "W1051:기본:dinosaur:1": {
     "en": "Most dinosaurs were large.",
@@ -5668,11 +5608,6 @@
     "en": "The family went to see the giraffe in the zoo.",
     "src": "wiktionary",
     "ref": "giraffe@519838"
-  },
-  "W1586:기본:goat:1": {
-    "en": "Is this a sheep or a goat?",
-    "src": "tatoeba",
-    "ref": "1635342"
   },
   "W1756:기본:hippopotamus:1": {
     "en": "We saw a big hippopotamus at the zoo.",
@@ -5694,25 +5629,15 @@
     "src": "wiktionary",
     "ref": "lion@534457"
   },
-  "W2317:기본:monkey:1": {
-    "en": "The monkey came down.",
-    "src": "tatoeba",
-    "ref": "53937"
-  },
   "W2674:기본:pet:1": {
-    "en": "It goes without saying that pets are not allowed.",
-    "src": "tatoeba",
-    "ref": "33984"
+    "en": "My pet dog sleeps next to my bed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3506:기본:spider:1": {
     "en": "Some people are afraid of spiders.",
     "src": "tatoeba",
     "ref": "680099"
-  },
-  "W4156:기본:whale:1": {
-    "en": "Have you ever seen a whale?",
-    "src": "tatoeba",
-    "ref": "69421"
   },
   "W4202:기본:wing:1": {
     "en": "If I had wings, I would fly to you.",
@@ -5800,14 +5725,14 @@
     "ref": "40881"
   },
   "W0007:기본:about:1": {
-    "en": "About how many hours does it take by car?",
-    "src": "tatoeba",
-    "ref": "961715"
+    "en": "This book is about a brave little dog.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0008:기본:above:1": {
-    "en": "That office is on the floor above.",
-    "src": "wiktionary",
-    "ref": "above@553476"
+    "en": "A bird flew above our heads.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0031:기본:across:1": {
     "en": "I can see him across the street.",
@@ -5815,14 +5740,14 @@
     "ref": "across@530121"
   },
   "W0083:기본:all:1": {
-    "en": "You know, you can't see all of the moon.",
-    "src": "wiktionary",
-    "ref": "all@547831"
+    "en": "All the children are in the classroom.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0092:기본:along:1": {
-    "en": "She gave him a shirt along with the pants.",
-    "src": "wiktionary",
-    "ref": "along@551193"
+    "en": "We walked along the river to the bridge.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0117:기본:and:1": {
     "en": "The alarm went off and I woke up.",
@@ -5835,19 +5760,19 @@
     "ref": "another@535916"
   },
   "W0141:기본:any:1": {
-    "en": "I would say the same thing to any person.",
-    "src": "wiktionary",
-    "ref": "any@551968"
+    "en": "Do you have any pencils I can use?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0143:기본:anyone:1": {
-    "en": "Anyone who saw the accident should phone the police.",
-    "src": "wiktionary",
-    "ref": "anyone@541327"
+    "en": "Can anyone help me carry this box?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0144:기본:anything:1": {
-    "en": "Is there anything he has not done?",
-    "src": "wiktionary",
-    "ref": "anything@551904"
+    "en": "Is there anything to eat in the kitchen?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0180:기본:around:1": {
     "en": "The fence was built around the house.",
@@ -5855,9 +5780,9 @@
     "ref": "around@554236"
   },
   "W0190:기본:as:1": {
-    "en": "Nothing is the same as it used to be.",
-    "src": "wiktionary",
-    "ref": "as@554253"
+    "en": "He came to the party as a lion.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0207:기본:at:1": {
     "en": "I am at home.",
@@ -5875,14 +5800,14 @@
     "ref": "behind@529736"
   },
   "W0329:기본:below:1": {
-    "en": "To see this point, look at the table below.",
-    "src": "tatoeba",
-    "ref": "57715"
+    "en": "The fish swim below our boat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0401:기본:both:1": {
-    "en": "They found problems at both the schools.",
-    "src": "wiktionary",
-    "ref": "both@530116"
+    "en": "Both of my hands are cold.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0485:기본:but:1": {
     "en": "I don't play tennis, but I play table tennis.",
@@ -5895,29 +5820,29 @@
     "ref": "by@561206"
   },
   "W1112:기본:down:1": {
-    "en": "What goes up on earth must fall down.",
-    "src": "wiktionary",
-    "ref": "down@539737"
+    "en": "The ball rolled down the hill.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1148:기본:during:1": {
-    "en": "I'm always tired because I work during the night.",
-    "src": "wiktionary",
-    "ref": "during@462905"
+    "en": "I fell asleep during the movie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1154:기본:each:1": {
-    "en": "They each have good points and bad points.",
-    "src": "wiktionary",
-    "ref": "each@471394"
+    "en": "Each child has one apple.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1186:기본:eight:1": {
-    "en": "Most people work about eight hours a day.",
-    "src": "wiktionary",
-    "ref": "eight@542048"
+    "en": "A spider has eight legs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1234:기본:enough:1": {
-    "en": "The noise was enough to wake her.",
-    "src": "wiktionary",
-    "ref": "enough@532150"
+    "en": "I have enough money to buy the candy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1267:기본:every:1": {
     "en": "Do you think eating breakfast every day is important?",
@@ -5925,9 +5850,9 @@
     "ref": "8180162"
   },
   "W1268:기본:everybody:1": {
-    "en": "Everybody seems to pay attention to what he says.",
-    "src": "tatoeba",
-    "ref": "22094"
+    "en": "Everybody in my class likes the new teacher.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1270:기본:everything:1": {
     "en": "I will do everything that I can to help.",
@@ -5935,9 +5860,9 @@
     "ref": "8161176"
   },
   "W1376:기본:few:1": {
-    "en": "There are so many problems and few are easy.",
-    "src": "wiktionary",
-    "ref": "few@523041"
+    "en": "Only a few kids came to the park.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1407:기본:five:1": {
     "en": "We have five toes on each foot.",
@@ -5945,9 +5870,9 @@
     "ref": "five@542045"
   },
   "W1455:기본:for:1": {
-    "en": "It's not good for you to be too relaxed.",
-    "src": "wiktionary",
-    "ref": "for@530334"
+    "en": "This gift is for you.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1476:기본:four:1": {
     "en": "We have four fingers and one thumb on each hand.",
@@ -5959,15 +5884,10 @@
     "src": "wiktionary",
     "ref": "from@500988"
   },
-  "W1706:기본:he:1": {
-    "en": "He was looking for a letter all day long.",
-    "src": "tatoeba",
-    "ref": "3002103"
-  },
   "W1804:기본:how:1": {
-    "en": "This is how to make this machine work.",
-    "src": "wiktionary",
-    "ref": "how@544192"
+    "en": "Can you show me how to tie my shoes?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1817:기본:hundred:1": {
     "en": "There are a hundred centimeters in a meter.",
@@ -5980,9 +5900,9 @@
     "ref": "06692973-n"
   },
   "W1841:기본:if:1": {
-    "en": "It doesn't matter if you have money or not.",
-    "src": "wiktionary",
-    "ref": "if@560128"
+    "en": "If it rains, we will stay inside.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1866:기본:in:1": {
     "en": "The rain came in through the window.",
@@ -5999,11 +5919,6 @@
     "src": "wiktionary",
     "ref": "into@509830"
   },
-  "W1933:기본:it:1": {
-    "en": "It wasn't easy knowing where the ball would go.",
-    "src": "wiktionary",
-    "ref": "it@543899"
-  },
   "W2038:기본:last:1": {
     "en": "When was the last time you saw that cat?",
     "src": "tatoeba",
@@ -6015,24 +5930,24 @@
     "ref": "5112559"
   },
   "W2198:기본:many:1": {
-    "en": "How many times have I walked down this street?",
-    "src": "wiktionary",
-    "ref": "many@543903"
+    "en": "How many apples are in the basket?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2328:기본:more:1": {
-    "en": "A lot more than twenty people came to the meeting.",
-    "src": "wiktionary",
-    "ref": "more@560579"
+    "en": "I want more juice, please.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2335:기본:most:1": {
-    "en": "She does the most cleaning, but the least cooking.",
-    "src": "wiktionary",
-    "ref": "most@560583"
+    "en": "Most of my friends like ice cream.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2350:기본:much:1": {
-    "en": "This is almost as much fun as last week.",
-    "src": "wiktionary",
-    "ref": "much@556736"
+    "en": "How much is this toy?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2421:기본:next:1": {
     "en": "Be quiet, the children are sleeping in the next room.",
@@ -6045,9 +5960,9 @@
     "ref": "nine@542049"
   },
   "W2431:기본:no:1": {
-    "en": "You found me where no one else was looking.",
-    "src": "tatoeba",
-    "ref": "1641"
+    "en": "There is no milk in the fridge.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2451:기본:not:1": {
     "en": "I was not there.",
@@ -6065,9 +5980,9 @@
     "ref": "of@535366"
   },
   "W2493:기본:off:1": {
-    "en": "You must take off your hat in the room.",
-    "src": "tatoeba",
-    "ref": "9583"
+    "en": "Take off your shoes before you come in.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2501:기본:oh:1": {
     "en": "Oh, I don't know if I agree with you.",
@@ -6075,9 +5990,9 @@
     "ref": "38391"
   },
   "W2504:기본:okay:1": {
-    "en": "As long as it doesn't get cold, it's okay.",
-    "src": "tatoeba",
-    "ref": "21136"
+    "en": "Is it okay if I sit here?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2507:기본:on:1": {
     "en": "The lights are on, so it is very bright.",
@@ -6095,9 +6010,9 @@
     "ref": "280200"
   },
   "W2521:기본:or:1": {
-    "en": "I don't know if we're meeting tomorrow or not.",
-    "src": "tatoeba",
-    "ref": "8828079"
+    "en": "Do you want milk or juice?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2537:기본:other:1": {
     "en": "He sat on the other side of the table.",
@@ -6110,9 +6025,9 @@
     "ref": "outside@543773"
   },
   "W2556:기본:own:1": {
-    "en": "Do you want to open up your own restaurant?",
-    "src": "tatoeba",
-    "ref": "6169347"
+    "en": "I have my own room now.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2730:기본:please:1": {
     "en": "Please come here between two and three this afternoon.",
@@ -6129,15 +6044,10 @@
     "src": "wiktionary",
     "ref": "several@544132"
   },
-  "W3296:기본:she:1": {
-    "en": "I do not know when she will come back.",
-    "src": "tatoeba",
-    "ref": "63593"
-  },
   "W3357:기본:since:1": {
-    "en": "Since it's so important, I'll take care of it.",
-    "src": "tatoeba",
-    "ref": "9580599"
+    "en": "I have lived here since I was five.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3370:기본:six:1": {
     "en": "Most people sleep from six to nine hours a night.",
@@ -6145,9 +6055,9 @@
     "ref": "six@542046"
   },
   "W3442:기본:so:1": {
-    "en": "We help them so that they can get better.",
-    "src": "wiktionary",
-    "ref": "so@564736"
+    "en": "I was tired, so I went to bed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3463:기본:some:1": {
     "en": "Would you like some grapes?",
@@ -6155,9 +6065,9 @@
     "ref": "some@544280"
   },
   "W3466:기본:someone:1": {
-    "en": "I'm hoping to meet someone special at the dance.",
-    "src": "wiktionary",
-    "ref": "someone@560113"
+    "en": "Someone is knocking at the door.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3475:기본:sorry:1": {
     "en": "I'm sorry that I lost your jacket last night.",
@@ -6180,9 +6090,9 @@
     "ref": "that@564062"
   },
   "W3788:기본:the:1": {
-    "en": "The poor need our help.",
-    "src": "wiktionary",
-    "ref": "the@551497"
+    "en": "The cat sleeps on my bed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3796:기본:they:1": {
     "en": "When are they going to finish that new building?",
@@ -6195,9 +6105,9 @@
     "ref": "this@562091"
   },
   "W3811:기본:though:1": {
-    "en": "There was a real, though small, problem.",
-    "src": "wiktionary",
-    "ref": "though@517253"
+    "en": "It was cold, though the sun was out.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3817:기본:three:1": {
     "en": "A triangle has three sides.",
@@ -6210,9 +6120,9 @@
     "ref": "through@550397"
   },
   "W3849:기본:to:1": {
-    "en": "It's just another week to the end of classes.",
-    "src": "wiktionary",
-    "ref": "to@556749"
+    "en": "We walked to the park.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3886:기본:toward:1": {
     "en": "I was walking toward my car when I fell.",
@@ -6220,9 +6130,9 @@
     "ref": "toward@522801"
   },
   "W3963:기본:twenty:1": {
-    "en": "I was in university when I was twenty years old.",
-    "src": "wiktionary",
-    "ref": "twenty@529270"
+    "en": "There are twenty children in my class.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3971:기본:two:1": {
     "en": "One and one is two.",
@@ -6230,9 +6140,9 @@
     "ref": "two@542041"
   },
   "W4022:기본:until:1": {
-    "en": "Until now, there was nothing we could do.",
-    "src": "wiktionary",
-    "ref": "until@563147"
+    "en": "We played until it got dark.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4127:기본:we:1": {
     "en": "We need to think about other people more.",
@@ -6240,9 +6150,9 @@
     "ref": "we@534404"
   },
   "W4157:기본:what:1": {
-    "en": "The city is not what it used to be.",
-    "src": "wiktionary",
-    "ref": "what@532597"
+    "en": "What is your name?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4163:기본:when:1": {
     "en": "She phoned me when I was in the bath.",
@@ -6250,14 +6160,14 @@
     "ref": "when@560125"
   },
   "W4165:기본:where:1": {
-    "en": "Where I'm from, we don't eat much fish.",
-    "src": "wiktionary",
-    "ref": "where@535241"
+    "en": "Where is my red pencil?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4168:기본:which:1": {
-    "en": "He had to leave, which was very difficult.",
-    "src": "wiktionary",
-    "ref": "which@547968"
+    "en": "Which color do you like best?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4170:기본:while:1": {
     "en": "He fell asleep while sitting at his desk.",
@@ -6310,9 +6220,9 @@
     "ref": "mister@561402"
   },
   "W3365:기본:sir:1": {
-    "en": "Sorry sir, I'm afraid he may not be in.",
-    "src": "tatoeba",
-    "ref": "51480"
+    "en": "Excuse me, sir, is this your hat?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0065:기본:again:1": {
     "en": "They didn't understand the answer, so they asked again.",
@@ -6325,14 +6235,14 @@
     "ref": "00073033-r"
   },
   "W0097:기본:already:1": {
-    "en": "He was already well known, but now he's a superstar.",
-    "src": "wiktionary",
-    "ref": "already@544065"
+    "en": "I already ate my lunch, so I am full.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0098:기본:also:1": {
-    "en": "What you said is also true of this case.",
-    "src": "tatoeba",
-    "ref": "17209"
+    "en": "She can sing, and she can also dance.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0101:기본:always:1": {
     "en": "I will always be there to help you.",
@@ -6355,9 +6265,9 @@
     "ref": "3709608"
   },
   "W1261:기본:even:1": {
-    "en": "I wasn't even here.",
-    "src": "tatoeba",
-    "ref": "2548832"
+    "en": "He can even swim in cold water.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1265:기본:ever:1": {
     "en": "Do you ever dream about flying through the sky?",
@@ -6380,14 +6290,14 @@
     "ref": "8516468"
   },
   "W1391:기본:finally:1": {
-    "en": "You finally succeeded in getting a job.",
-    "src": "tatoeba",
-    "ref": "16102"
+    "en": "We finally reached the top of the hill.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1737:기본:here:1": {
-    "en": "Where do we go from here?",
-    "src": "wiktionary",
-    "ref": "here@544789"
+    "en": "Come here and sit next to me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2040:기본:late:1": {
     "en": "We stayed late and went home in the dark.",
@@ -6395,24 +6305,24 @@
     "ref": "late@544917"
   },
   "W2229:기본:maybe:1": {
-    "en": "Maybe you ought to look at this again.",
-    "src": "wiktionary",
-    "ref": "maybe@539529"
+    "en": "Maybe it will snow tomorrow.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2414:기본:never:1": {
-    "en": "Bringing up children is never easy.",
-    "src": "wordnet",
-    "ref": "00020997-r"
+    "en": "I will never forget your kind help.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2459:기본:now:1": {
-    "en": "Now, I'd like to hear from other people too.",
-    "src": "wiktionary",
-    "ref": "now@560324"
+    "en": "We have to leave now, or we will be late.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2499:기본:often:1": {
-    "en": "It's often difficult to learn a new language.",
-    "src": "wiktionary",
-    "ref": "often@544404"
+    "en": "We often play soccer after school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2508:기본:once:1": {
     "en": "We go to the house once a year.",
@@ -6440,9 +6350,9 @@
     "ref": "33629"
   },
   "W2915:기본:quite:1": {
-    "en": "I'm quite sorry, but I can't help you with that.",
-    "src": "wiktionary",
-    "ref": "quite@564022"
+    "en": "The water is quite cold today.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2967:기본:really:1": {
     "en": "You did a really good job on that.",
@@ -6460,19 +6370,19 @@
     "ref": "sometimes@541347"
   },
   "W3472:기본:soon:1": {
-    "en": "He wanted to leave, but it seemed too soon.",
-    "src": "wiktionary",
-    "ref": "soon@544842"
+    "en": "Dinner will be ready soon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3651:기본:suddenly:1": {
-    "en": "He made up his mind suddenly.",
-    "src": "wordnet",
-    "ref": "00171135-r"
+    "en": "Suddenly, the lights went out.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3792:기본:then:1": {
-    "en": "I was not prepared for it then.",
-    "src": "tatoeba",
-    "ref": "8114595"
+    "en": "We ate lunch, and then we played outside.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3793:기본:there:1": {
     "en": "How long do you plan to stay there?",
@@ -6485,9 +6395,9 @@
     "ref": "today@552754"
   },
   "W3857:기본:together:1": {
-    "en": "Together with everyone else, I'd like to thank you.",
-    "src": "wiktionary",
-    "ref": "together@555912"
+    "en": "We sang the song together.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3864:기본:tomorrow:1": {
     "en": "I will go to school tomorrow.",
@@ -6500,9 +6410,9 @@
     "ref": "too@562100"
   },
   "W4039:기본:usually:1": {
-    "en": "Usually she was late.",
-    "src": "wordnet",
-    "ref": "00106921-r"
+    "en": "I usually walk to school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4062:기본:very:1": {
     "en": "They must be very proud of their daughter.",
@@ -6515,14 +6425,9 @@
     "ref": "yesterday@563846"
   },
   "W4266:기본:yet:1": {
-    "en": "Is she there yet?",
-    "src": "wiktionary",
-    "ref": "yet@501296"
-  },
-  "W0357:기본:black:1": {
-    "en": "Would you like to open that black box with me?",
-    "src": "tatoeba",
-    "ref": "11106606"
+    "en": "Is dinner ready yet?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0374:기본:blue:1": {
     "en": "The girl in a blue coat is my daughter.",
@@ -6574,11 +6479,6 @@
     "src": "wiktionary",
     "ref": "yellow@542079"
   },
-  "W0482:기본:business:1": {
-    "en": "It's difficult to learn good business practices on your own.",
-    "src": "wiktionary",
-    "ref": "business@543690"
-  },
   "W0567:기본:cause:1": {
     "en": "The cause of the fire is yet unknown.",
     "src": "tatoeba",
@@ -6605,14 +6505,14 @@
     "ref": "06482401-n"
   },
   "W1956:기본:job:1": {
-    "en": "It's hard to find a job in this country.",
-    "src": "tatoeba",
-    "ref": "5988095"
+    "en": "My mom's job is teaching children.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2221:기본:material:1": {
-    "en": "She measured off enough material for a dress.",
-    "src": "wordnet",
-    "ref": "03309808-n"
+    "en": "Paper is the material for my kite.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2316:기본:money:1": {
     "en": "I made a lot of money during the summer.",
@@ -6625,14 +6525,14 @@
     "ref": "247399"
   },
   "W3801:기본:thing:1": {
-    "en": "How can you say such a thing?",
-    "src": "wordnet",
-    "ref": "06723908-n"
+    "en": "What is that thing on the table?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4126:기본:way:1": {
-    "en": "I started to see things in a different way.",
-    "src": "wiktionary",
-    "ref": "way@543974"
+    "en": "Show me the way to the park.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0063:기본:afternoon:1": {
     "en": "He spent a quiet afternoon in the park.",
@@ -6670,9 +6570,9 @@
     "ref": "15246853-n"
   },
   "W2319:기본:month:1": {
-    "en": "He was given a month to pay the bill.",
-    "src": "wordnet",
-    "ref": "15206296-n"
+    "en": "My birthday is next month.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2330:기본:morning:1": {
     "en": "I get up at six every morning.",
@@ -6690,9 +6590,9 @@
     "ref": "20578"
   },
   "W2841:기본:problem:1": {
-    "en": "This book tells you how to deal with drinking problems.",
-    "src": "wiktionary",
-    "ref": "problem@559870"
+    "en": "Can you help me with this math problem?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3839:기본:time:1": {
     "en": "How much time will it take to do this?",
@@ -6708,16 +6608,6 @@
     "en": "I do not have work on the weekend.",
     "src": "wiktionary",
     "ref": "weekend@518361"
-  },
-  "W0297:기본:beach:1": {
-    "en": "Have you ever been to this beach before?",
-    "src": "tatoeba",
-    "ref": "8462511"
-  },
-  "W0569:기본:cave:1": {
-    "en": "This is what I found in the cave.",
-    "src": "tatoeba",
-    "ref": "55648"
   },
   "W1163:기본:earth:1": {
     "en": "The earth is far bigger than the moon.",
@@ -6854,16 +6744,6 @@
     "src": "wiktionary",
     "ref": "jacket@543555"
   },
-  "W3306:기본:shirt:1": {
-    "en": "I'm going to change my shirt.",
-    "src": "tatoeba",
-    "ref": "321632"
-  },
-  "W3310:기본:shoe:1": {
-    "en": "I bought three pairs of shoes the day before yesterday.",
-    "src": "tatoeba",
-    "ref": "8403189"
-  },
   "W3316:기본:shorts:1": {
     "en": "It was very hot, so I put on shorts.",
     "src": "wiktionary",
@@ -6884,25 +6764,10 @@
     "src": "wiktionary",
     "ref": "apple@549184"
   },
-  "W0268:기본:banana:1": {
-    "en": "I don't like bananas that much.",
-    "src": "tatoeba",
-    "ref": "7148573"
-  },
   "W0425:기본:bread:1": {
     "en": "Small children love eating bread and butter.",
     "src": "wiktionary",
     "ref": "bread@543761"
-  },
-  "W0427:기본:breakfast:1": {
-    "en": "He came down to breakfast.",
-    "src": "tatoeba",
-    "ref": "301587"
-  },
-  "W0502:기본:cake:1": {
-    "en": "I saw my mother hide the cake.",
-    "src": "tatoeba",
-    "ref": "261672"
   },
   "W0520:기본:candy:1": {
     "en": "There is a bowl of candy on the table.",
@@ -6920,29 +6785,14 @@
     "ref": "cheese@548977"
   },
   "W0631:기본:chicken:1": {
-    "en": "Use kitchen scissors to remove the skin from the chicken.",
-    "src": "tatoeba",
-    "ref": "830710"
-  },
-  "W0643:기본:chocolate:1": {
-    "en": "I can't believe that you used to hate chocolate.",
-    "src": "tatoeba",
-    "ref": "10744603"
+    "en": "We ate fried chicken for dinner.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0716:기본:coconut:1": {
     "en": "Coconuts have a hard shell.",
     "src": "tatoeba",
     "ref": "8533304"
-  },
-  "W0816:기본:cookie:1": {
-    "en": "I don't like cookies, either.",
-    "src": "tatoeba",
-    "ref": "8361559"
-  },
-  "W1050:기본:dinner:1": {
-    "en": "Thank you for the delicious dinner.",
-    "src": "tatoeba",
-    "ref": "3825343"
   },
   "W1184:기본:egg:1": {
     "en": "I had a boiled egg for breakfast.",
@@ -6959,11 +6809,6 @@
     "src": "wiktionary",
     "ref": "fruit@543505"
   },
-  "W1613:기본:grape:1": {
-    "en": "I like grapes, but I can't eat so many.",
-    "src": "tatoeba",
-    "ref": "34322"
-  },
   "W1833:기본:ice:1": {
     "en": "Your hand is as cold as ice.",
     "src": "tatoeba",
@@ -6974,11 +6819,6 @@
     "src": "wiktionary",
     "ref": "juice@537937"
   },
-  "W2069:기본:lemon:1": {
-    "en": "There was some taste of lemon in the cake.",
-    "src": "tatoeba",
-    "ref": "50516"
-  },
   "W2070:기본:lemonade:1": {
     "en": "I would like a cool glass of lemonade.",
     "src": "wiktionary",
@@ -6988,11 +6828,6 @@
     "en": "Shall we have sandwiches for lunch?",
     "src": "wiktionary",
     "ref": "lunch@545788"
-  },
-  "W2194:기본:mango:1": {
-    "en": "This mango is very big.",
-    "src": "wiktionary",
-    "ref": "mango@548565"
   },
   "W2239:기본:meat:1": {
     "en": "He threw a piece of meat to a dog.",
@@ -7009,11 +6844,6 @@
     "src": "wiktionary",
     "ref": "onion@548332"
   },
-  "W2714:기본:pizza:1": {
-    "en": "Where did you learn to make pizza?",
-    "src": "tatoeba",
-    "ref": "6563567"
-  },
   "W2788:기본:potato:1": {
     "en": "We usually eat meat and potatoes.",
     "src": "wiktionary",
@@ -7028,11 +6858,6 @@
     "en": "The snacks I ate were potato chips and candy.",
     "src": "wiktionary",
     "ref": "snack@528035"
-  },
-  "W4124:기본:watermelon:1": {
-    "en": "Have you bought a watermelon?",
-    "src": "tatoeba",
-    "ref": "52452"
   },
   "W0102:기본:amaze:1": {
     "en": "Your ability to speak six languages amazes me!",
@@ -7070,9 +6895,9 @@
     "ref": "reply@545712"
   },
   "W3924:기본:trick:1": {
-    "en": "He tricked her into thinking he had much money.",
-    "src": "wiktionary",
-    "ref": "trick@537960"
+    "en": "He tricked me into eating a sour lemon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0381:기본:boat:1": {
     "en": "The waves rocked the boat back and forth.",
@@ -7089,11 +6914,6 @@
     "src": "tatoeba",
     "ref": "46362"
   },
-  "W0535:기본:car:1": {
-    "en": "I just drive around in my car all day.",
-    "src": "wiktionary",
-    "ref": "car@547760"
-  },
   "W0558:기본:castle:1": {
     "en": "There used to be a castle on this hill.",
     "src": "tatoeba",
@@ -7104,25 +6924,10 @@
     "src": "tatoeba",
     "ref": "6664002"
   },
-  "W0841:기본:country:1": {
-    "en": "It's hard to find a job in this country.",
-    "src": "tatoeba",
-    "ref": "5988095"
-  },
   "W1345:기본:farm:1": {
     "en": "We grow cows and apples on our farm.",
     "src": "wiktionary",
     "ref": "farm@511128"
-  },
-  "W1726:기본:helicopter:1": {
-    "en": "Have you ever been on a helicopter?",
-    "src": "tatoeba",
-    "ref": "681162"
-  },
-  "W2365:기본:museum:1": {
-    "en": "I frequently go to museums.",
-    "src": "tatoeba",
-    "ref": "10290305"
   },
   "W2495:기본:office:1": {
     "en": "We're meeting at the office after work.",
@@ -7130,19 +6935,14 @@
     "ref": "office@535190"
   },
   "W2715:기본:place:1": {
-    "en": "Where can I find a place to change money?",
-    "src": "tatoeba",
-    "ref": "325738"
+    "en": "This park is my favorite place to play.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2718:기본:plane:1": {
     "en": "Hurry up, or you'll miss your plane.",
     "src": "tatoeba",
     "ref": "19674"
-  },
-  "W3066:기본:restaurant:1": {
-    "en": "Do you want to open up your own restaurant?",
-    "src": "tatoeba",
-    "ref": "6169347"
   },
   "W3104:기본:road:1": {
     "en": "The road between the two villages is made of sand.",
@@ -7150,9 +6950,9 @@
     "ref": "road@543905"
   },
   "W3305:기본:ship:1": {
-    "en": "A woman fell from a ship into the sea.",
-    "src": "tatoeba",
-    "ref": "34660"
+    "en": "A big ship carried cars across the sea.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3312:기본:shop:1": {
     "en": "He bought a hat from the shop.",
@@ -7170,9 +6970,9 @@
     "ref": "store@527901"
   },
   "W3617:기본:street:1": {
-    "en": "She tried to keep her children off the street.",
-    "src": "wordnet",
-    "ref": "14516256-n"
+    "en": "Look both ways before you cross the street.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3846:기본:tire:1": {
     "en": "The front tire on my bike needs changing.",
@@ -7185,9 +6985,9 @@
     "ref": "08665504-n"
   },
   "W4070:기본:village:1": {
-    "en": "He lives in a village in the middle of nowhere.",
-    "src": "wiktionary",
-    "ref": "village@535335"
+    "en": "My grandma lives in a small village.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4279:기본:zoo:1": {
     "en": "There are lions at our local zoo.",
@@ -7204,11 +7004,6 @@
     "src": "wordnet",
     "ref": "10020890-n"
   },
-  "W1346:기본:farmer:1": {
-    "en": "Some were farmers, some were hunters.",
-    "src": "tatoeba",
-    "ref": "807297"
-  },
   "W2726:기본:player:1": {
     "en": "He is a baseball player.",
     "src": "tatoeba",
@@ -7219,20 +7014,10 @@
     "src": "tatoeba",
     "ref": "268172"
   },
-  "W3213:기본:scientist:1": {
-    "en": "He is a great scientist.",
-    "src": "tatoeba",
-    "ref": "293549"
-  },
   "W3630:기본:student:1": {
     "en": "I am a student at the school.",
     "src": "wiktionary",
     "ref": "student@555754"
-  },
-  "W3750:기본:teacher:1": {
-    "en": "Is it true that you're a high school teacher?",
-    "src": "tatoeba",
-    "ref": "8186066"
   },
   "W0073:기본:air:1": {
     "en": "We breathe air to live.",
@@ -7253,16 +7038,6 @@
     "en": "She took her tennis shoes out of her sports bag.",
     "src": "wiktionary",
     "ref": "bag@537107"
-  },
-  "W0289:기본:bath:1": {
-    "en": "It's okay to take a bath first.",
-    "src": "tatoeba",
-    "ref": "8850386"
-  },
-  "W0290:기본:bathroom:1": {
-    "en": "The bathroom is at the end of the hall.",
-    "src": "tatoeba",
-    "ref": "35263"
   },
   "W0309:기본:bed:1": {
     "en": "At night, I go to bed.",
@@ -7294,20 +7069,10 @@
     "src": "wiktionary",
     "ref": "box@556107"
   },
-  "W0593:기본:chair:1": {
-    "en": "The chair is far away from the door.",
-    "src": "tatoeba",
-    "ref": "3691713"
-  },
   "W0694:기본:clock:1": {
     "en": "Hang a clock on the wall.",
     "src": "tatoeba",
     "ref": "12385885"
-  },
-  "W1016:기본:desk:1": {
-    "en": "The book is on the desk.",
-    "src": "tatoeba",
-    "ref": "2351693"
   },
   "W1532:기본:garden:1": {
     "en": "The cat is playing in the garden.",
@@ -7350,9 +7115,9 @@
     "ref": "2631933"
   },
   "W3121:기본:room:1": {
-    "en": "You must take off your hat in the room.",
-    "src": "tatoeba",
-    "ref": "9583"
+    "en": "My room has a bed and a desk.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3124:기본:rope:1": {
     "en": "The rope was a couple of meters too short.",
@@ -7365,9 +7130,9 @@
     "ref": "rug@463360"
   },
   "W3214:기본:scissors:1": {
-    "en": "Use kitchen scissors to remove the skin from the chicken.",
-    "src": "tatoeba",
-    "ref": "830710"
+    "en": "Cut the paper with scissors.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3452:기본:sofa:1": {
     "en": "The boy tried to move the heavy sofa.",
@@ -7445,9 +7210,9 @@
     "ref": "682523"
   },
   "W2151:기본:low:1": {
-    "en": "The sun is low.",
-    "src": "wordnet",
-    "ref": "01206474-a"
+    "en": "The sun is low in the evening sky.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3174:기본:same:1": {
     "en": "That man there is the same man I saw yesterday.",
@@ -7494,20 +7259,15 @@
     "src": "wiktionary",
     "ref": "chapter@560519"
   },
-  "W0763:기본:computer:1": {
-    "en": "You may use my computer if you want to.",
-    "src": "tatoeba",
-    "ref": "6244040"
-  },
   "W0866:기본:crayon:1": {
     "en": "The child started to draw a picture using crayons.",
     "src": "wiktionary",
     "ref": "crayon@528878"
   },
   "W1034:기본:dialogue:1": {
-    "en": "They disagreed but kept an open dialogue.",
-    "src": "wordnet",
-    "ref": "07148192-n"
+    "en": "The two friends had a short dialogue on the phone.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1249:기본:eraser:1": {
     "en": "I have worn out the eraser on this pencil.",
@@ -7535,24 +7295,19 @@
     "ref": "8543086"
   },
   "W1903:기본:instruction:1": {
-    "en": "We've been waiting for your instructions.",
-    "src": "tatoeba",
-    "ref": "3922995"
+    "en": "Read the instructions before you start the game.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2033:기본:language:1": {
-    "en": "He recorded the spoken language of the streets.",
-    "src": "wordnet",
-    "ref": "07109196-n"
-  },
-  "W2076:기본:lesson:1": {
-    "en": "He did the lesson for today.",
-    "src": "wordnet",
-    "ref": "00729285-n"
+    "en": "Korean is the language we speak at home.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2168:기본:machine:1": {
-    "en": "This new machine is the fastest computer I've ever had.",
-    "src": "wiktionary",
-    "ref": "machine@527648"
+    "en": "This machine washes the dishes for us.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2349:기본:movie:1": {
     "en": "We're going to the movies.",
@@ -7575,14 +7330,14 @@
     "ref": "page@496713"
   },
   "W2597:기본:part:1": {
-    "en": "All parts of the plants are fragrant.",
-    "src": "tatoeba",
-    "ref": "10935488"
+    "en": "The wheel is one part of a bike.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2648:기본:pencil:1": {
-    "en": "The words were scribbled in pencil.",
-    "src": "wordnet",
-    "ref": "14796748-n"
+    "en": "I write my name with a pencil.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2681:기본:photo:1": {
     "en": "I took a photo of that beautiful old building.",
@@ -7610,9 +7365,9 @@
     "ref": "school@543528"
   },
   "W3606:기본:story:1": {
-    "en": "If walls could talk, what stories would they tell us?",
-    "src": "tatoeba",
-    "ref": "4203481"
+    "en": "Grandma tells me a story every night.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3758:기본:television:1": {
     "en": "I watch a football match on television with my friend.",
@@ -7625,9 +7380,9 @@
     "ref": "video@552847"
   },
   "W4229:기본:word:1": {
-    "en": "That's one of my favorite words.",
-    "src": "tatoeba",
-    "ref": "5760332"
+    "en": "Can you spell this word?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0221:기본:audience:1": {
     "en": "The audience at the concert was dancing on their chairs.",
@@ -7635,9 +7390,9 @@
     "ref": "audience@544786"
   },
   "W0747:기본:community:1": {
-    "en": "The team is drawn from all parts of the community.",
-    "src": "wordnet",
-    "ref": "08223802-n"
+    "en": "Our community cleaned the park together.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0748:기본:companion:1": {
     "en": "In some places, it's best to travel with a companion.",
@@ -7675,9 +7430,9 @@
     "ref": "8529563"
   },
   "W1826:기본:husband:1": {
-    "en": "Her husband eats everything she puts in front of him.",
-    "src": "tatoeba",
-    "ref": "953319"
+    "en": "Her husband cooks dinner every night.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2054:기본:leader:1": {
     "en": "I want to be a leader that people can respect.",
@@ -7685,19 +7440,14 @@
     "ref": "5193405"
   },
   "W2557:기본:owner:1": {
-    "en": "They are searching for the owner of the car.",
-    "src": "wordnet",
-    "ref": "10389398-n"
+    "en": "The owner of the lost dog was so happy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2608:기본:passenger:1": {
     "en": "Three more passengers got on the bus.",
     "src": "tatoeba",
     "ref": "53977"
-  },
-  "W2837:기본:prisoner:1": {
-    "en": "The prisoners were set free.",
-    "src": "tatoeba",
-    "ref": "320488"
   },
   "W3011:기본:relative:1": {
     "en": "My relatives came to visit last night.",
@@ -7720,9 +7470,9 @@
     "ref": "tourist@509192"
   },
   "W0034:기본:active:1": {
-    "en": "An active man is a man of action.",
-    "src": "wordnet",
-    "ref": "00031974-a"
+    "en": "My active puppy runs around all day.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0048:기본:adorable:1": {
     "en": "My teddy bear looks so adorable!",
@@ -7739,16 +7489,6 @@
     "src": "wiktionary",
     "ref": "asleep@562236"
   },
-  "W0220:기본:attractive:1": {
-    "en": "The offer was very attractive, but he couldn't agree.",
-    "src": "wiktionary",
-    "ref": "attractive@526032"
-  },
-  "W0229:기본:available:1": {
-    "en": "We can't answer the question with the available information.",
-    "src": "wiktionary",
-    "ref": "available@544124"
-  },
   "W0235:기본:awake:1": {
     "en": "At that time, I was still awake.",
     "src": "tatoeba",
@@ -7760,9 +7500,9 @@
     "ref": "awful@555041"
   },
   "W0422:기본:brave:1": {
-    "en": "He is as brave a man as ever breathed.",
-    "src": "tatoeba",
-    "ref": "239866"
+    "en": "The brave firefighter saved the cat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0439:기본:brilliant:1": {
     "en": "The stars were brilliant in the clear night sky.",
@@ -7770,9 +7510,9 @@
     "ref": "271552"
   },
   "W0527:기본:capable:1": {
-    "en": "I'm confident I can leave everything in your capable hands.",
-    "src": "wiktionary",
-    "ref": "capable@544735"
+    "en": "She is capable of fixing her own bike.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0543:기본:careless:1": {
     "en": "It was a careless mistake.",
@@ -7780,9 +7520,9 @@
     "ref": "00311663-a"
   },
   "W0683:기본:clever:1": {
-    "en": "He was far from clever in his school days.",
-    "src": "tatoeba",
-    "ref": "21344"
+    "en": "The clever fox found a way out.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0740:기본:comfortable:1": {
     "en": "She doesn't feel comfortable with a dog in the house.",
@@ -7800,14 +7540,14 @@
     "ref": "239587"
   },
   "W0855:기본:cozy:1": {
-    "en": "The small room was cozy and intimate.",
-    "src": "wordnet",
-    "ref": "01076145-s"
+    "en": "The small room was cozy and warm.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0915:기본:curious:1": {
-    "en": "Never again would she be curious about the city.",
-    "src": "tatoeba",
-    "ref": "31176"
+    "en": "The curious cat looked inside the box.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0928:기본:cute:1": {
     "en": "Baby cats are so cute.",
@@ -7855,9 +7595,9 @@
     "ref": "fake@536125"
   },
   "W1569:기본:glad:1": {
-    "en": "I'm glad that I lived long enough to see it.",
-    "src": "wiktionary",
-    "ref": "glad@474750"
+    "en": "I'm glad you came to my party.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1621:기본:grateful:1": {
     "en": "I'm very grateful for your kindness during this difficult time.",
@@ -7865,14 +7605,14 @@
     "ref": "grateful@538942"
   },
   "W1632:기본:greedy:1": {
-    "en": "My aunt is greedy because she keeps talking about money.",
-    "src": "wiktionary",
-    "ref": "greedy@528107"
+    "en": "The greedy boy took all the cookies.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1654:기본:guilty:1": {
-    "en": "I feel very guilty.",
-    "src": "tatoeba",
-    "ref": "3824304"
+    "en": "I felt guilty after I lied to my mom.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1693:기본:harmful:1": {
     "en": "Too much sun is harmful to the skin.",
@@ -7910,14 +7650,14 @@
     "ref": "jealous@505482"
   },
   "W1967:기본:joyful:1": {
-    "en": "Make a joyful noise.",
-    "src": "wordnet",
-    "ref": "01363613-a"
+    "en": "The joyful children sang and danced.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2098:기본:likely:1": {
-    "en": "It seems likely that he will miss the meeting.",
-    "src": "wiktionary",
-    "ref": "likely@544072"
+    "en": "Dark clouds mean it is likely to rain.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2134:기본:lonely:1": {
     "en": "She was bored and lonely without her friends.",
@@ -7925,9 +7665,9 @@
     "ref": "lonely@529902"
   },
   "W2154:기본:loyal:1": {
-    "en": "Be loyal to me, friend.",
-    "src": "wiktionary",
-    "ref": "loyal@562983"
+    "en": "My loyal dog waits for me every day.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2169:기본:mad:1": {
     "en": "I am so mad at you for ruining my painting.",
@@ -8005,9 +7745,9 @@
     "ref": "4949478"
   },
   "W0116:기본:ancient:1": {
-    "en": "He studied the ancient world.",
-    "src": "wiktionary",
-    "ref": "ancient@544656"
+    "en": "We saw ancient bones from long, long ago.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0237:기본:aware:1": {
     "en": "I was aware of the trick in this magic.",
@@ -8020,14 +7760,14 @@
     "ref": "brief@538954"
   },
   "W0585:기본:central:1": {
-    "en": "The house is central to all of the stores.",
-    "src": "wiktionary",
-    "ref": "central@543712"
+    "en": "Our house is in the central part of town.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0614:기본:cheap:1": {
-    "en": "It would have been cheap at twice the price.",
-    "src": "wordnet",
-    "ref": "00934199-a"
+    "en": "This toy is cheap, only one dollar.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0755:기본:competitive:1": {
     "en": "I don't enjoy working with her because she's so competitive.",
@@ -8040,9 +7780,9 @@
     "ref": "constant@546079"
   },
   "W0910:기본:cultural:1": {
-    "en": "Teachers should think about the cultural background of their students.",
-    "src": "wiktionary",
-    "ref": "cultural@489241"
+    "en": "Music and food are part of our cultural life.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0916:기본:curly:1": {
     "en": "I have curly hair.",
@@ -8065,19 +7805,19 @@
     "ref": "54638"
   },
   "W1310:기본:extinct:1": {
-    "en": "Even the human race will become extinct one day.",
-    "src": "tatoeba",
-    "ref": "5363883"
+    "en": "Dinosaurs are extinct, so we can't see them.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1390:기본:final:1": {
-    "en": "Today is the final day to register for university.",
-    "src": "wiktionary",
-    "ref": "final@481472"
+    "en": "This is the final game of the season.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1853:기본:immediate:1": {
-    "en": "When he joined the team, the impact was immediate.",
-    "src": "wiktionary",
-    "ref": "immediate@481026"
+    "en": "The doctor gave him immediate help.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1875:기본:independent:1": {
     "en": "I've always been an independent person.",
@@ -8090,9 +7830,9 @@
     "ref": "26275"
   },
   "W2309:기본:modern:1": {
-    "en": "Much modern art looks odd to many people.",
-    "src": "wiktionary",
-    "ref": "modern@544817"
+    "en": "Modern phones can take great pictures.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2368:기본:musical:1": {
     "en": "A drum is a musical instrument.",
@@ -8105,29 +7845,29 @@
     "ref": "necessary@544984"
   },
   "W2402:기본:negative:1": {
-    "en": "His reply was negative.",
-    "src": "tatoeba",
-    "ref": "287490"
+    "en": "Don't say negative things about your friends.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2535:기본:original:1": {
-    "en": "The book still has its original binding.",
-    "src": "wordnet",
-    "ref": "01012503-s"
+    "en": "I like the original story more than the movie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2664:기본:permanent:1": {
-    "en": "His permanent problems cannot be solved.",
-    "src": "wiktionary",
-    "ref": "permanent@559735"
+    "en": "Use a permanent marker so the name won't wash off.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2777:기본:positive:1": {
-    "en": "The changes in the prices were all positive.",
-    "src": "wiktionary",
-    "ref": "positive@563604"
+    "en": "Stay positive, and you will do better.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2838:기본:private:1": {
-    "en": "Each room has a private bath.",
-    "src": "wordnet",
-    "ref": "01768086-s"
+    "en": "This is a private room, so please knock.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2861:기본:proper:1": {
     "en": "What is the proper way to write a letter?",
@@ -8135,24 +7875,19 @@
     "ref": "proper@537551"
   },
   "W2970:기본:reasonable:1": {
-    "en": "It seems like a reasonable idea to me.",
-    "src": "wiktionary",
-    "ref": "reasonable@538869"
+    "en": "Ten minutes is a reasonable time to finish.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2975:기본:recent:1": {
-    "en": "Has there been any recent news on the dispute?",
-    "src": "wiktionary",
-    "ref": "recent@544959"
+    "en": "This is a recent photo of my family.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3004:기본:regular:1": {
-    "en": "They met at their regular time.",
-    "src": "wiktionary",
-    "ref": "regular@563366"
-  },
-  "W3447:기본:social:1": {
-    "en": "Our country is going through a period of social change.",
-    "src": "wiktionary",
-    "ref": "social@537151"
+    "en": "I go to bed at my regular time.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4035:기본:useful:1": {
     "en": "This is a very useful tool.",
@@ -8175,19 +7910,14 @@
     "ref": "characteristic@544636"
   },
   "W0810:기본:control:1": {
-    "en": "They are trying to keep tighter control over spending.",
-    "src": "wiktionary",
-    "ref": "control@543785"
+    "en": "The driver lost control of the car on the ice.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2478:기본:observation:1": {
     "en": "To learn, you must be good at observation.",
     "src": "wiktionary",
     "ref": "observation@527776"
-  },
-  "W4050:기본:variable:1": {
-    "en": "The weather is one variable to be considered.",
-    "src": "wordnet",
-    "ref": "09468959-n"
   },
   "W0017:기본:accept:1": {
     "en": "I accept your plan.",
@@ -8195,14 +7925,14 @@
     "ref": "accept@544409"
   },
   "W0181:기본:arrange:1": {
-    "en": "Arrange the books on the shelves in chronological order.",
-    "src": "wordnet",
-    "ref": "01463963-v"
+    "en": "Arrange the books from big to small.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0212:기본:attach:1": {
-    "en": "Look for spaces where the tire attaches to the rim.",
-    "src": "wiktionary",
-    "ref": "attach@554961"
+    "en": "Attach the photo to the letter with tape.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0213:기본:attack:1": {
     "en": "The visiting team started to attack.",
@@ -8215,9 +7945,9 @@
     "ref": "avoid@529894"
   },
   "W0320:기본:behave:1": {
-    "en": "We want to know how fire behaves in space.",
-    "src": "wiktionary",
-    "ref": "behave@538118"
+    "en": "Please behave well at school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0328:기본:belong:1": {
     "en": "That dog doesn't belong in the kitchen.",
@@ -8250,9 +7980,9 @@
     "ref": "8015409"
   },
   "W1066:기본:discover:1": {
-    "en": "He was a kind man, as I later discovered.",
-    "src": "tatoeba",
-    "ref": "71685"
+    "en": "We discovered a small cave by the sea.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1085:기본:dive:1": {
     "en": "She dived under the water and came up blowing air.",
@@ -8265,9 +7995,9 @@
     "ref": "divide@544845"
   },
   "W1160:기본:earn:1": {
-    "en": "What little money he earned he spent on books.",
-    "src": "tatoeba",
-    "ref": "29131"
+    "en": "I earn money by washing Dad's car.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1218:기본:empty:1": {
     "en": "I will empty the bins.",
@@ -8290,14 +8020,14 @@
     "ref": "00720063-v"
   },
   "W1324:기본:fail:1": {
-    "en": "The event is going to fail.",
-    "src": "wiktionary",
-    "ref": "fail@545736"
+    "en": "If you don't study, you might fail the test.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1348:기본:fasten:1": {
-    "en": "The shirt was so small that the buttons wouldn't fasten.",
-    "src": "wiktionary",
-    "ref": "fasten@535902"
+    "en": "Fasten your belt before the car goes.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1364:기본:feed:1": {
     "en": "When should I feed the dog?",
@@ -8305,24 +8035,24 @@
     "ref": "5222440"
   },
   "W1408:기본:fix:1": {
-    "en": "I'm not able to fix the computer.",
-    "src": "tatoeba",
-    "ref": "680042"
+    "en": "Dad will fix my broken bike.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1457:기본:forbid:1": {
-    "en": "I forbid you to call me late at night.",
-    "src": "wordnet",
-    "ref": "00795863-v"
+    "en": "Mom forbids us to play with matches.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1648:기본:guard:1": {
-    "en": "There would be men guarding the horses.",
-    "src": "wordnet",
-    "ref": "02456031-v"
+    "en": "A big dog guards the gate.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1701:기본:hate:1": {
-    "en": "I can't believe that you used to hate chocolate.",
-    "src": "tatoeba",
-    "ref": "10744603"
+    "en": "I hate waiting in long lines.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1919:기본:introduce:1": {
     "en": "Let me introduce you to my friend.",
@@ -8330,9 +8060,9 @@
     "ref": "introduce@543946"
   },
   "W1927:기본:invite:1": {
-    "en": "I invited them to a restaurant.",
-    "src": "wordnet",
-    "ref": "02384940-v"
+    "en": "I invited my friends to my birthday party.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2057:기본:lean:1": {
     "en": "He leaned his bicycle against the wall.",
@@ -8370,14 +8100,14 @@
     "ref": "prefer@543988"
   },
   "W2988:기본:reduce:1": {
-    "en": "The new computer system should reduce the number of problems.",
-    "src": "wiktionary",
-    "ref": "reduce@529893"
+    "en": "Turning off lights reduces the power we use.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2999:기본:refuse:1": {
-    "en": "I refuse to take the offer for this house.",
-    "src": "wiktionary",
-    "ref": "refuse@537868"
+    "en": "The baby refused to eat his carrots.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3013:기본:relax:1": {
     "en": "A hot bath always relaxes me.",
@@ -8385,14 +8115,14 @@
     "ref": "00025654-v"
   },
   "W3028:기본:remove:1": {
-    "en": "Use kitchen scissors to remove the skin from the chicken.",
-    "src": "tatoeba",
-    "ref": "830710"
+    "en": "Remove your shoes at the door.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3031:기본:rent:1": {
-    "en": "The room was rented out last week.",
-    "src": "wiktionary",
-    "ref": "rent@551183"
+    "en": "We rented bikes for the day at the park.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3032:기본:repair:1": {
     "en": "My watch needs to be repaired.",
@@ -8425,9 +8155,9 @@
     "ref": "shut@549311"
   },
   "W3398:기본:slide:1": {
-    "en": "They watched their shadows slide along the wall beside them.",
-    "src": "wiktionary",
-    "ref": "slide@481659"
+    "en": "The kids slide down the snowy hill.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3401:기본:slip:1": {
     "en": "The hat slipped down until it covered her eyes.",
@@ -8435,9 +8165,9 @@
     "ref": "slip@563106"
   },
   "W3517:기본:split:1": {
-    "en": "The two agreed to split the bill.",
-    "src": "wiktionary",
-    "ref": "split@546116"
+    "en": "We split the cookie in half.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3592:기본:stir:1": {
     "en": "She stirred the paint to mix the color.",
@@ -8450,14 +8180,14 @@
     "ref": "stumble@543240"
   },
   "W3645:기본:succeed:1": {
-    "en": "You finally succeeded in getting a job.",
-    "src": "tatoeba",
-    "ref": "16102"
+    "en": "After many tries, she succeeded in riding her bike.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3657:기본:suit:1": {
-    "en": "I love my new job, it suits me fine.",
-    "src": "wiktionary",
-    "ref": "suit@512673"
+    "en": "That blue hat really suits you.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3687:기본:surround:1": {
     "en": "The house was surrounded by flower beds.",
@@ -8475,14 +8205,14 @@
     "ref": "320653"
   },
   "W3984:기본:underline:1": {
-    "en": "You should underline that.",
-    "src": "wiktionary",
-    "ref": "underline@535943"
+    "en": "Underline the new words with a red pen.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4012:기본:unlock:1": {
-    "en": "The door unlocked from the inside.",
-    "src": "wordnet",
-    "ref": "00219963-v"
+    "en": "I used my key to unlock the door.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4025:기본:unwrap:1": {
     "en": "He unwrapped the sweet and ate it.",
@@ -8515,9 +8245,9 @@
     "ref": "elsewhere@463588"
   },
   "W2158:기본:lucky:1": {
-    "en": "I'm not as lucky as you.",
-    "src": "tatoeba",
-    "ref": "1624818"
+    "en": "I was lucky to find a coin on the street.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2443:기본:nor:1": {
     "en": "Neither my wife nor I knew what to do.",
@@ -8535,14 +8265,14 @@
     "ref": "00043003-r"
   },
   "W0096:기본:alphabetical:1": {
-    "en": "He made the list of names alphabetical.",
-    "src": "wiktionary",
-    "ref": "alphabetical@549047"
+    "en": "The names are in alphabetical order, from A to Z.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0561:기본:categorize:1": {
-    "en": "Children learn early on to categorize.",
-    "src": "wordnet",
-    "ref": "00657260-v"
+    "en": "We categorize animals by what they eat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0762:기본:comprehension:1": {
     "en": "Reading comprehension questions are often on tests in schools.",
@@ -8550,14 +8280,14 @@
     "ref": "comprehension@535281"
   },
   "W2182:기본:main:1": {
-    "en": "There are many problems, but the main one is money.",
-    "src": "wiktionary",
-    "ref": "main@534452"
+    "en": "The main door is at the front of the school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2290:기본:minor:1": {
-    "en": "I had a minor issue with my computer.",
-    "src": "tatoeba",
-    "ref": "8159697"
+    "en": "It was only a minor cut on my finger.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3718:기본:synonym:1": {
     "en": "The word big is a synonym of the word large.",
@@ -8569,25 +8299,10 @@
     "src": "tatoeba",
     "ref": "45006"
   },
-  "W0169:기본:archery:1": {
-    "en": "She said that she was very interested in archery.",
-    "src": "tatoeba",
-    "ref": "8575118"
-  },
-  "W0264:기본:ballet:1": {
-    "en": "What is your favorite ballet?",
-    "src": "wiktionary",
-    "ref": "ballet@555273"
-  },
   "W0269:기본:band:1": {
     "en": "The band plays really well.",
     "src": "tatoeba",
     "ref": "3932241"
-  },
-  "W0387:기본:bonus:1": {
-    "en": "I blew my whole bonus on shopping and travel.",
-    "src": "tatoeba",
-    "ref": "33714"
   },
   "W0524:기본:canvas:1": {
     "en": "A good artist chooses his or her own canvas.",
@@ -8599,25 +8314,15 @@
     "src": "tatoeba",
     "ref": "11729549"
   },
-  "W0579:기본:cello:1": {
-    "en": "I am interested in the cello and the piano.",
-    "src": "tatoeba",
-    "ref": "765909"
-  },
   "W0594:기본:challenge:1": {
-    "en": "This is our biggest challenge.",
-    "src": "tatoeba",
-    "ref": "11489700"
+    "en": "Climbing the big hill was a real challenge.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0645:기본:choir:1": {
     "en": "We sang in the choir when we were children.",
     "src": "tatoeba",
     "ref": "2775719"
-  },
-  "W0668:기본:clarinet:1": {
-    "en": "I played clarinet when I was in high school.",
-    "src": "tatoeba",
-    "ref": "2797124"
   },
   "W0768:기본:concert:1": {
     "en": "I attended three concerts last month.",
@@ -8635,9 +8340,9 @@
     "ref": "03109881-n"
   },
   "W0973:기본:deck:1": {
-    "en": "I don't think he's playing with a full deck.",
-    "src": "tatoeba",
-    "ref": "321959"
+    "en": "Shuffle the deck of cards before we play.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1107:기본:dot:1": {
     "en": "You forgot to put a dot over the i.",
@@ -8650,34 +8355,19 @@
     "ref": "25776"
   },
   "W1561:기본:gift:1": {
-    "en": "He bought many gifts for her.",
-    "src": "tatoeba",
-    "ref": "8519031"
-  },
-  "W1593:기본:golf:1": {
-    "en": "He played golf with a friend.",
-    "src": "wiktionary",
-    "ref": "golf@492572"
+    "en": "I got a gift for my birthday.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1904:기본:instrument:1": {
     "en": "Learning a musical instrument trains the mind.",
     "src": "tatoeba",
     "ref": "1327841"
   },
-  "W1969:기본:judo:1": {
-    "en": "How many years have you been studying judo?",
-    "src": "tatoeba",
-    "ref": "2229506"
-  },
-  "W1982:기본:karate:1": {
-    "en": "I practised karate when I was a kid.",
-    "src": "wiktionary",
-    "ref": "karate@530028"
-  },
   "W2242:기본:medal:1": {
-    "en": "All medals have two faces.",
-    "src": "tatoeba",
-    "ref": "2929517"
+    "en": "She won a gold medal in the race.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2412:기본:net:1": {
     "en": "The tennis player hit the ball into the net.",
@@ -8695,9 +8385,9 @@
     "ref": "parade@531320"
   },
   "W2887:기본:puppet:1": {
-    "en": "Another name for a string puppet is a marionette.",
-    "src": "wiktionary",
-    "ref": "puppet@519160"
+    "en": "The puppet danced when I pulled its strings.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2982:기본:recorder:1": {
     "en": "Most schools teach students how to play the recorder.",
@@ -8713,11 +8403,6 @@
     "en": "That question is quite a riddle.",
     "src": "wiktionary",
     "ref": "riddle@541770"
-  },
-  "W3144:기본:rugby:1": {
-    "en": "He was picked to play rugby in the school team.",
-    "src": "wiktionary",
-    "ref": "rugby@528242"
   },
   "W3374:기본:skate:1": {
     "en": "I went skating on the lake.",
@@ -8775,9 +8460,9 @@
     "ref": "eagle@548834"
   },
   "W1894:기본:insect:1": {
-    "en": "It's a well-known fact that spiders aren't insects.",
-    "src": "tatoeba",
-    "ref": "982621"
+    "en": "An ant is a small insect with six legs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2005:기본:kitten:1": {
     "en": "The kitten is playing with its mother.",
@@ -8790,9 +8475,9 @@
     "ref": "parrot@559302"
   },
   "W2888:기본:puppy:1": {
-    "en": "I really like puppies.",
-    "src": "tatoeba",
-    "ref": "5099502"
+    "en": "The puppy wagged its tail at me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2920:기본:rabbit:1": {
     "en": "Our pet rabbit liked vegetables and could run very fast.",
@@ -8810,9 +8495,9 @@
     "ref": "web@555684"
   },
   "W0018:기본:accident:1": {
-    "en": "There has been an accident.",
-    "src": "tatoeba",
-    "ref": "463076"
+    "en": "He hurt his arm in a bike accident.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0084:기본:allergy:1": {
     "en": "I have a peanut allergy.",
@@ -8825,14 +8510,14 @@
     "ref": "ankle@542026"
   },
   "W0159:기본:appointment:1": {
-    "en": "Try to make an appointment as soon as possible.",
-    "src": "tatoeba",
-    "ref": "39516"
+    "en": "I have a doctor's appointment at three.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0270:기본:bandage:1": {
-    "en": "How do I apply a bandage?",
-    "src": "tatoeba",
-    "ref": "9805138"
+    "en": "She put a bandage on my cut.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0418:기본:brain:1": {
     "en": "My brain doesn't seem to be working well today.",
@@ -8840,9 +8525,9 @@
     "ref": "242944"
   },
   "W0428:기본:breath:1": {
-    "en": "When I saw it, it took my breath away.",
-    "src": "tatoeba",
-    "ref": "41843"
+    "en": "Take a deep breath before you dive.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0617:기본:checkup:1": {
     "en": "When was the last time you had a checkup?",
@@ -8870,9 +8555,9 @@
     "ref": "disease@560215"
   },
   "W1210:기본:emergency:1": {
-    "en": "He never knew what to do in an emergency.",
-    "src": "wordnet",
-    "ref": "07417405-n"
+    "en": "In an emergency, call for help right away.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1317:기본:eyelid:1": {
     "en": "His eyelids felt heavy because he was tired.",
@@ -8895,9 +8580,9 @@
     "ref": "304027"
   },
   "W1645:기본:growth:1": {
-    "en": "There was a healthy growth of bushes near the house.",
-    "src": "wiktionary",
-    "ref": "growth@544200"
+    "en": "The baby's growth was fast in the first year.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1708:기본:headache:1": {
     "en": "I can't think properly because I have a bad headache.",
@@ -8905,9 +8590,9 @@
     "ref": "headache@539690"
   },
   "W1934:기본:itch:1": {
-    "en": "He has a bad case of the itch.",
-    "src": "wordnet",
-    "ref": "14180327-n"
+    "en": "A bug bite left an itch on my arm.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2073:기본:length:1": {
     "en": "What is the length of the car?",
@@ -8965,9 +8650,9 @@
     "ref": "673753"
   },
   "W4145:기본:weight:1": {
-    "en": "I'm exercising to try to lose some weight.",
-    "src": "wiktionary",
-    "ref": "weight@544776"
+    "en": "The weight of the box made it hard to lift.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4245:기본:wrinkle:1": {
     "en": "My grandfather had a lot of wrinkles on his face.",
@@ -8985,9 +8670,9 @@
     "ref": "among@547170"
   },
   "W0142:기본:anybody:1": {
-    "en": "Anybody who wants this book can be given it.",
-    "src": "tatoeba",
-    "ref": "43960"
+    "en": "Is anybody at home now?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0335:기본:beside:1": {
     "en": "The book is beside the table.",
@@ -9015,9 +8700,9 @@
     "ref": "eleven@546846"
   },
   "W1283:기본:except:1": {
-    "en": "Well, isn't there anything you can do except play cards?",
-    "src": "wiktionary",
-    "ref": "except@513721"
+    "en": "Everyone came except my little brother.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1381:기본:fifteen:1": {
     "en": "Fifteen years have passed since we went there last.",
@@ -9025,9 +8710,9 @@
     "ref": "71758"
   },
   "W1382:기본:fifth:1": {
-    "en": "Every fifth person has a car in this country.",
-    "src": "tatoeba",
-    "ref": "59286"
+    "en": "My birthday is on the fifth of May.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1383:기본:fifty:1": {
     "en": "There were fifty people in my class.",
@@ -9060,9 +8745,9 @@
     "ref": "ninety@469093"
   },
   "W2432:기본:nobody:1": {
-    "en": "Nobody would do something like that.",
-    "src": "wiktionary",
-    "ref": "nobody@562660"
+    "en": "Nobody was in the classroom after school.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3282:기본:seventy:1": {
     "en": "My father is seventy.",
@@ -9135,14 +8820,14 @@
     "ref": "accidentally@564719"
   },
   "W0038:기본:actually:1": {
-    "en": "Actually, I had nothing to do with that incident.",
-    "src": "wiktionary",
-    "ref": "actually@537380"
+    "en": "It looks hard, but it is actually easy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0064:기본:afterward:1": {
-    "en": "Only afterward did he explain why he did it.",
-    "src": "tatoeba",
-    "ref": "71677"
+    "en": "We swam, and afterward we ate ice cream.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0071:기본:ahead:1": {
     "en": "I see the lights of a town ahead.",
@@ -9155,14 +8840,14 @@
     "ref": "anyway@541329"
   },
   "W0146:기본:anywhere:1": {
-    "en": "You may go anywhere.",
-    "src": "tatoeba",
-    "ref": "16250"
+    "en": "My dog follows me anywhere I go.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0154:기본:apparently:1": {
-    "en": "She has apparently been living here for some time.",
-    "src": "wordnet",
-    "ref": "00039318-r"
+    "en": "Apparently, the cat ate all the fish.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0274:기본:barely:1": {
     "en": "After the accident, she was barely able to stand.",
@@ -9170,9 +8855,9 @@
     "ref": "barely@555099"
   },
   "W0336:기본:besides:1": {
-    "en": "Besides making the plan, my brother carried it out.",
-    "src": "tatoeba",
-    "ref": "238038"
+    "en": "Besides apples, we bought some pears.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0544:기본:carelessly:1": {
     "en": "If you drive carelessly, you will miss your turn.",
@@ -9205,9 +8890,9 @@
     "ref": "definitely@508772"
   },
   "W1044:기본:differently:1": {
-    "en": "The new manager wants to run things differently from before.",
-    "src": "wiktionary",
-    "ref": "differently@508856"
+    "en": "My sister and I draw cats differently.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1113:기본:downstairs:1": {
     "en": "Let's head downstairs, from the bedroom to the kitchen below.",
@@ -9230,14 +8915,14 @@
     "ref": "37912"
   },
   "W1244:기본:equally:1": {
-    "en": "The company is equally owned by the two groups.",
-    "src": "tatoeba",
-    "ref": "280333"
+    "en": "We shared the cake equally among four friends.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1255:기본:especially:1": {
-    "en": "Working in such conditions was especially difficult.",
-    "src": "tatoeba",
-    "ref": "6029328"
+    "en": "I love fruit, especially strawberries.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1276:기본:exactly:1": {
     "en": "I knew exactly what to look for.",
@@ -9275,9 +8960,9 @@
     "ref": "indeed@489420"
   },
   "W1902:기본:instead:1": {
-    "en": "I'll have water instead of coffee, thanks.",
-    "src": "wiktionary",
-    "ref": "instead@544299"
+    "en": "I'll have water instead of juice, please.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2041:기본:lately:1": {
     "en": "How is your father doing lately?",
@@ -9285,9 +8970,9 @@
     "ref": "8861379"
   },
   "W2042:기본:later:1": {
-    "en": "She arrived later than me.",
-    "src": "wiktionary",
-    "ref": "later@519625"
+    "en": "I will call you later.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2147:기본:loudly:1": {
     "en": "Don't talk so loudly!",
@@ -9300,14 +8985,9 @@
     "ref": "00073897-r"
   },
   "W2236:기본:meanwhile:1": {
-    "en": "Meanwhile I will not think about the problem.",
-    "src": "wordnet",
-    "ref": "00064946-r"
-  },
-  "W2261:기본:merely:1": {
-    "en": "I was merely asking.",
-    "src": "wordnet",
-    "ref": "00004722-r"
+    "en": "Mom cooked dinner, and meanwhile I set the table.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2336:기본:mostly:1": {
     "en": "Mostly, it should be sunny today.",
@@ -9315,29 +8995,29 @@
     "ref": "mostly@505772"
   },
   "W2415:기본:nevertheless:1": {
-    "en": "While we disliked each other, nevertheless we agreed.",
-    "src": "wordnet",
-    "ref": "00027384-r"
+    "en": "It was cold, but we nevertheless went swimming.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2460:기본:nowhere:1": {
-    "en": "We tried to follow his instructions but we got nowhere.",
-    "src": "wiktionary",
-    "ref": "nowhere@512764"
+    "en": "There was nowhere to sit on the bus.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2484:기본:occasionally:1": {
-    "en": "I occasionally get nosebleeds when I fly.",
-    "src": "wiktionary",
-    "ref": "occasionally@541346"
+    "en": "We occasionally eat pizza for dinner.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2538:기본:otherwise:1": {
-    "en": "He told the truth, otherwise he would have been punished.",
-    "src": "tatoeba",
-    "ref": "300415"
+    "en": "Wear a coat, otherwise you will catch a cold.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2601:기본:particularly:1": {
-    "en": "He never does anything particularly interesting.",
-    "src": "wiktionary",
-    "ref": "particularly@544189"
+    "en": "I love animals, particularly cats.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2619:기본:patiently:1": {
     "en": "He patiently played with the child.",
@@ -9345,9 +9025,9 @@
     "ref": "00173644-r"
   },
   "W2671:기본:personally:1": {
-    "en": "I personally had nothing to do with it.",
-    "src": "wiktionary",
-    "ref": "personally@524557"
+    "en": "I personally like the blue one best.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2782:기본:possibly:1": {
     "en": "This is possibly the biggest tree in the city.",
@@ -9355,9 +9035,9 @@
     "ref": "possibly@562948"
   },
   "W2862:기본:properly:1": {
-    "en": "I don't always eat properly.",
-    "src": "tatoeba",
-    "ref": "8817065"
+    "en": "Brush your teeth properly before bed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2868:기본:proudly:1": {
     "en": "He walked proudly into town.",
@@ -9365,34 +9045,34 @@
     "ref": "00189846-r"
   },
   "W2911:기본:quietly:1": {
-    "en": "The rock star was quietly led out the back door.",
-    "src": "wordnet",
-    "ref": "00229568-r"
+    "en": "We walked quietly so the baby could sleep.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2950:기본:rarely:1": {
-    "en": "I rarely make a mistake.",
-    "src": "tatoeba",
-    "ref": "5916499"
+    "en": "It rarely snows in our warm town.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3005:기본:regularly:1": {
-    "en": "I go there quite regularly.",
-    "src": "wiktionary",
-    "ref": "regularly@544027"
+    "en": "I visit the dentist regularly.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3161:기본:safely:1": {
-    "en": "We are safely out of there.",
-    "src": "wordnet",
-    "ref": "00154213-r"
+    "en": "We crossed the street safely.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3271:기본:separately:1": {
-    "en": "We've been living separately for three years.",
-    "src": "wiktionary",
-    "ref": "separately@508767"
+    "en": "Put the red and blue balls in boxes separately.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3356:기본:simply:1": {
-    "en": "This is simply a larger version of the old one.",
-    "src": "wiktionary",
-    "ref": "simply@509538"
+    "en": "This puzzle is simply too hard for me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3469:기본:somewhere:1": {
     "en": "I know somewhere we can go.",
@@ -9420,9 +9100,9 @@
     "ref": "totally@528248"
   },
   "W3939:기본:truly:1": {
-    "en": "This has become a truly global business.",
-    "src": "wiktionary",
-    "ref": "truly@508728"
+    "en": "You are truly a good friend.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3964:기본:twice:1": {
     "en": "He was working twice as fast as I was.",
@@ -9450,9 +9130,9 @@
     "ref": "00495663-r"
   },
   "W4259:기본:yearly:1": {
-    "en": "We have a yearly meeting for members in the country.",
-    "src": "wiktionary",
-    "ref": "yearly@544532"
+    "en": "We have a yearly trip to the beach.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0635:기본:chilly:1": {
     "en": "I wore a jacket because it was chilly outside.",
@@ -9540,9 +9220,9 @@
     "ref": "slippery@539358"
   },
   "W3505:기본:spicy:1": {
-    "en": "He prepared a spicy casserole.",
-    "src": "wiktionary",
-    "ref": "spicy@540149"
+    "en": "This spicy soup made my mouth hot.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3605:기본:stormy:1": {
     "en": "The weatherman predicted that it would be stormy outside today.",
@@ -9585,9 +9265,9 @@
     "ref": "woolen@450869"
   },
   "W0052:기본:advantage:1": {
-    "en": "The experience gave him the advantage over me.",
-    "src": "wordnet",
-    "ref": "05155821-n"
+    "en": "Being tall is an advantage in basketball.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0056:기본:advice:1": {
     "en": "I need your advice on what I should do next.",
@@ -9595,9 +9275,9 @@
     "ref": "2387830"
   },
   "W0070:기본:agreement:1": {
-    "en": "The two parties were in agreement.",
-    "src": "wordnet",
-    "ref": "13971065-n"
+    "en": "We came to an agreement to share the toys.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0174:기본:argument:1": {
     "en": "I hate to get into arguments.",
@@ -9609,15 +9289,10 @@
     "src": "wiktionary",
     "ref": "attitude@545902"
   },
-  "W0540:기본:career:1": {
-    "en": "He had a long career in the law.",
-    "src": "wordnet",
-    "ref": "00282613-n"
-  },
   "W0555:기본:cash:1": {
-    "en": "I have a lot of cash now.",
-    "src": "tatoeba",
-    "ref": "13547999"
+    "en": "I paid for the book with cash, not a card.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0644:기본:choice:1": {
     "en": "I see I have no choice.",
@@ -9650,9 +9325,9 @@
     "ref": "7832967"
   },
   "W1010:기본:description:1": {
-    "en": "The man answers to the description in the newspaper.",
-    "src": "tatoeba",
-    "ref": "67964"
+    "en": "The police wanted a description of the thief.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1015:기본:desire:1": {
     "en": "She has a desire to win.",
@@ -9670,9 +9345,9 @@
     "ref": "25180"
   },
   "W1095:기본:dollar:1": {
-    "en": "The dollar sign means little to him.",
-    "src": "wordnet",
-    "ref": "06821581-n"
+    "en": "I have one dollar to buy candy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1152:기본:duty:1": {
     "en": "Parents have the duty to educate their children.",
@@ -9684,25 +9359,20 @@
     "src": "wiktionary",
     "ref": "excuse@510255"
   },
-  "W1298:기본:expense:1": {
-    "en": "I'm sorry to put you to such great expense.",
-    "src": "tatoeba",
-    "ref": "51962"
-  },
   "W1303:기본:explanation:1": {
-    "en": "The explanation was long and drawn-out.",
-    "src": "wiktionary",
-    "ref": "explanation@544406"
+    "en": "Her explanation helped me understand the game.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1513:기본:function:1": {
-    "en": "There is a word with that specific function.",
-    "src": "tatoeba",
-    "ref": "7999657"
+    "en": "What is the function of this button?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1514:기본:fund:1": {
-    "en": "The sports centre closed because of a lack of funds.",
-    "src": "wiktionary",
-    "ref": "fund@490398"
+    "en": "We sold cookies to raise funds for the trip.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1664:기본:habit:1": {
     "en": "It's very easy to get into bad habits.",
@@ -9710,14 +9380,14 @@
     "ref": "11489712"
   },
   "W1865:기본:improvement:1": {
-    "en": "The improvement of this entry was well done.",
-    "src": "wiktionary",
-    "ref": "improvement@507837"
+    "en": "There is a big improvement in your writing.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1869:기본:income:1": {
-    "en": "The company's income has dropped because of poor sales.",
-    "src": "wiktionary",
-    "ref": "income@530887"
+    "en": "Their income comes from selling vegetables.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1883:기본:influence:1": {
     "en": "She was the most important influence in my life.",
@@ -9740,14 +9410,14 @@
     "ref": "22655"
   },
   "W2517:기본:opportunity:1": {
-    "en": "This is a workplace that provides equal opportunity for all.",
-    "src": "wiktionary",
-    "ref": "opportunity@549073"
+    "en": "The trip was a great opportunity to see whales.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2519:기본:option:1": {
-    "en": "What option did I have?",
-    "src": "wordnet",
-    "ref": "05790944-n"
+    "en": "You have two options, red or blue.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2827:기본:price:1": {
     "en": "The price of this book is ten dollars.",
@@ -9765,9 +9435,9 @@
     "ref": "quality@543577"
   },
   "W3010:기본:relationship:1": {
-    "en": "There is a clear relationship between fire and heat.",
-    "src": "wiktionary",
-    "ref": "relationship@544227"
+    "en": "My relationship with my sister is very close.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3016:기본:relief:1": {
     "en": "It was such a relief to see her safe.",
@@ -9805,9 +9475,9 @@
     "ref": "6661384"
   },
   "W3480:기본:source:1": {
-    "en": "He spent hours looking for the source of that quotation.",
-    "src": "wordnet",
-    "ref": "07258664-n"
+    "en": "The sun is our main source of light.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3569:기본:statement:1": {
     "en": "I don't agree with that statement.",
@@ -9820,29 +9490,24 @@
     "ref": "stuff@478756"
   },
   "W3646:기본:success:1": {
-    "en": "His new play was a great success.",
-    "src": "wordnet",
-    "ref": "00063652-n"
+    "en": "The school play was a big success.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3656:기본:suggestion:1": {
-    "en": "It was a suggestion we couldn't refuse.",
-    "src": "wordnet",
-    "ref": "07162680-n"
+    "en": "My friend made a good suggestion to play tag.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3720:기본:system:1": {
-    "en": "He tried to understand their system of classification.",
-    "src": "wordnet",
-    "ref": "05726596-n"
-  },
-  "W3922:기본:trial:1": {
-    "en": "I am likely to be a witness in this trial.",
-    "src": "wiktionary",
-    "ref": "trial@506811"
+    "en": "Our school has a system for lending books.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3943:기본:truth:1": {
-    "en": "The truth is that he didn't want to do it.",
-    "src": "wordnet",
-    "ref": "05819453-n"
+    "en": "Please tell me the truth about the broken cup.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4045:기본:value:1": {
     "en": "Human life has very much value.",
@@ -9850,9 +9515,9 @@
     "ref": "value@543748"
   },
   "W0067:기본:age:1": {
-    "en": "The boy said he was age five.",
-    "src": "wiktionary",
-    "ref": "age@562026"
+    "en": "At the age of five, I learned to swim.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0110:기본:amount:1": {
     "en": "Pour a small amount of water into the dish.",
@@ -9875,29 +9540,29 @@
     "ref": "23616"
   },
   "W0987:기본:degree:1": {
-    "en": "You had better keep this food under ten degrees.",
-    "src": "tatoeba",
-    "ref": "58374"
+    "en": "It is thirty degrees outside, so it is hot.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0988:기본:delay:1": {
-    "en": "Computer problems caused a long delay in the meeting.",
-    "src": "wiktionary",
-    "ref": "delay@538331"
+    "en": "The snow caused a long delay for our train.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1007:기본:depth:1": {
-    "en": "Never test the depth of water with both feet.",
-    "src": "tatoeba",
-    "ref": "1211857"
+    "en": "The depth of the pool is two meters.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1042:기본:difference:1": {
-    "en": "You need to learn to accept differences in people.",
-    "src": "wiktionary",
-    "ref": "difference@529708"
+    "en": "Can you see the difference between these two pictures?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1079:기본:distance:1": {
-    "en": "I could see it in the distance.",
-    "src": "wordnet",
-    "ref": "08556386-n"
+    "en": "The school is a short distance from my house.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1087:기본:division:1": {
     "en": "I've got ten divisions to do for my homework.",
@@ -9935,14 +9600,14 @@
     "ref": "7515505"
   },
   "W3500:기본:speed:1": {
-    "en": "Drive at a steady speed.",
-    "src": "tatoeba",
-    "ref": "5464871"
+    "en": "The car went up the hill at high speed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0228:기본:autumn:1": {
-    "en": "I like autumn most.",
-    "src": "tatoeba",
-    "ref": "251229"
+    "en": "Leaves turn red and fall in autumn.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0686:기본:climate:1": {
     "en": "The desert is a very hot climate to be in.",
@@ -9970,9 +9635,9 @@
     "ref": "electricity@552511"
   },
   "W1510:기본:fuel:1": {
-    "en": "More fuel is needed during the winter months.",
-    "src": "wordnet",
-    "ref": "14875077-n"
+    "en": "The car needs fuel to keep going.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1978:기본:jungle:1": {
     "en": "The lion is the king of the jungle.",
@@ -9995,9 +9660,9 @@
     "ref": "log@545509"
   },
   "W2719:기본:planet:1": {
-    "en": "Earth is a planet.",
-    "src": "tatoeba",
-    "ref": "681736"
+    "en": "Earth is the planet we live on.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2761:기본:pond:1": {
     "en": "The pond was too small for sailing.",
@@ -10025,14 +9690,14 @@
     "ref": "04982207-n"
   },
   "W3418:기본:smoke:1": {
-    "en": "The smoke from that factory is making me sick.",
-    "src": "wiktionary",
-    "ref": "smoke@528419"
+    "en": "Smoke came out of the fire.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4005:기본:universe:1": {
-    "en": "They study the evolution of the universe.",
-    "src": "wordnet",
-    "ref": "09466280-n"
+    "en": "There are many stars in the universe.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4123:기본:waterfall:1": {
     "en": "Don't swim too close to the waterfall!",
@@ -10085,9 +9750,9 @@
     "ref": "helmet@503786"
   },
   "W1732:기본:hem:1": {
-    "en": "It seeped along the hem of his jacket.",
-    "src": "wordnet",
-    "ref": "03513627-n"
+    "en": "Mom sewed the hem of my skirt.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2061:기본:leather:1": {
     "en": "He took the leather and made a coat from it.",
@@ -10189,16 +9854,6 @@
     "src": "tatoeba",
     "ref": "2638777"
   },
-  "W0715:기본:cocoa:1": {
-    "en": "Do you like cocoa?",
-    "src": "wiktionary",
-    "ref": "cocoa@561352"
-  },
-  "W0719:기본:coffee:1": {
-    "en": "What I want now is hot coffee.",
-    "src": "tatoeba",
-    "ref": "8559514"
-  },
   "W0826:기본:corn:1": {
     "en": "We planted some corn in our garden last year.",
     "src": "wiktionary",
@@ -10215,9 +9870,9 @@
     "ref": "292508"
   },
   "W0905:기본:cube:1": {
-    "en": "How do you calculate the volume of a cube?",
-    "src": "tatoeba",
-    "ref": "1585050"
+    "en": "A dice is a cube with six sides.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0907:기본:cucumber:1": {
     "en": "There are cucumbers in the salad.",
@@ -10229,20 +9884,10 @@
     "src": "tatoeba",
     "ref": "39478"
   },
-  "W1102:기본:donut:1": {
-    "en": "Can you save one of those donuts for me?",
-    "src": "tatoeba",
-    "ref": "8459621"
-  },
   "W1431:기본:flour:1": {
     "en": "Bread is made from flour.",
     "src": "tatoeba",
     "ref": "34927"
-  },
-  "W1614:기본:grapefruit:1": {
-    "en": "I ate a grapefruit last night.",
-    "src": "tatoeba",
-    "ref": "13658887"
   },
   "W1673:기본:hamburger:1": {
     "en": "I'd like to have a hamburger and some fries.",
@@ -10258,11 +9903,6 @@
     "en": "There is lettuce, cabbage, and beans in this salad.",
     "src": "wiktionary",
     "ref": "lettuce@459483"
-  },
-  "W2123:기본:lobster:1": {
-    "en": "We went lobster fishing.",
-    "src": "wiktionary",
-    "ref": "lobster@563757"
   },
   "W2366:기본:mushroom:1": {
     "en": "This mushroom is not good to eat.",
@@ -10298,11 +9938,6 @@
     "en": "You need to take the pit out of that peach.",
     "src": "wiktionary",
     "ref": "peach@548575"
-  },
-  "W2737:기본:plum:1": {
-    "en": "I really like to eat plums.",
-    "src": "wiktionary",
-    "ref": "plum@548584"
   },
   "W2771:기본:pork:1": {
     "en": "I had a pork sandwich for lunch today.",
@@ -10344,30 +9979,20 @@
     "src": "wiktionary",
     "ref": "soup@543649"
   },
-  "W3575:기본:steak:1": {
-    "en": "How do you want your steak?",
-    "src": "tatoeba",
-    "ref": "6976535"
-  },
   "W3615:기본:strawberry:1": {
-    "en": "Strawberries are in season now.",
-    "src": "tatoeba",
-    "ref": "66417"
+    "en": "Red strawberries grow in our garden.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3654:기본:sugar:1": {
-    "en": "Sugar is soluble in water.",
-    "src": "tatoeba",
-    "ref": "2225415"
+    "en": "I put a spoon of sugar in my tea.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3675:기본:supper:1": {
     "en": "The telephone rang while I was having supper.",
     "src": "tatoeba",
     "ref": "324659"
-  },
-  "W3748:기본:tea:1": {
-    "en": "Would you like coffee or tea?",
-    "src": "wiktionary",
-    "ref": "tea@536867"
   },
   "W4159:기본:wheat:1": {
     "en": "Farmers have grown wheat for thousands of years.",
@@ -10375,19 +10000,19 @@
     "ref": "wheat@543760"
   },
   "W0026:기본:achieve:1": {
-    "en": "Nothing great has been achieved by playing it safe.",
-    "src": "tatoeba",
-    "ref": "2379"
+    "en": "She worked hard to achieve her goal.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0047:기본:admit:1": {
-    "en": "No child would ever admit to enjoying school.",
-    "src": "wiktionary",
-    "ref": "admit@534535"
+    "en": "He admitted that he broke the window.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0055:기본:advertise:1": {
-    "en": "The company spends a lot of money on advertising.",
-    "src": "tatoeba",
-    "ref": "49084"
+    "en": "The store advertises its toys on TV.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0057:기본:advise:1": {
     "en": "I'd advise you to study for the exam.",
@@ -10410,19 +10035,19 @@
     "ref": "27744"
   },
   "W0173:기본:argue:1": {
-    "en": "It is no use arguing with him about it.",
-    "src": "tatoeba",
-    "ref": "47272"
+    "en": "My brother and I argue about the TV.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0360:기본:blame:1": {
-    "en": "Not only you but I also was to blame.",
-    "src": "tatoeba",
-    "ref": "17678"
+    "en": "Don't blame me for the broken cup.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0380:기본:boast:1": {
-    "en": "It's not a thing one can well boast of.",
-    "src": "tatoeba",
-    "ref": "42794"
+    "en": "He boasts about his new bike all day.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0402:기본:bother:1": {
     "en": "It seems that something is bothering him.",
@@ -10455,9 +10080,9 @@
     "ref": "collapse@555000"
   },
   "W0746:기본:communicate:1": {
-    "en": "He and his sons haven't communicated for years.",
-    "src": "wordnet",
-    "ref": "01070102-v"
+    "en": "We communicate with friends by phone.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0756:기본:complain:1": {
     "en": "My mother complains all day.",
@@ -10470,9 +10095,9 @@
     "ref": "confuse@537827"
   },
   "W0809:기본:contribute:1": {
-    "en": "This information contributes to our understanding of the problem.",
-    "src": "wiktionary",
-    "ref": "contribute@543611"
+    "en": "We all contribute money for the gift.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0838:기본:cough:1": {
     "en": "She coughed to get his attention.",
@@ -10530,14 +10155,14 @@
     "ref": "27589"
   },
   "W1209:기본:emerge:1": {
-    "en": "The secret will emerge in due course of time.",
-    "src": "tatoeba",
-    "ref": "317860"
+    "en": "A chick emerged from the egg.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1284:기본:exchange:1": {
-    "en": "We have been exchanging letters for a year.",
-    "src": "wordnet",
-    "ref": "02257370-v"
+    "en": "We exchanged stickers at lunch.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1323:기본:fade:1": {
     "en": "The beautiful color of the sky soon faded away.",
@@ -10565,14 +10190,14 @@
     "ref": "glance@545683"
   },
   "W1840:기본:identify:1": {
-    "en": "The study identified three options.",
-    "src": "wiktionary",
-    "ref": "identify@553198"
+    "en": "Can you identify this bird by its song?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1862:기본:impress:1": {
-    "en": "I'm really impressed by him, particularly his speaking style.",
-    "src": "wiktionary",
-    "ref": "impress@538661"
+    "en": "Her drawing impressed the whole class.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1960:기본:joke:1": {
     "en": "Everyone joked about how bad his tennis was.",
@@ -10580,14 +10205,14 @@
     "ref": "joke@557112"
   },
   "W2190:기본:manage:1": {
-    "en": "I don't know how they manage with so little money.",
-    "src": "wiktionary",
-    "ref": "manage@534155"
+    "en": "I managed to finish my homework before dinner.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2257:기본:mention:1": {
-    "en": "The problem is not mentioned in any of the books.",
-    "src": "wiktionary",
-    "ref": "mention@560054"
+    "en": "She didn't mention her birthday to anyone.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2599:기본:participate:1": {
     "en": "We can both participate in the game.",
@@ -10595,9 +10220,9 @@
     "ref": "participate@543778"
   },
   "W2802:기본:praise:1": {
-    "en": "They will be praising him for his deeds.",
-    "src": "wiktionary",
-    "ref": "praise@535768"
+    "en": "The teacher praised me for my neat writing.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2869:기본:prove:1": {
     "en": "You don't need to prove anything to me.",
@@ -10615,19 +10240,19 @@
     "ref": "quote@530949"
   },
   "W2980:기본:recommend:1": {
-    "en": "We recommend that the change should be made.",
-    "src": "wiktionary",
-    "ref": "recommend@528206"
+    "en": "Can you recommend a good book for me?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3056:기본:resist:1": {
-    "en": "Since when have I been able to resist chocolate?",
-    "src": "wiktionary",
-    "ref": "resist@549829"
+    "en": "I can't resist eating the last cookie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3080:기본:reward:1": {
-    "en": "Why did you reward the kid for not behaving?",
-    "src": "wiktionary",
-    "ref": "reward@527291"
+    "en": "Mom rewarded me with a sticker for helping.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3145:기본:ruin:1": {
     "en": "You will ruin your pencil if you press that hard.",
@@ -10695,9 +10320,9 @@
     "ref": "tap@555832"
   },
   "W3905:기본:translate:1": {
-    "en": "It's not enough to translate word for word.",
-    "src": "wiktionary",
-    "ref": "translate@539564"
+    "en": "Can you translate this English word into Korean?",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4090:기본:volunteer:1": {
     "en": "She volunteered to drive the old lady home.",
@@ -10705,9 +10330,9 @@
     "ref": "02425112-v"
   },
   "W4117:기본:warn:1": {
-    "en": "It is not allowed to steal, I warn you.",
-    "src": "wiktionary",
-    "ref": "warn@535242"
+    "en": "Mom warned me not to touch the hot pan.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0077:기본:airport:1": {
     "en": "My parents came to see me off at the airport.",
@@ -10740,9 +10365,9 @@
     "ref": "1309179"
   },
   "W0729:기본:college:1": {
-    "en": "I've known him since college.",
-    "src": "tatoeba",
-    "ref": "3913818"
+    "en": "My big sister goes to college.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0842:기본:countryside:1": {
     "en": "He headed out of town and through the surrounding countryside.",
@@ -10750,9 +10375,9 @@
     "ref": "countryside@527807"
   },
   "W1168:기본:east:1": {
-    "en": "My parents live in the east.",
-    "src": "wiktionary",
-    "ref": "east@543726"
+    "en": "The sun rises in the east.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1322:기본:factory:1": {
     "en": "This factory makes one hundred cars every day.",
@@ -10769,20 +10394,15 @@
     "src": "tatoeba",
     "ref": "4015270"
   },
-  "W1800:기본:hotel:1": {
-    "en": "Please call me at my hotel later.",
-    "src": "tatoeba",
-    "ref": "71688"
-  },
   "W2018:기본:laboratory:1": {
     "en": "The little child entered the laboratory by mistake.",
     "src": "wiktionary",
     "ref": "laboratory@545413"
   },
   "W2084:기본:library:1": {
-    "en": "Did you take the book back to the library?",
-    "src": "tatoeba",
-    "ref": "43884"
+    "en": "I borrow books from the library.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2207:기본:market:1": {
     "en": "It's time to take the cows to the market.",
@@ -10795,14 +10415,14 @@
     "ref": "08166552-n"
   },
   "W2446:기본:north:1": {
-    "en": "The place you want is two miles north of here.",
-    "src": "wiktionary",
-    "ref": "north@544343"
+    "en": "Birds fly north in the spring.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2606:기본:passage:1": {
-    "en": "He heard footsteps in the passage outside his hotel room.",
-    "src": "wiktionary",
-    "ref": "passage@544691"
+    "en": "A narrow passage led to the secret room.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2724:기본:platform:1": {
     "en": "The passengers waited for the train on the platform.",
@@ -10810,9 +10430,9 @@
     "ref": "platform@545946"
   },
   "W2907:기본:quest:1": {
-    "en": "The boy went on a quest.",
-    "src": "wiktionary",
-    "ref": "quest@537611"
+    "en": "The knight went on a quest to find the dragon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2933:기본:railway:1": {
     "en": "My dad works on the railways.",
@@ -10825,9 +10445,9 @@
     "ref": "south@544342"
   },
   "W3548:기본:stadium:1": {
-    "en": "How many soccer stadiums are there in this country?",
-    "src": "tatoeba",
-    "ref": "1820776"
+    "en": "Many fans filled the soccer stadium.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3674:기본:supermarket:1": {
     "en": "I bought bread and milk from the supermarket.",
@@ -10845,19 +10465,19 @@
     "ref": "238478"
   },
   "W3908:기본:transport:1": {
-    "en": "I prefer my own means of transport.",
-    "src": "wiktionary",
-    "ref": "transport@545904"
+    "en": "Buses and trains are kinds of transport.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4151:기본:west:1": {
-    "en": "He is from the west.",
-    "src": "wiktionary",
-    "ref": "west@535986"
+    "en": "The sun sets in the west.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0036:기본:actor:1": {
-    "en": "Top movie actors are well paid.",
-    "src": "wiktionary",
-    "ref": "actor@534140"
+    "en": "The actor played a king in the movie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0206:기본:astronaut:1": {
     "en": "The astronaut was seen to land on the moon.",
@@ -10870,29 +10490,24 @@
     "ref": "athlete@535777"
   },
   "W0224:기본:author:1": {
-    "en": "The author made ten mistakes in as many pages.",
-    "src": "tatoeba",
-    "ref": "45092"
+    "en": "The author wrote ten books about dogs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0399:기본:boss:1": {
-    "en": "He is his own boss now.",
-    "src": "wordnet",
-    "ref": "10104064-n"
+    "en": "My dad's boss gave him a day off.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0704:기본:clown:1": {
-    "en": "There, here is the other clown asking for more!",
-    "src": "tatoeba",
-    "ref": "1723826"
+    "en": "The clown made everyone laugh at the circus.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1000:기본:dentist:1": {
     "en": "How often do you have to see the dentist?",
     "src": "tatoeba",
     "ref": "24666"
-  },
-  "W1014:기본:designer:1": {
-    "en": "I didn't quite catch the name of that designer.",
-    "src": "tatoeba",
-    "ref": "41555"
   },
   "W1055:기본:director:1": {
     "en": "The film director was doing a very good job.",
@@ -10909,45 +10524,20 @@
     "src": "wiktionary",
     "ref": "employee@530259"
   },
-  "W1216:기본:employer:1": {
-    "en": "He had words with his employer and was fired.",
-    "src": "tatoeba",
-    "ref": "296178"
-  },
-  "W2049:기본:lawyer:1": {
-    "en": "I know a good lawyer who can help you.",
-    "src": "tatoeba",
-    "ref": "1586726"
-  },
-  "W2191:기본:manager:1": {
-    "en": "She was heard to criticize the manager.",
-    "src": "tatoeba",
-    "ref": "308225"
-  },
   "W2369:기본:musician:1": {
     "en": "There were five musicians in the band.",
     "src": "wiktionary",
     "ref": "musician@544393"
   },
   "W2464:기본:nurse:1": {
-    "en": "She has become a nurse.",
-    "src": "tatoeba",
-    "ref": "8417285"
+    "en": "The nurse gave me a shot at the hospital.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2701:기본:pilot:1": {
-    "en": "I hope the pilot does not crash the plane.",
-    "src": "wiktionary",
-    "ref": "pilot@558552"
-  },
-  "W2847:기본:professor:1": {
-    "en": "The professor is making a phone call.",
-    "src": "tatoeba",
-    "ref": "961997"
-  },
-  "W3248:기본:secretary:1": {
-    "en": "I will ask my secretary to write to them.",
-    "src": "wiktionary",
-    "ref": "secretary@553241"
+    "en": "The pilot flew the plane over the sea.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3360:기본:singer:1": {
     "en": "She is a very good singer.",
@@ -10979,11 +10569,6 @@
     "src": "wiktionary",
     "ref": "battery@555140"
   },
-  "W0344:기본:bin:1": {
-    "en": "The bin lorry will not be coming tomorrow, then.",
-    "src": "tatoeba",
-    "ref": "852100"
-  },
   "W0451:기본:bucket:1": {
     "en": "There's a hole in this bucket.",
     "src": "tatoeba",
@@ -11010,9 +10595,9 @@
     "ref": "57291"
   },
   "W0573:기본:ceiling:1": {
-    "en": "This room has a very interesting ceiling.",
-    "src": "wiktionary",
-    "ref": "ceiling@561357"
+    "en": "A spider hung from the ceiling.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0697:기본:closet:1": {
     "en": "I looked in my closet for something to wear.",
@@ -11040,19 +10625,19 @@
     "ref": "2632236"
   },
   "W0863:기본:crate:1": {
-    "en": "We have to find out what's in the crate.",
-    "src": "tatoeba",
-    "ref": "5923915"
+    "en": "The apples came in a wooden crate.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0920:기본:curtain:1": {
-    "en": "The rugs are a good match for the curtains.",
-    "src": "tatoeba",
-    "ref": "53027"
+    "en": "Close the curtains so the sun stays out.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1036:기본:diamond:1": {
-    "en": "I'm not wearing a diamond ring, but I'm happy.",
-    "src": "tatoeba",
-    "ref": "41117"
+    "en": "Her ring has a shiny diamond in it.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1071:기본:dish:1": {
     "en": "All you have to do is wash the dishes.",
@@ -11065,9 +10650,9 @@
     "ref": "40135"
   },
   "W1106:기본:doorway:1": {
-    "en": "He stuck his head in the doorway.",
-    "src": "wordnet",
-    "ref": "03224032-n"
+    "en": "The cat sat in the doorway and blocked the way.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1120:기본:drain:1": {
     "en": "If the drain clogs up, use this.",
@@ -11115,9 +10700,9 @@
     "ref": "03405725-n"
   },
   "W1530:기본:garage:1": {
-    "en": "How long would it take you to paint my garage?",
-    "src": "tatoeba",
-    "ref": "3122251"
+    "en": "Dad parks the car in the garage.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1753:기본:hinge:1": {
     "en": "The door hinges made a squeaking noise as it opened.",
@@ -11135,9 +10720,9 @@
     "ref": "jug@461618"
   },
   "W1989:기본:key:1": {
-    "en": "Would you help me look for my keys?",
-    "src": "tatoeba",
-    "ref": "63777"
+    "en": "I opened the door with my key.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2020:기본:ladder:1": {
     "en": "The boy seized the ladder, and began to climb.",
@@ -11150,9 +10735,9 @@
     "ref": "laundry@537727"
   },
   "W2354:기본:mug:1": {
-    "en": "He drank his hot coffee from an old mug.",
-    "src": "wiktionary",
-    "ref": "mug@515513"
+    "en": "He drank hot cocoa from a big mug.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2548:기본:oven:1": {
     "en": "Leave the cake in the oven for thirty minutes.",
@@ -11205,9 +10790,9 @@
     "ref": "8161383"
   },
   "W3120:기본:roof:1": {
-    "en": "This building has a green roof.",
-    "src": "tatoeba",
-    "ref": "8217676"
+    "en": "The cat climbed onto the roof of the house.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3139:기본:rubbish:1": {
     "en": "People drive by and dump all manner of rubbish.",
@@ -11225,9 +10810,9 @@
     "ref": "sheet@527810"
   },
   "W3323:기본:shower:1": {
-    "en": "I usually have a shower before going to work.",
-    "src": "wiktionary",
-    "ref": "shower@551823"
+    "en": "I take a shower before bed.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3443:기본:soap:1": {
     "en": "We washed the dog with soap and water.",
@@ -11265,9 +10850,9 @@
     "ref": "toilet@555238"
   },
   "W3868:기본:tool:1": {
-    "en": "Science has given us new tools to fight disease.",
-    "src": "wordnet",
-    "ref": "00173761-n"
+    "en": "A pencil is a tool for writing.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3887:기본:towel:1": {
     "en": "Can you pass me the towel?",
@@ -11285,14 +10870,14 @@
     "ref": "320981"
   },
   "W4042:기본:vacuum:1": {
-    "en": "A vacuum is often used in physics for experiments.",
-    "src": "wiktionary",
-    "ref": "vacuum@546799"
+    "en": "Space is a vacuum with no air.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4107:기본:wallet:1": {
-    "en": "I lost my wallet.",
-    "src": "tatoeba",
-    "ref": "436781"
+    "en": "I keep my money in my wallet.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4255:기본:yard:1": {
     "en": "The children went out to play in the yard.",
@@ -11315,24 +10900,24 @@
     "ref": "admire@526974"
   },
   "W0059:기본:afford:1": {
-    "en": "I can't afford a new car.",
-    "src": "tatoeba",
-    "ref": "258817"
+    "en": "We can't afford such an expensive toy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0160:기본:appreciate:1": {
-    "en": "I would appreciate a reply as soon as possible.",
-    "src": "tatoeba",
-    "ref": "36257"
+    "en": "I appreciate your help with my homework.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0219:기본:attract:1": {
-    "en": "The city hoped the new roads would attract businesses.",
-    "src": "wiktionary",
-    "ref": "attract@541163"
+    "en": "Bright flowers attract bees.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0267:기본:ban:1": {
-    "en": "The girl was banned from joining the market.",
-    "src": "wiktionary",
-    "ref": "ban@527948"
+    "en": "The park bans dogs on the grass.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0396:기본:bore:1": {
     "en": "Staying at home is boring.",
@@ -11345,9 +10930,9 @@
     "ref": "11567813"
   },
   "W0518:기본:cancel:1": {
-    "en": "Cancel the dinner party.",
-    "src": "wordnet",
-    "ref": "02477755-v"
+    "en": "We canceled the picnic because of the rain.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0707:기본:clutch:1": {
     "en": "She clutched my arm when she got scared.",
@@ -11355,9 +10940,9 @@
     "ref": "01220303-v"
   },
   "W0760:기본:complicate:1": {
-    "en": "There was a new development that complicated the matter.",
-    "src": "wordnet",
-    "ref": "00402539-v"
+    "en": "Too many rules complicate the game.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0813:기본:convert:1": {
     "en": "They wanted to convert the room into a study.",
@@ -11365,14 +10950,14 @@
     "ref": "convert@532915"
   },
   "W0978:기본:dedicate:1": {
-    "en": "I dedicated myself to starting my own business.",
-    "src": "wiktionary",
-    "ref": "dedicate@540755"
+    "en": "She dedicated her new song to her mom.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1004:기본:depend:1": {
-    "en": "Depend on your family in times of crisis.",
-    "src": "wordnet",
-    "ref": "00712708-v"
+    "en": "Plants depend on the sun to grow.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1012:기본:deserve:1": {
     "en": "We want to help you because you deserve it.",
@@ -11400,9 +10985,9 @@
     "ref": "exist@554148"
   },
   "W1295:기본:expand:1": {
-    "en": "The company is looking at expanding into new products.",
-    "src": "wiktionary",
-    "ref": "expand@560353"
+    "en": "A balloon expands when you blow air into it.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1438:기본:flutter:1": {
     "en": "The wind set the leaves of the tree fluttering.",
@@ -11410,9 +10995,9 @@
     "ref": "flutter@559402"
   },
   "W1544:기본:generate:1": {
-    "en": "We can't generate enough power for the entire city.",
-    "src": "wordnet",
-    "ref": "01628197-v"
+    "en": "The wind can generate power for our town.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1557:기본:gesture:1": {
     "en": "Our old neighbor gestured to us across the road.",
@@ -11420,9 +11005,9 @@
     "ref": "gesture@530188"
   },
   "W1616:기본:grasp:1": {
-    "en": "I had to grasp the ball because I was stressed.",
-    "src": "wiktionary",
-    "ref": "grasp@545075"
+    "en": "Grasp the rope tightly with both hands.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1638:기본:grip:1": {
     "en": "He gripped the rope and pulled.",
@@ -11435,9 +11020,9 @@
     "ref": "indicate@535415"
   },
   "W1928:기본:involve:1": {
-    "en": "The job involves the use of special computer software.",
-    "src": "wiktionary",
-    "ref": "involve@555916"
+    "en": "The game involves running and jumping.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2779:기본:possess:1": {
     "en": "He does not possess a car.",
@@ -11470,9 +11055,9 @@
     "ref": "regret@529884"
   },
   "W3021:기본:rely:1": {
-    "en": "Rely on your friends.",
-    "src": "wordnet",
-    "ref": "00688377-v"
+    "en": "You can rely on me to help you.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3022:기본:remain:1": {
     "en": "I ate one of the three remaining donuts.",
@@ -11480,14 +11065,14 @@
     "ref": "8459618"
   },
   "W3045:기본:require:1": {
-    "en": "We require our secretary to be on time.",
-    "src": "wordnet",
-    "ref": "00755745-v"
+    "en": "Plants require water to stay alive.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3075:기본:reveal:1": {
-    "en": "The actress won't reveal how old she is.",
-    "src": "wordnet",
-    "ref": "00933821-v"
+    "en": "She revealed the surprise when she opened the box.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3187:기본:satisfy:1": {
     "en": "He is satisfied with the job.",
@@ -11510,9 +11095,9 @@
     "ref": "01213146-v"
   },
   "W4052:기본:vary:1": {
-    "en": "His moods vary depending on the weather.",
-    "src": "wordnet",
-    "ref": "02662297-v"
+    "en": "The colors of leaves vary in autumn.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0081:기본:alike:1": {
     "en": "My mother and I are very much alike.",
@@ -11550,9 +11135,9 @@
     "ref": "hollow@527735"
   },
   "W1839:기본:identical:1": {
-    "en": "This is the identical room we stayed in before.",
-    "src": "wordnet",
-    "ref": "02068946-s"
+    "en": "The twins wore identical red shirts.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2216:기본:massive:1": {
     "en": "Most dinosaurs were massive animals.",
@@ -11570,14 +11155,14 @@
     "ref": "narrow@543906"
   },
   "W2444:기본:normal:1": {
-    "en": "A normal computer has a keyboard and a screen.",
-    "src": "wiktionary",
-    "ref": "normal@544599"
+    "en": "It is normal to feel sleepy at night.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2463:기본:numerous:1": {
-    "en": "Why are there numerous ants here?",
-    "src": "wiktionary",
-    "ref": "numerous@539544"
+    "en": "There are numerous stars in the night sky.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2518:기본:opposite:1": {
     "en": "We lived on opposite sides of the street.",
@@ -11600,9 +11185,9 @@
     "ref": "smooth@544308"
   },
   "W3487:기본:spare:1": {
-    "en": "I often find spare change lying on the floor.",
-    "src": "wiktionary",
-    "ref": "spare@564046"
+    "en": "I keep a spare key under the mat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3797:기본:thick:1": {
     "en": "I am warm because I have a thick coat.",
@@ -11615,14 +11200,14 @@
     "ref": "unusual@544111"
   },
   "W4051:기본:various:1": {
-    "en": "Various books have been taken.",
-    "src": "wiktionary",
-    "ref": "various@549751"
+    "en": "The shop sells various kinds of candy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4053:기본:vast:1": {
-    "en": "The problem is that distances are so vast.",
-    "src": "wiktionary",
-    "ref": "vast@526825"
+    "en": "The vast sky has many stars.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4147:기본:weird:1": {
     "en": "I had a weird dream last night.",
@@ -11640,19 +11225,19 @@
     "ref": "ability@543926"
   },
   "W0199:기본:assignment:1": {
-    "en": "I can't make heads or tails of this assignment.",
-    "src": "tatoeba",
-    "ref": "59144"
+    "en": "My teacher gave us a reading assignment.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0215:기본:attendance:1": {
-    "en": "Attendance at the meeting is required.",
-    "src": "wiktionary",
-    "ref": "attendance@554965"
+    "en": "The teacher checks attendance every morning.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0225:기본:autobiography:1": {
-    "en": "When I feel like writing an autobiography, I will.",
-    "src": "tatoeba",
-    "ref": "1724545"
+    "en": "In his autobiography, he wrote about his own life.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0321:기본:behavior:1": {
     "en": "She must improve her behavior to stay in school.",
@@ -11679,20 +11264,15 @@
     "src": "wiktionary",
     "ref": "certificate@531386"
   },
-  "W0741:기본:comic:1": {
-    "en": "Do you know this comic?",
-    "src": "tatoeba",
-    "ref": "2462806"
-  },
   "W0742:기본:comma:1": {
     "en": "A space is required after the comma, but not before.",
     "src": "wiktionary",
     "ref": "comma@553642"
   },
   "W0770:기본:conclusion:1": {
-    "en": "How did you arrive at this conclusion?",
-    "src": "tatoeba",
-    "ref": "37563"
+    "en": "In conclusion, plants need sun and water.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0786:기본:connection:1": {
     "en": "My internet connection was cut off.",
@@ -11710,9 +11290,9 @@
     "ref": "20519"
   },
   "W0986:기본:definition:1": {
-    "en": "The sentence before this one is a definition.",
-    "src": "wiktionary",
-    "ref": "definition@564468"
+    "en": "Look up the definition of this word.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1024:기본:detail:1": {
     "en": "I corrected even the smallest details.",
@@ -11745,9 +11325,9 @@
     "ref": "2791611"
   },
   "W1064:기본:discipline:1": {
-    "en": "For such a plan to work requires discipline.",
-    "src": "wordnet",
-    "ref": "05662876-n"
+    "en": "It takes discipline to practice every day.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1161:기본:earphones:1": {
     "en": "When I study, I listen to music with earphones.",
@@ -11755,9 +11335,9 @@
     "ref": "320399"
   },
   "W1178:기본:education:1": {
-    "en": "It was clear that he had a very broad education.",
-    "src": "wordnet",
-    "ref": "05984287-n"
+    "en": "School gives children a good education.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1183:기본:effort:1": {
     "en": "You should put more effort into your work.",
@@ -11775,9 +11355,9 @@
     "ref": "11104068"
   },
   "W1239:기본:envelope:1": {
-    "en": "Do you need an envelope?",
-    "src": "tatoeba",
-    "ref": "1037336"
+    "en": "Put the letter in the envelope.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1246:기본:equipment:1": {
     "en": "The computer equipment was old and often broke down.",
@@ -11830,14 +11410,14 @@
     "ref": "12621014"
   },
   "W1761:기본:history:1": {
-    "en": "Every country has its own history.",
-    "src": "tatoeba",
-    "ref": "37520"
+    "en": "We learn about old kings in history class.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1769:기본:holiday:1": {
-    "en": "Today is a national holiday.",
-    "src": "tatoeba",
-    "ref": "384553"
+    "en": "There is no school on the holiday.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1836:기본:icon:1": {
     "en": "Click on the icon to open the program.",
@@ -11850,9 +11430,9 @@
     "ref": "imagination@528831"
   },
   "W1912:기본:internet:1": {
-    "en": "I like surfing on the internet.",
-    "src": "tatoeba",
-    "ref": "7999826"
+    "en": "I look things up on the internet.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2014:기본:knowledge:1": {
     "en": "He shared his knowledge with you.",
@@ -11868,16 +11448,6 @@
     "en": "A see-saw in a children's' playground is a simple lever.",
     "src": "wiktionary",
     "ref": "lever@527075"
-  },
-  "W2112:기본:literature:1": {
-    "en": "Her place in literature is secure.",
-    "src": "wordnet",
-    "ref": "00610592-n"
-  },
-  "W2171:기본:magazine:1": {
-    "en": "This magazine has a lot of advertisements.",
-    "src": "wiktionary",
-    "ref": "magazine@543968"
   },
   "W2254:기본:memory:1": {
     "en": "You have a good memory.",
@@ -11900,9 +11470,9 @@
     "ref": "narration@538508"
   },
   "W2413:기본:network:1": {
-    "en": "He owned a network of shops.",
-    "src": "wordnet",
-    "ref": "08434259-n"
+    "en": "Roads form a network that links the towns.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2457:기본:novel:1": {
     "en": "His bookcases were filled with nothing but novels.",
@@ -11910,14 +11480,14 @@
     "ref": "03833065-n"
   },
   "W2515:기본:opinion:1": {
-    "en": "You gave your opinion of the case.",
-    "src": "wiktionary",
-    "ref": "opinion@530311"
+    "en": "In my opinion, cats are better than dogs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2610:기본:password:1": {
-    "en": "He forgot the password.",
-    "src": "wordnet",
-    "ref": "06674188-n"
+    "en": "Type your password to open the computer.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2663:기본:period:1": {
     "en": "Please add a period at the end of your sentence.",
@@ -11930,14 +11500,9 @@
     "ref": "permission@534032"
   },
   "W2744:기본:poem:1": {
-    "en": "The poem was very beautiful.",
-    "src": "wiktionary",
-    "ref": "poem@543250"
-  },
-  "W2835:기본:printer:1": {
-    "en": "I need printer paper.",
-    "src": "tatoeba",
-    "ref": "2650962"
+    "en": "I wrote a short poem about the moon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2857:기본:pronunciation:1": {
     "en": "There are two different pronunciations for the word either.",
@@ -11945,14 +11510,14 @@
     "ref": "pronunciation@537878"
   },
   "W2858:기본:proof:1": {
-    "en": "They have no proof.",
-    "src": "tatoeba",
-    "ref": "8533379"
+    "en": "Muddy footprints are proof that the dog came in.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3146:기본:rule:1": {
-    "en": "It was his rule to take a walk before breakfast.",
-    "src": "wordnet",
-    "ref": "05846054-n"
+    "en": "Our class rule is to raise hands before talking.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3208:기본:schedule:1": {
     "en": "The train is right on schedule.",
@@ -11960,14 +11525,14 @@
     "ref": "schedule@563228"
   },
   "W3211:기본:science:1": {
-    "en": "There are some important questions that science cannot answer.",
-    "src": "tatoeba",
-    "ref": "681988"
+    "en": "In science class, we watched seeds grow.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3250:기본:section:1": {
-    "en": "He always turns first to the business section.",
-    "src": "wordnet",
-    "ref": "06392001-n"
+    "en": "The kids section of the library has picture books.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3264:기본:semester:1": {
     "en": "This semester I will be taking four subjects.",
@@ -11985,9 +11550,9 @@
     "ref": "speaker@544792"
   },
   "W3662:기본:summary:1": {
-    "en": "He gave a summary of the conclusions.",
-    "src": "wordnet",
-    "ref": "06467007-n"
+    "en": "Write a short summary of the story.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3714:기본:syllable:1": {
     "en": "This word has three syllables.",
@@ -12005,9 +11570,9 @@
     "ref": "1079599"
   },
   "W3757:기본:telephone:1": {
-    "en": "Unfortunately, the telephone was out of order.",
-    "src": "tatoeba",
-    "ref": "26622"
+    "en": "The telephone rang, and Mom picked it up.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3767:기본:tense:1": {
     "en": "The verb cut is spelled the same in both tenses.",
@@ -12020,19 +11585,14 @@
     "ref": "timetable@499673"
   },
   "W3874:기본:topic:1": {
-    "en": "It was a very sensitive topic.",
-    "src": "wordnet",
-    "ref": "06599788-n"
+    "en": "The topic of my report is whales.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4041:기본:vacation:1": {
     "en": "Our last vacation was very nice.",
     "src": "wiktionary",
     "ref": "vacation@543667"
-  },
-  "W4136:기본:website:1": {
-    "en": "Do you have a website?",
-    "src": "tatoeba",
-    "ref": "434552"
   },
   "W0114:기본:ancestor:1": {
     "en": "We get our customs from our ancestors.",
@@ -12060,14 +11620,14 @@
     "ref": "follower@550322"
   },
   "W1548:기본:genie:1": {
-    "en": "You can't put the genie back in the bottle.",
-    "src": "tatoeba",
-    "ref": "3087495"
+    "en": "The genie came out of the lamp.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1559:기본:ghost:1": {
-    "en": "He looked like he had seen a ghost.",
-    "src": "wordnet",
-    "ref": "05898171-n"
+    "en": "The ghost in the story was white and floated.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1730:기본:helper:1": {
     "en": "It's always nice having a helper around the house.",
@@ -12084,35 +11644,30 @@
     "src": "wiktionary",
     "ref": "knight@474314"
   },
-  "W2180:기본:maid:1": {
-    "en": "Please have the maid carry it to my room.",
-    "src": "tatoeba",
-    "ref": "38474"
-  },
   "W3109:기본:robber:1": {
     "en": "The bank robber took all the money from the bank.",
     "src": "wiktionary",
     "ref": "robber@538351"
   },
   "W3335:기본:sibling:1": {
-    "en": "I think I know your sibling.",
-    "src": "wiktionary",
-    "ref": "sibling@544511"
+    "en": "My only sibling is my little brother.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3752:기본:teammate:1": {
-    "en": "It was his first start against his former teammates.",
-    "src": "wordnet",
-    "ref": "10695050-n"
+    "en": "My teammate passed the ball to me.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3798:기본:thief:1": {
-    "en": "The thief ran away.",
-    "src": "tatoeba",
-    "ref": "36818"
+    "en": "The thief took my bag and ran away.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4137:기본:wedding:1": {
-    "en": "I'm sorry that I ruined your wedding.",
-    "src": "tatoeba",
-    "ref": "7186042"
+    "en": "The bride wore a white dress at the wedding.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0243:기본:babble:1": {
     "en": "The two women babbled and crooned at the baby.",
@@ -12120,9 +11675,9 @@
     "ref": "01037650-v"
   },
   "W0294:기본:bawl:1": {
-    "en": "You make me want to bawl my eyes out.",
-    "src": "tatoeba",
-    "ref": "12130326"
+    "en": "The baby bawled when she dropped her toy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0377:기본:blurt:1": {
     "en": "He blurted out the secret.",
@@ -12130,19 +11685,19 @@
     "ref": "00981944-v"
   },
   "W0483:기본:bustle:1": {
-    "en": "The commuters bustled about inside the train station.",
-    "src": "wiktionary",
-    "ref": "bustle@551092"
+    "en": "People bustled around the busy market.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0613:기본:chatter:1": {
-    "en": "They knitted and chattered the whole time.",
-    "src": "wiktionary",
-    "ref": "chatter@563536"
+    "en": "The girls chattered all the way home.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0793:기본:console:1": {
-    "en": "The grieving woman was consoled by her friends.",
-    "src": "tatoeba",
-    "ref": "317760"
+    "en": "I consoled my sad friend with a hug.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0853:기본:cower:1": {
     "en": "The cats cower when the dog walks by.",
@@ -12155,9 +11710,9 @@
     "ref": "crumble@563139"
   },
   "W1620:기본:grate:1": {
-    "en": "Grate carrots and onions.",
-    "src": "wordnet",
-    "ref": "01574077-v"
+    "en": "Grate the cheese over the pasta.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1646:기본:grumble:1": {
     "en": "My grandfather was always grumbling about something or other.",
@@ -12225,9 +11780,9 @@
     "ref": "caterpillar@561492"
   },
   "W0596:기본:chameleon:1": {
-    "en": "Did you see any chameleons while you were there?",
-    "src": "tatoeba",
-    "ref": "11245618"
+    "en": "A chameleon can change its color.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0622:기본:cheetah:1": {
     "en": "A cheetah can run faster than any other animal.",
@@ -12240,9 +11795,9 @@
     "ref": "8533309"
   },
   "W0676:기본:claw:1": {
-    "en": "The cat hides its claws.",
-    "src": "tatoeba",
-    "ref": "6822090"
+    "en": "The cat scratched the sofa with its sharp claws.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0854:기본:coyote:1": {
     "en": "The coyote ran across the field.",
@@ -12260,9 +11815,9 @@
     "ref": "earthworm@537474"
   },
   "W1389:기본:fin:1": {
-    "en": "Some fish have a dorsal fin.",
-    "src": "wiktionary",
-    "ref": "fin@478531"
+    "en": "A shark has a big fin on its back.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1400:기본:firefly:1": {
     "en": "There used to be lots of fireflies around here.",
@@ -12270,9 +11825,9 @@
     "ref": "28363"
   },
   "W1418:기본:flea:1": {
-    "en": "He who sleeps with dogs wakes up with fleas.",
-    "src": "tatoeba",
-    "ref": "937916"
+    "en": "The dog scratched because it had fleas.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1440:기본:foal:1": {
     "en": "Our mare had a foal last year.",
@@ -12280,9 +11835,9 @@
     "ref": "foal@541266"
   },
   "W1479:기본:fox:1": {
-    "en": "Foxes are my favorite animal.",
-    "src": "tatoeba",
-    "ref": "8234829"
+    "en": "The fox has a red coat and a bushy tail.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1564:기본:gill:1": {
     "en": "If I had a gill, then I could breathe underwater.",
@@ -12290,9 +11845,9 @@
     "ref": "gill@544260"
   },
   "W1598:기본:gorilla:1": {
-    "en": "Scientists were able to teach sign language to gorillas.",
-    "src": "tatoeba",
-    "ref": "9695723"
+    "en": "The big gorilla beat its chest.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1599:기본:gosling:1": {
     "en": "That mother goose has three goslings.",
@@ -12300,19 +11855,19 @@
     "ref": "gosling@448184"
   },
   "W1705:기본:hawk:1": {
-    "en": "The bird was half the size of a hawk.",
-    "src": "tatoeba",
-    "ref": "45010"
+    "en": "A hawk flew high, looking for mice.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1723:기본:hedgehog:1": {
-    "en": "She says that she's never seen hedgehogs with ears.",
-    "src": "tatoeba",
-    "ref": "508274"
+    "en": "The hedgehog is small and has spikes.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1733:기본:hen:1": {
-    "en": "The hen protects her chicks.",
-    "src": "tatoeba",
-    "ref": "8533309"
+    "en": "The hen laid an egg in the nest.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1736:기본:herd:1": {
     "en": "How many giraffe herds are there in this area?",
@@ -12325,9 +11880,9 @@
     "ref": "horn@550227"
   },
   "W1986:기본:kennel:1": {
-    "en": "It took me five hours to make this kennel.",
-    "src": "tatoeba",
-    "ref": "59416"
+    "en": "Our dog sleeps in a kennel in the yard.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2117:기본:livestock:1": {
     "en": "My uncle raises livestock for a living.",
@@ -12440,9 +11995,9 @@
     "ref": "00871862-n"
   },
   "W2442:기본:noon:1": {
-    "en": "We turned the television on just before noon.",
-    "src": "wiktionary",
-    "ref": "noon@561865"
+    "en": "We eat lunch at noon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3642:기본:subtraction:1": {
     "en": "The subtraction of three from four leaves one.",
@@ -12485,9 +12040,9 @@
     "ref": "39790"
   },
   "W0481:기본:bush:1": {
-    "en": "I grow a few bushes.",
-    "src": "wiktionary",
-    "ref": "bush@536544"
+    "en": "The rabbit hid behind a bush.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0572:기본:cedar:1": {
     "en": "There is a row of cedars beside the road.",
@@ -12500,9 +12055,9 @@
     "ref": "09246464-n"
   },
   "W0803:기본:continent:1": {
-    "en": "Pioneers had to cross the continent on foot.",
-    "src": "wordnet",
-    "ref": "09254614-n"
+    "en": "Africa is a big continent.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0876:기본:creek:1": {
     "en": "The creek dried up every summer.",
@@ -12534,20 +12089,15 @@
     "src": "tatoeba",
     "ref": "45134"
   },
-  "W1202:기본:elm:1": {
-    "en": "The dining table is made entirely out of elm wood.",
-    "src": "wiktionary",
-    "ref": "elm@519878"
-  },
   "W1370:기본:fern:1": {
     "en": "Many ferns are known for their large green leaves.",
     "src": "tatoeba",
     "ref": "8252692"
   },
   "W1397:기본:fir:1": {
-    "en": "To cut a long story short, he was fired.",
-    "src": "tatoeba",
-    "ref": "273991"
+    "en": "A tall fir tree grew on the mountain.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1504:기본:frost:1": {
     "en": "The car windows were heavy with frost.",
@@ -12555,9 +12105,9 @@
     "ref": "frost@518421"
   },
   "W1525:기본:gale:1": {
-    "en": "Have you seen how it's blowing a gale outside?",
-    "src": "tatoeba",
-    "ref": "8826681"
+    "en": "A strong gale blew the boats around.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1625:기본:gravity:1": {
     "en": "Gravity pulls things toward the center of the earth.",
@@ -12565,9 +12115,9 @@
     "ref": "266605"
   },
   "W1666:기본:hail:1": {
-    "en": "It hailed for an hour.",
-    "src": "wordnet",
-    "ref": "02759115-v"
+    "en": "Hail the size of peas fell from the sky.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1789:기본:horizon:1": {
     "en": "The man watched the sun set below the horizon.",
@@ -12585,9 +12135,9 @@
     "ref": "24189"
   },
   "W2046:기본:lava:1": {
-    "en": "Igneous rocks form when lava cools.",
-    "src": "tatoeba",
-    "ref": "12910365"
+    "en": "Hot lava came out of the volcano.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2047:기본:lavender:1": {
     "en": "There was lavender as far as the eye could see.",
@@ -12635,9 +12185,9 @@
     "ref": "oak@561440"
   },
   "W2524:기본:orbit:1": {
-    "en": "The satellite is now in orbit.",
-    "src": "tatoeba",
-    "ref": "26114"
+    "en": "The moon moves in an orbit around the Earth.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3098:기본:ripple:1": {
     "en": "The stone made ripples in the water.",
@@ -12700,14 +12250,14 @@
     "ref": "annoy@525909"
   },
   "W0318:기본:beg:1": {
-    "en": "I beg you to stop!",
-    "src": "wordnet",
-    "ref": "00759269-v"
+    "en": "The puppy begged for a piece of my sandwich.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0365:기본:blink:1": {
-    "en": "She turned her back and blinked away her tears.",
-    "src": "wiktionary",
-    "ref": "blink@518354"
+    "en": "I blink when the light is too bright.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0450:기본:bubble:1": {
     "en": "Wait until the water bubbles before turning off the stove.",
@@ -12715,14 +12265,14 @@
     "ref": "bubble@530943"
   },
   "W0466:기본:bump:1": {
-    "en": "I bumped into an old friend on the bus.",
-    "src": "tatoeba",
-    "ref": "35391"
+    "en": "I bumped my head on the door.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0491:기본:buzz:1": {
-    "en": "I heard a buzzing noise.",
-    "src": "tatoeba",
-    "ref": "8888268"
+    "en": "The bees buzz around the flowers.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0615:기본:cheat:1": {
     "en": "Don't play cards with her, she cheats.",
@@ -12740,9 +12290,9 @@
     "ref": "01052301-v"
   },
   "W0778:기본:confess:1": {
-    "en": "She confessed that she had taken the money.",
-    "src": "wordnet",
-    "ref": "00818553-v"
+    "en": "She confessed that she ate the last cookie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0819:기본:cooperate:1": {
     "en": "I cooperated with my sister in cleaning the room.",
@@ -12770,9 +12320,9 @@
     "ref": "donate@541132"
   },
   "W1131:기본:drip:1": {
-    "en": "My pen has been dripping throughout the day.",
-    "src": "wiktionary",
-    "ref": "drip@541720"
+    "en": "Water drips from the old tap.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1528:기본:gallop:1": {
     "en": "The horse galloped past the finishing line.",
@@ -12780,9 +12330,9 @@
     "ref": "gallop@545438"
   },
   "W1576:기본:glitter:1": {
-    "en": "All that glitters is not gold.",
-    "src": "tatoeba",
-    "ref": "20086"
+    "en": "Her shoes glitter in the light.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1583:기본:gnaw:1": {
     "en": "We all know dogs like to gnaw on bones.",
@@ -12860,19 +12410,19 @@
     "ref": "pronounce@537035"
   },
   "W2872:기본:prowl:1": {
-    "en": "Watch the lioness prowling in the shrubbery for zebras.",
-    "src": "wiktionary",
-    "ref": "prowl@468639"
+    "en": "A tiger prowled through the tall grass.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2874:기본:publish:1": {
-    "en": "Publish a magazine or newspaper.",
-    "src": "wordnet",
-    "ref": "00967625-v"
+    "en": "The school will publish our stories in a book.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3006:기본:rehearse:1": {
-    "en": "There's no need to rehearse that, we already know.",
-    "src": "wiktionary",
-    "ref": "rehearse@482476"
+    "en": "We rehearse the school play every afternoon.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3071:기본:retrace:1": {
     "en": "We retraced the route we took last summer.",
@@ -12930,9 +12480,9 @@
     "ref": "stutter@535929"
   },
   "W3701:기본:sway:1": {
-    "en": "The tall building swayed.",
-    "src": "wordnet",
-    "ref": "01875295-v"
+    "en": "The trees sway in the strong wind.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3754:기본:tease:1": {
     "en": "We were good friends that often tease each other.",
@@ -12950,9 +12500,9 @@
     "ref": "thaw@539672"
   },
   "W3925:기본:trickle:1": {
-    "en": "Water trickled onto the lawn from the broken hose.",
-    "src": "wordnet",
-    "ref": "02070874-v"
+    "en": "Water trickled down the window after the rain.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3961:기본:tweet:1": {
     "en": "The small bird was tweeting in the tree.",
@@ -12975,9 +12525,9 @@
     "ref": "02691156-n"
   },
   "W0165:기본:aquarium:1": {
-    "en": "Can you show me the way to the aquarium?",
-    "src": "tatoeba",
-    "ref": "270904"
+    "en": "We saw sharks and fish at the aquarium.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0167:기본:arch:1": {
     "en": "They went through the arch into the church.",
@@ -12995,14 +12545,14 @@
     "ref": "264511"
   },
   "W0259:기본:bakery:1": {
-    "en": "The girl who works at the bakery is pretty.",
-    "src": "tatoeba",
-    "ref": "705420"
+    "en": "We buy fresh bread at the bakery.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0392:기본:bookstore:1": {
-    "en": "Which bookstore do you wish to go to?",
-    "src": "wiktionary",
-    "ref": "bookstore@528960"
+    "en": "I bought a storybook at the bookstore.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0420:기본:brake:1": {
     "en": "She put on the brakes and the car stopped.",
@@ -13010,9 +12560,9 @@
     "ref": "312133"
   },
   "W0493:기본:cab:1": {
-    "en": "Would you like me to get you a cab?",
-    "src": "tatoeba",
-    "ref": "40944"
+    "en": "We took a cab to the airport.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0500:기본:cafeteria:1": {
     "en": "I am tired of eating at the school cafeteria.",
@@ -13025,29 +12575,19 @@
     "ref": "21640"
   },
   "W0523:기본:canteen:1": {
-    "en": "Let's go grab a bite to eat at the canteen.",
-    "src": "wiktionary",
-    "ref": "canteen@550030"
+    "en": "We eat lunch in the school canteen.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0536:기본:caravan:1": {
-    "en": "She can't remember the way to the caravan park.",
-    "src": "tatoeba",
-    "ref": "10059500"
-  },
-  "W0564:기본:cathedral:1": {
-    "en": "The new bishop took control of his cathedral.",
-    "src": "wiktionary",
-    "ref": "cathedral@557654"
-  },
-  "W0602:기본:chapel:1": {
-    "en": "The chapel in this town was newly built.",
-    "src": "wiktionary",
-    "ref": "chapel@542879"
+    "en": "We stayed in a caravan by the beach.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0690:기본:clinic:1": {
-    "en": "Why don't you come to work for this clinic?",
-    "src": "tatoeba",
-    "ref": "5832619"
+    "en": "I went to the clinic because I had a cough.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0848:기본:courtyard:1": {
     "en": "In the castle courtyard he saw the horses sleep.",
@@ -13055,14 +12595,14 @@
     "ref": "7484111"
   },
   "W0937:기본:dam:1": {
-    "en": "They say that a large dam will be built.",
-    "src": "tatoeba",
-    "ref": "515533"
+    "en": "Beavers build a dam across the river.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0950:기본:dashboard:1": {
-    "en": "All cars have a dashboard.",
-    "src": "wiktionary",
-    "ref": "dashboard@471012"
+    "en": "Dad looked at the dashboard while driving the car.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1049:기본:diner:1": {
     "en": "The diner downtown was always busy late at night.",
@@ -13085,9 +12625,9 @@
     "ref": "fare@529016"
   },
   "W1373:기본:ferry:1": {
-    "en": "We should go now, perhaps, to catch the ferry.",
-    "src": "tatoeba",
-    "ref": "3500833"
+    "en": "We took the ferry across the river.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1711:기본:headquarters:1": {
     "en": "The general's headquarters were a couple of large tents.",
@@ -13100,9 +12640,9 @@
     "ref": "1339162"
   },
   "W1936:기본:itinerary:1": {
-    "en": "Do you have an itinerary for your business trip?",
-    "src": "tatoeba",
-    "ref": "4816985"
+    "en": "Our itinerary says we visit the zoo on Monday.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1953:기본:jet:1": {
     "en": "Two jet planes took off at the same time.",
@@ -13110,19 +12650,19 @@
     "ref": "280851"
   },
   "W1983:기본:kayak:1": {
-    "en": "I came here so that I could go kayaking.",
-    "src": "tatoeba",
-    "ref": "10126555"
+    "en": "We paddled a kayak down the river.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2029:기본:landmark:1": {
-    "en": "Can you name a famous landmark in your country?",
-    "src": "tatoeba",
-    "ref": "11887757"
+    "en": "The tall tower is a famous landmark in our city.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2032:기본:lane:1": {
-    "en": "It is a long lane that has no turning.",
-    "src": "tatoeba",
-    "ref": "36583"
+    "en": "We walked down a quiet lane between the fields.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2094:기본:lighthouse:1": {
     "en": "The lighthouse is showing the way.",
@@ -13135,29 +12675,24 @@
     "ref": "1849234"
   },
   "W2181:기본:mailbox:1": {
-    "en": "If you have a chance, please check your mailbox.",
-    "src": "tatoeba",
-    "ref": "263913"
+    "en": "I put the letter in the mailbox.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2187:기본:mall:1": {
     "en": "My friends and I like to go to the mall.",
     "src": "wiktionary",
     "ref": "mall@523246"
   },
-  "W2314:기본:monastery:1": {
-    "en": "I want to be a monk in an ancient monastery.",
-    "src": "tatoeba",
-    "ref": "10371955"
-  },
   "W2343:기본:motorcycle:1": {
-    "en": "I don't know how much this motorcycle is.",
-    "src": "tatoeba",
-    "ref": "61300"
+    "en": "He rode his motorcycle down the road.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2609:기본:passport:1": {
-    "en": "Do you have a passport?",
-    "src": "tatoeba",
-    "ref": "4497938"
+    "en": "You need a passport to travel to another country.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2614:기본:pasture:1": {
     "en": "There are a lot of sheep in the pasture.",
@@ -13165,9 +12700,9 @@
     "ref": "322038"
   },
   "W2677:기본:pharmacy:1": {
-    "en": "Is there a pharmacy nearby?",
-    "src": "tatoeba",
-    "ref": "1078081"
+    "en": "Mom bought medicine at the pharmacy.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2932:기본:railroad:1": {
     "en": "He walked along the railroad track.",
@@ -13209,11 +12744,6 @@
     "src": "tatoeba",
     "ref": "323235"
   },
-  "W4080:기본:visa:1": {
-    "en": "I have a student visa.",
-    "src": "tatoeba",
-    "ref": "256694"
-  },
   "W4097:기본:wagon:1": {
     "en": "This brown wagon has very small wheels.",
     "src": "wiktionary",
@@ -13224,15 +12754,10 @@
     "src": "wiktionary",
     "ref": "workshop@545921"
   },
-  "W4253:기본:yacht:1": {
-    "en": "Our yacht club has ten members.",
-    "src": "tatoeba",
-    "ref": "23451"
-  },
   "W0037:기본:actress:1": {
-    "en": "The actress brought the whole silly play to life.",
-    "src": "tatoeba",
-    "ref": "46584"
+    "en": "The actress played a queen in the movie.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0170:기본:architect:1": {
     "en": "We had an architect design our new house.",
@@ -13245,9 +12770,9 @@
     "ref": "252445"
   },
   "W0486:기본:butcher:1": {
-    "en": "I went to the butcher to buy a steak.",
-    "src": "wiktionary",
-    "ref": "butcher@556259"
+    "en": "The butcher cut the meat for us.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0547:기본:carpenter:1": {
     "en": "The carpenter will build us new cabinets.",
@@ -13265,24 +12790,24 @@
     "ref": "clerk@564154"
   },
   "W0941:기본:dancer:1": {
-    "en": "I'm a really bad dancer.",
-    "src": "wiktionary",
-    "ref": "dancer@560691"
+    "en": "The dancer spun around on her toes.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1668:기본:hairdresser:1": {
-    "en": "Some women tell their hairdressers about all their problems.",
-    "src": "tatoeba",
-    "ref": "4672744"
+    "en": "The hairdresser cut my hair short.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1820:기본:hunter:1": {
-    "en": "Some were farmers, some were hunters.",
-    "src": "tatoeba",
-    "ref": "807297"
+    "en": "The hunter followed the deer into the forest.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2174:기본:magician:1": {
-    "en": "I have a friend whose father is a magician.",
-    "src": "tatoeba",
-    "ref": "250002"
+    "en": "The magician pulled a rabbit out of a hat.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4064:기본:vet:1": {
     "en": "We took all of our pets to the vet.",
@@ -13295,9 +12820,9 @@
     "ref": "zookeeper@563542"
   },
   "W0307:기본:beckon:1": {
-    "en": "The man beckoned his servant to come to him.",
-    "src": "tatoeba",
-    "ref": "6909126"
+    "en": "The teacher beckoned me to come closer.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0669:기본:clasp:1": {
     "en": "They clasped hands and parted as friends.",
@@ -13305,9 +12830,9 @@
     "ref": "clasp@564129"
   },
   "W0689:기본:cling:1": {
-    "en": "The dress clings to her body.",
-    "src": "wordnet",
-    "ref": "01220885-v"
+    "en": "The baby monkey clings to its mother.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0721:기본:coil:1": {
     "en": "The machine coils the wire at a very high speed.",
@@ -13315,9 +12840,9 @@
     "ref": "coil@559819"
   },
   "W0764:기본:conceal:1": {
-    "en": "She conceals her anger well.",
-    "src": "wordnet",
-    "ref": "02146790-v"
+    "en": "He concealed the gift behind his back.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W0799:기본:contaminate:1": {
     "en": "Don't drink the water--it's contaminated.",
@@ -13335,14 +12860,14 @@
     "ref": "depart@537622"
   },
   "W1073:기본:dislike:1": {
-    "en": "I really dislike this salesman.",
-    "src": "wordnet",
-    "ref": "01776727-v"
+    "en": "I dislike the smell of rotten eggs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1077:기본:disrupt:1": {
-    "en": "The heavy snow disrupted the operations of the airport.",
-    "src": "wiktionary",
-    "ref": "disrupt@472551"
+    "en": "The loud noise disrupted our class.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1211:기본:emit:1": {
     "en": "The sun emits hot rays.",
@@ -13370,9 +12895,9 @@
     "ref": "harvest@543767"
   },
   "W1700:기본:hatch:1": {
-    "en": "Do not count your chickens before they are hatched.",
-    "src": "tatoeba",
-    "ref": "920875"
+    "en": "The baby birds hatched from their eggs.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W1766:기본:hoist:1": {
     "en": "Each morning the flag was hoisted over the camp.",
@@ -13395,19 +12920,19 @@
     "ref": "loathe@541277"
   },
   "W2481:기본:obtain:1": {
-    "en": "The newspaper was able to obtain the information from police.",
-    "src": "wiktionary",
-    "ref": "obtain@544613"
+    "en": "You can obtain a library card for free.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2740:기본:plunge:1": {
-    "en": "It plunged to the bottom of the well.",
-    "src": "wordnet",
-    "ref": "01977080-v"
+    "en": "The duck plunged into the cold lake.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2750:기본:poke:1": {
-    "en": "She did not even notice me poking her.",
-    "src": "wiktionary",
-    "ref": "poke@564756"
+    "en": "He poked the sleeping cat with his finger.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2786:기본:postpone:1": {
     "en": "She will postpone the picnic if weather reports indicate rain.",
@@ -13415,9 +12940,9 @@
     "ref": "postpone@541272"
   },
   "W2914:기본:quit:1": {
-    "en": "He always quits working too early.",
-    "src": "wiktionary",
-    "ref": "quit@534123"
+    "en": "He quit the soccer team to play the piano.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W2986:기본:recycle:1": {
     "en": "We must recycle the cardboard boxes.",
@@ -13430,9 +12955,9 @@
     "ref": "renew@544237"
   },
   "W3050:기본:resemble:1": {
-    "en": "This paper resembles my own work.",
-    "src": "wordnet",
-    "ref": "02665282-v"
+    "en": "The baby resembles her father.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3097:기본:ripen:1": {
     "en": "The sun ripens the fruit.",
@@ -13460,9 +12985,9 @@
     "ref": "starve@561436"
   },
   "W3706:기본:swell:1": {
-    "en": "The water swells the wood.",
-    "src": "wordnet",
-    "ref": "00257650-v"
+    "en": "My ankle began to swell after I fell.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W3821:기본:thrust:1": {
     "en": "She thrust the letter into his hand.",
@@ -13470,9 +12995,9 @@
     "ref": "02094569-v"
   },
   "W3970:기본:twitch:1": {
-    "en": "His face is twitching.",
-    "src": "wordnet",
-    "ref": "00009631-v"
+    "en": "The rabbit's nose twitches when it smells food.",
+    "src": "new",
+    "ref": "C-025 Claude review 2026-11-29"
   },
   "W4244:기본:wriggle:1": {
     "en": "The child tried to wriggle free from his aunt's embrace.",
