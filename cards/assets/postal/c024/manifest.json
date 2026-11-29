@@ -1,0 +1,331 @@
+{
+  "sheet": "sprites.svg",
+  "grid": 48,
+  "symbols": {
+    "road-village": {
+      "symbol": "c024-road-village",
+      "group": "배달 길",
+      "label": "들꽃 마을길"
+    },
+    "road-freight": {
+      "symbol": "c024-road-freight",
+      "group": "배달 길",
+      "label": "짐 부두길"
+    },
+    "road-watch": {
+      "symbol": "c024-road-watch",
+      "group": "배달 길",
+      "label": "달빛 초소길"
+    },
+    "house-before": {
+      "symbol": "c024-house-before",
+      "group": "배달 길",
+      "label": "잠든 집"
+    },
+    "house-after": {
+      "symbol": "c024-house-after",
+      "group": "배달 길",
+      "label": "불 켜진 집"
+    },
+    "cargo-before": {
+      "symbol": "c024-cargo-before",
+      "group": "배달 길",
+      "label": "쌓인 짐"
+    },
+    "cargo-after": {
+      "symbol": "c024-cargo-after",
+      "group": "배달 길",
+      "label": "치운 길"
+    },
+    "watch-before": {
+      "symbol": "c024-watch-before",
+      "group": "배달 길",
+      "label": "닫힌 초소"
+    },
+    "watch-after": {
+      "symbol": "c024-watch-after",
+      "group": "배달 길",
+      "label": "열린 초소"
+    },
+    "mark-one": {
+      "symbol": "c024-mark-one",
+      "group": "배달 길",
+      "label": "1/3 이정석"
+    },
+    "mark-two": {
+      "symbol": "c024-mark-two",
+      "group": "배달 길",
+      "label": "2/3 두 깃발"
+    },
+    "bat-0-1": {
+      "symbol": "c024-bat-0-1",
+      "group": "박쥐 추격",
+      "label": "자두날개 · 1"
+    },
+    "bat-0-2": {
+      "symbol": "c024-bat-0-2",
+      "group": "박쥐 추격",
+      "label": "자두날개 · 2"
+    },
+    "bat-0-3": {
+      "symbol": "c024-bat-0-3",
+      "group": "박쥐 추격",
+      "label": "자두날개 · 3"
+    },
+    "bat-1-1": {
+      "symbol": "c024-bat-1-1",
+      "group": "박쥐 추격",
+      "label": "귤볼 · 1"
+    },
+    "bat-1-2": {
+      "symbol": "c024-bat-1-2",
+      "group": "박쥐 추격",
+      "label": "귤볼 · 2"
+    },
+    "bat-1-3": {
+      "symbol": "c024-bat-1-3",
+      "group": "박쥐 추격",
+      "label": "귤볼 · 3"
+    },
+    "bat-2-1": {
+      "symbol": "c024-bat-2-1",
+      "group": "박쥐 추격",
+      "label": "솔잎귀 · 1"
+    },
+    "bat-2-2": {
+      "symbol": "c024-bat-2-2",
+      "group": "박쥐 추격",
+      "label": "솔잎귀 · 2"
+    },
+    "bat-2-3": {
+      "symbol": "c024-bat-2-3",
+      "group": "박쥐 추격",
+      "label": "솔잎귀 · 3"
+    },
+    "bat-0-caught": {
+      "symbol": "c024-bat-0-caught",
+      "group": "박쥐 추격",
+      "label": "자두날개 붙잡힘"
+    },
+    "bat-0-escape": {
+      "symbol": "c024-bat-0-escape",
+      "group": "박쥐 추격",
+      "label": "자두날개 도망"
+    },
+    "bat-1-caught": {
+      "symbol": "c024-bat-1-caught",
+      "group": "박쥐 추격",
+      "label": "귤볼 붙잡힘"
+    },
+    "bat-1-escape": {
+      "symbol": "c024-bat-1-escape",
+      "group": "박쥐 추격",
+      "label": "귤볼 도망"
+    },
+    "bat-2-caught": {
+      "symbol": "c024-bat-2-caught",
+      "group": "박쥐 추격",
+      "label": "솔잎귀 붙잡힘"
+    },
+    "bat-2-escape": {
+      "symbol": "c024-bat-2-escape",
+      "group": "박쥐 추격",
+      "label": "솔잎귀 도망"
+    },
+    "sealed-letter": {
+      "symbol": "c024-sealed-letter",
+      "group": "박쥐 추격",
+      "label": "밀랍 봉인"
+    },
+    "box-closed": {
+      "symbol": "c024-box-closed",
+      "group": "우체통 두더지",
+      "label": "닫힌 우체통"
+    },
+    "box-open": {
+      "symbol": "c024-box-open",
+      "group": "우체통 두더지",
+      "label": "빈 우체통"
+    },
+    "peek-1": {
+      "symbol": "c024-peek-1",
+      "group": "우체통 두더지",
+      "label": "귀끝"
+    },
+    "peek-2": {
+      "symbol": "c024-peek-2",
+      "group": "우체통 두더지",
+      "label": "빼꼼"
+    },
+    "peek-3": {
+      "symbol": "c024-peek-3",
+      "group": "우체통 두더지",
+      "label": "쏙"
+    },
+    "star-splash": {
+      "symbol": "c024-star-splash",
+      "group": "우체통 두더지",
+      "label": "별 튐"
+    },
+    "roof-tile": {
+      "symbol": "c024-roof-tile",
+      "group": "지붕 점프",
+      "label": "이음 기와"
+    },
+    "chimney-bell": {
+      "symbol": "c024-chimney-bell",
+      "group": "지붕 점프",
+      "label": "초록 종갓"
+    },
+    "chimney-stack": {
+      "symbol": "c024-chimney-stack",
+      "group": "지붕 점프",
+      "label": "벽돌 망루"
+    },
+    "chimney-elbow": {
+      "symbol": "c024-chimney-elbow",
+      "group": "지붕 점프",
+      "label": "보랏빛 굽이"
+    },
+    "roof-fx-jump": {
+      "symbol": "c024-roof-fx-jump",
+      "group": "지붕 점프",
+      "label": "도약 바람"
+    },
+    "roof-fx-land": {
+      "symbol": "c024-roof-fx-land",
+      "group": "지붕 점프",
+      "label": "착지 먼지"
+    },
+    "roof-fx-deliver": {
+      "symbol": "c024-roof-fx-deliver",
+      "group": "지붕 점프",
+      "label": "투입 편지"
+    },
+    "smoke": {
+      "symbol": "c024-smoke",
+      "group": "지붕 점프",
+      "label": "연기 고리"
+    },
+    "fever-sky": {
+      "symbol": "c024-fever-sky",
+      "group": "피버 편대",
+      "label": "밤하늘 항로"
+    },
+    "flier-spool": {
+      "symbol": "c024-flier-spool",
+      "group": "피버 편대",
+      "label": "실감개 비행사"
+    },
+    "flier-kite": {
+      "symbol": "c024-flier-kite",
+      "group": "피버 편대",
+      "label": "가오리 소포"
+    },
+    "flier-bell": {
+      "symbol": "c024-flier-bell",
+      "group": "피버 편대",
+      "label": "황동 종지기"
+    },
+    "paper-shot": {
+      "symbol": "c024-paper-shot",
+      "group": "피버 편대",
+      "label": "접은 편지 탄"
+    },
+    "hit": {
+      "symbol": "c024-hit",
+      "group": "피버 편대",
+      "label": "명중"
+    },
+    "chest-closed": {
+      "symbol": "c024-chest-closed",
+      "group": "보물 상자",
+      "label": "잠긴 함"
+    },
+    "chest-shake": {
+      "symbol": "c024-chest-shake",
+      "group": "보물 상자",
+      "label": "들썩이는 함"
+    },
+    "chest-open": {
+      "symbol": "c024-chest-open",
+      "group": "보물 상자",
+      "label": "열린 함"
+    },
+    "loot-star": {
+      "symbol": "c024-loot-star",
+      "group": "보물 상자",
+      "label": "배달별"
+    },
+    "loot-shield": {
+      "symbol": "c024-loot-shield",
+      "group": "보물 상자",
+      "label": "방패 버섯"
+    },
+    "loot-flame": {
+      "symbol": "c024-loot-flame",
+      "group": "보물 상자",
+      "label": "불꽃 꽃"
+    },
+    "reply-fish": {
+      "symbol": "c024-reply-fish",
+      "group": "도착 답장",
+      "label": "물방울 답장"
+    },
+    "reply-teapot": {
+      "symbol": "c024-reply-teapot",
+      "group": "도착 답장",
+      "label": "찻주전자 우표"
+    },
+    "reply-laundry": {
+      "symbol": "c024-reply-laundry",
+      "group": "도착 답장",
+      "label": "편지 빨랫줄"
+    },
+    "reply-paper-hat": {
+      "symbol": "c024-reply-paper-hat",
+      "group": "도착 답장",
+      "label": "종이 모자"
+    },
+    "reply-accordion": {
+      "symbol": "c024-reply-accordion",
+      "group": "도착 답장",
+      "label": "주름 편지 악단"
+    },
+    "reply-snail": {
+      "symbol": "c024-reply-snail",
+      "group": "도착 답장",
+      "label": "달팽이 특송"
+    },
+    "reply-upside-stamp": {
+      "symbol": "c024-reply-upside-stamp",
+      "group": "도착 답장",
+      "label": "거꾸로 도장"
+    },
+    "reply-moon": {
+      "symbol": "c024-reply-moon",
+      "group": "도착 답장",
+      "label": "달의 우편함"
+    },
+    "reply-well": {
+      "symbol": "c024-reply-well",
+      "group": "도착 답장",
+      "label": "우물 속 답장"
+    },
+    "combo-3": {
+      "symbol": "c024-combo-3",
+      "group": "연속 표식",
+      "label": "3연속"
+    },
+    "combo-5": {
+      "symbol": "c024-combo-5",
+      "group": "연속 표식",
+      "label": "5연속"
+    },
+    "combo-10": {
+      "symbol": "c024-combo-10",
+      "group": "연속 표식",
+      "label": "10연속"
+    }
+  }
+}
