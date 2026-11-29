@@ -2,9 +2,13 @@
 // Top: placement and levels (pure, tested in tests/cards.test.mjs). Bottom: the games themselves (DOM, mounted by main.js).
 // No logical assignment (||=, ??=): older iPad Safari (cards/js/compat.js).
 
-export const GAME_NAMES = { memory: '그림 짝 맞추기', mail: '우체통에 편지 넣기', whack: '박쥐 톡', shell: '우체통 섞기',
+import { MISSION_LEVELS, MISSION_NAMES, prepareMission } from './missions.js';
+import { mountPacking, mountRiver } from './mission_view.js';
+
+const ORDINARY_GAMES = { memory: '그림 짝 맞추기', mail: '우체통에 편지 넣기', whack: '박쥐 톡', shell: '우체통 섞기',
   updown: '몇 번지일까', simon: '우체통 노래', quick: '빨리 뽑기', order: '1부터 차례로' };
-export const GAME_TYPES = Object.keys(GAME_NAMES);
+export const GAME_TYPES = Object.keys(ORDINARY_GAMES);
+export const GAME_NAMES = { ...ORDINARY_GAMES, ...MISSION_NAMES };
 // The first worlds of the first continent bring the games in, two at a time (each starts at level 1 there).
 export const DEBUT = [['memory', 'mail'], ['whack', 'shell'], ['updown', 'simon'], ['quick', 'order']];
 
@@ -25,6 +29,7 @@ export const LEVELS = {
   quick: [{ rounds: 3, need: 2, window: 1500, mode: 'one' }, { rounds: 5, need: 3, window: 1300, mode: 'one', fakes: 2 }, { rounds: 5, need: 4, window: 1400, mode: 'side' },
     { rounds: 7, need: 5, window: 1400, mode: 'side', bats: 2 }, { rounds: 7, need: 5, window: 1600, mode: 'word', bats: 2 }],
   order: [{ n: 9, time: 0, hide: true, words: 0 }, { n: 16, time: 0, hide: true, words: 0 }, { n: 16, time: 60, hide: true, words: 0.3 }, { n: 25, time: 90, hide: true, words: 0.4 }, { n: 25, time: 90, hide: false, words: 0.6 }],
+  ...MISSION_LEVELS,
 };
 export const levelOf = (type, level) => LEVELS[type][Math.max(1, Math.min(5, level)) - 1];
 
@@ -34,6 +39,8 @@ export const levelOf = (type, level) => LEVELS[type][Math.max(1, Math.min(5, lev
 // before. Deterministic: same file, same plan.
 export function gamePlan(ix) {
   const out = {}, used = {}, last = {}, pairs = {}; let prev = [], wi = 0; const pk = (a, b) => [a, b].sort().join('|');
+  const missionTypes = Object.keys(MISSION_NAMES);
+  let missions = 0;
   ix.continents.forEach((c, ci) => c.worlds.forEach((w, j) => {
     const half = j < c.worlds.length / 2; const base = ci === 0 ? (half ? 1 : 2) : ci === 1 ? (half ? 2 : 3) : 4;
     const nodes = w.map.nodes.filter((n) => n.kind === 'minigame'); out[w.id] = {};
@@ -44,6 +51,14 @@ export function gamePlan(ix) {
       picks.push(cand[0] || GAME_TYPES.find((t) => !picks.includes(t)) || GAME_TYPES[0]);
     }
     nodes.forEach((n, k) => { const type = picks[k]; out[w.id][n.id] = { type, base: used[type] ? base : 1 }; used[type] = (used[type] || 0) + 1; last[type] = wi; });
+    // Keep the ordinary plan as the fallback. Start after the eight debuts and alternate games and sides.
+    // Two extra opportunities, in the first water and sky stretches, bring the full map to 15/60.
+    if (nodes.length >= 2 && wi >= DEBUT.length && (wi % 2 === 0 || wi === 9 || wi === 23)) {
+      const type = missionTypes[missions % missionTypes.length];
+      const node = nodes[Math.floor(missions / missionTypes.length) % 2];
+      out[w.id][node.id].mission = { type, base: missions < missionTypes.length ? 1 : base };
+      missions++;
+    }
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) pairs[pk(picks[i], picks[j])] = (pairs[pk(picks[i], picks[j])] || 0) + 1;
     prev = picks.slice(0, nodes.length); wi++;
   }));
@@ -51,6 +66,16 @@ export function gamePlan(ix) {
 }
 // The level to play: base, +1 as a challenge once the playhouse is stamped (5 at most), -1 after two failures in a row.
 export const playLevel = (base, { stamped = false, fails = 0 } = {}) => Math.max(1, Math.min(5, base + (stamped ? 1 : 0) - (fails >= 2 ? 1 : 0)));
+
+export function choosePlayhouse(entry, met, stamped, fails, rng) {
+  const { type, base, mission } = entry;
+  if (mission) {
+    const level = playLevel(mission.base, { stamped });
+    const order = prepareMission(mission.type, level, met, rng);
+    if (order) return { ...mission, level, fails: 0, mission: order };
+  }
+  return { type, base, level: playLevel(base, { stamped, fails }), fails };
+}
 
 // ---- small pure helpers (tested) ----
 // Shell game: `n` swaps of two different slots.
@@ -271,7 +296,7 @@ function order(ctx) {
   return { stop() { over = true; clearInterval(clock); }, peek: () => ({ want, n: L.n }) };
 }
 
-const GAMES = { memory, mail, whack, shell, updown, simon, quick, order };
+const GAMES = { memory, mail, whack, shell, updown, simon, quick, order, packing: mountPacking, river: mountRiver };
 export function mountGame(type, ctx) { const g = GAMES[type]; if (!g) throw new Error('unknown game ' + type); return g(ctx); }
 
 function shuffleIn(arr, rng) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
