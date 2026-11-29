@@ -93,7 +93,7 @@ if args.existing_data:
 else:
     print('  기존 기록을 복사:', old, '→', data)
     print('  기존 기록:', '새 폴더로 복사' if old.exists() else '없음 — 빈 기록 폴더로 시작')
-print('  필요한 폴더 생성:', data, agents, logs)
+print('  필요한 폴더 생성:', *([] if args.existing_data else [data]), agents, logs)
 print('  서버 자동 시작:', server_plist)
 print('  Python:', python)
 print('  서버 로그:', logs / 'english-voca-server.log')

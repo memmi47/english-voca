@@ -127,6 +127,7 @@ test('MAC8: --existing-data re-registers a records folder in use without copying
   write(path.join(f.data, 'p.son.json'), 'record in use\n'); write(path.join(f.data, 'daily/p.son.2026-11-28.json'), 'daily\n');
   const records = tree(f.data), source = tree(f.source), dry = call(f, 'install_mac.sh', ['--data', f.data, '--existing-data', '--backup-repo', f.backup, '--dry-run']);
   assert.equal(dry.status, 0, dry.out); assert.match(dry.out, /그대로 사용/); assert.equal(calls(f).length, 0);
+  assert(!dry.out.split('\n').find(l => l.includes('필요한 폴더 생성')).includes(f.data), 'an existing records folder is not listed as created');
   const r = call(f, 'install_mac.sh', ['--data', f.data, '--existing-data', '--backup-repo', f.backup]);
   assert.equal(r.status, 0, r.out); assert.match(r.out, /\/api\/ping: OK/);
   assert.deepEqual(tree(f.data), records); assert.deepEqual(tree(f.source), source);              // nothing copied in, nothing changed
