@@ -10,7 +10,7 @@ import { loadRecord, compact, totals, readBackup, migrate, setAside } from './st
 import { STORM, indexForms, formDone, hereOf, stormOf, stormBlocks, stormRelease, stormTick, StormRun, settleStorm } from './storm.js';
 import { ORIGINALS_BETWEEN_PROMPTS, reviewPrompt } from './study_prompts.js';
 
-const qs = new URLSearchParams(location.search);
+const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const FAST = qs.get('fast') === '1';                     // test hook: short animation pauses
 const DATA = qs.get('set') === 'demo' ? 'data/demo/' : 'data/';   // ?set=demo: the small 86-card set (tests, try-out)
@@ -57,7 +57,6 @@ async function loadSprites(url = 'assets/postal/sprites.svg') {
 }
 const LT_SECONDS = FAST ? 3 : 60;
 const G = { fx: null, srun: null, stormEv: null, ix: null, world: null, node: null, lt: null, game: null, words: [], byId: {}, meta: null, pid: null, st: null, run: null, boss: null, view: 'home', busy: false, timer: null, sound: null };
-window.__cards = G;
 
 // ---- storage: this device, plus a copy on the home server when tools/serve_cards.py is reachable ----
 const KEY = (id) => `cards.v0.p.${id}`;
@@ -203,6 +202,7 @@ async function boot() {
   step('그림'); await loadSprites(); await loadSprites('assets/postal/motion/sprites.svg'); await loadSprites('assets/postal/atlas/sprites.svg'); await loadSprites('assets/postal/wardrobe/sprites.svg'); await loadSprites('assets/postal/kids/sprites.svg'); await loadSprites('assets/postal/feedback/sprites.svg'); await loadSprites('assets/postal/stamps/sprites.svg'); if (G.pack) await loadSprites(G.pack); if (STORM.on) await loadStormSprites(); G.meta = loadMeta();   // the world file may bring its own boss sprites
   if (ITEM_TIERS_FROM) await loadSprites('assets/postal/item-tiers/sprites.svg');
   await loadSprites('assets/postal/carry/sprites.svg');
+  await loadSprites('assets/postal/c024/badges.svg');
   addFaces();
   step('소리 목록'); G.sound = new Sound({ off: qs.get('sound') === 'off' }); await G.sound.init(); step('첫 화면');
   const pref = loadPref(); G.reduceMotion = pref.reduceMotion; G.homeProgress = pref.homeProgress; document.body.classList.toggle('motion-quiet', FAST || G.reduceMotion); G.sound.musicOn = pref.music; G.sound.sfx = pref.sfx;
@@ -858,7 +858,7 @@ function courierFrame(frame, selection, px, pid, index=0, idleMotion=false, show
 function courier(frame, px, pid=G.pid, st=G.st, face='') {
   if (!pid || !st) return courierFrame(frame, {}, px, 'son', 0, false, false, face);
   // The playground draws the son's courier in what it wears there, so its wardrobe preview shows each choice (user 2026-11-20).
-  return courierFrame(frame, lookSelection(pid,st), px, pid, 0, frame==='idle' && !face, frame==='idle' && !face, face);
+  return courierFrame(frame, lookSelection(pid,st), px, pid, frame==='walk2' ? 2 : 0, frame==='idle' && !face, frame==='idle' && !face, face);
 }
 // Rides on the courier's own 48-pixel grid (user 2026-11-20: parked rides beside the courier read as litter). `back` is
 // drawn behind the courier, `front` over the legs; the courier is lifted 5 pixels to sit or stand in it. The balloon
@@ -1089,12 +1089,19 @@ function begin(node, rng) {
   G.run = new Run({ state: G.st, words: G.words, today: todayISO(), rng, boss: G.boss, scope: node.scope, items, tag: node.tag });
   G.reviewPlan = ['tile','monster','review'].includes(node.kind) ? {next:ORIGINALS_BETWEEN_PROMPTS,slot:G.st.runs.length} : null;
   clearPresentation(); G.displayBoss = displayMonster(node, G.run.queue.length); G.ending = false; G.view = 'card'; band(true); G.shieldSeen = 0; G.sound.sfxPlay('step'); G.sound.scene(['castle', 'bat', 'finale'].includes(node.kind) ? 'castle' : 'study', node.kind === 'finale' ? { variant: 'continent-castle' } : {});
-  $('#app').innerHTML = `<div class="run">
+  const road = deliveryRoad(node);
+  $('#app').innerHTML = `<div class="run${road ? ' road-run' : ''}">
   <header class="hud"><button class="x" data-act="quit" aria-label="그만하기">✕</button>
     <div class="boss monster-panel ${['castle','finale'].includes(node.kind) ? 'guardian' : ''}"><span class="boss-emoji" id="boss"></span><div class="monster-health"><b>몬스터 체력</b><div class="hpbar" role="progressbar" aria-label="몬스터 체력"><i id="hp"></i></div><span id="hp-count"></span><small id="monster-hint"></small></div><span class="floater" id="floater"></span></div>
-    <div class="combo" id="combo"></div><div class="left" id="left"></div></header>
+    <div class="combo" id="combo"></div><div class="left" id="left"></div></header>${road}
   <section class="stage"><div class="card" id="card"></div></section>
   <footer class="actions" id="actions"></footer><div class="card-motion"></div></div>`;
+  const rider = $('.road-rider');
+  if (rider) {
+    rider.addEventListener('transitionstart', () => rider.classList.add('walking'));
+    rider.addEventListener('transitionend', () => rider.classList.remove('walking'));
+    rider.addEventListener('transitioncancel', () => rider.classList.remove('walking'));
+  }
   paintHud(); showCard();
   if (!FAST && !motionOff() && ['castle','finale'].includes(node.kind) && G.view === 'card') {
     $('.card-motion').innerHTML = `<button class="guardian-entry" data-act="motion-skip" aria-label="등장 장면 건너뛰기">${spr('c011-door-open',70)}${spr('c014-torch',30,'torch')}${spr(G.displayBoss.id,65,'entry-guard')}</button>`;
@@ -1102,6 +1109,31 @@ function begin(node, rng) {
   const using = G.run ? Object.keys(ITEMS).filter((k) => (k === 'shield' ? G.run.items.shield : G.run.items.flame)).map((k) => ITEMS[k].name) : [];   // a run with nothing to show has already ended
   if (G.view === 'card') { $('#monster-hint').textContent = using.length ? `${using.join('·')}을 가지고 왔어요!` : '이 길의 몬스터가 나타났어요!'; later(() => { if (G.view === 'card') paintHud(); }, using.length ? 1800 : 900); }
 }
+const roadKinds = new Set(['tile', 'monster', 'review', 'bat']);
+
+// Retries increase the queue, never the length of the road. Reserve its end for normal completion.
+export function deliveryProgress(initialCards, answered, arrived = false) {
+  if (initialCards <= 0) return 0;
+  return arrived ? 1 : Math.min(0.9, Math.max(0, answered) / initialCards);
+}
+
+function deliveryRoad(node, arrived = false, cleared = false) {
+  if (!roadKinds.has(node.kind)) return '';
+  const bat = node.kind === 'bat';
+  const goal = node.kind === 'tile' ? spr(cleared ? STONE.cleared : STONE.open, 32)
+    : bat ? anim('bat-a','bat-b',32) + spr(arrived ? 'c011-door-open' : 'c011-door-locked',32)
+    : spr(G.displayBoss.id,32);
+  const rider = arrived ? courier('walk1',96) : '<span class="road-step">'+courier('walk1',96)+courier('walk2',96)+'</span>';
+  const progress = deliveryProgress(G.displayBoss.N, G.run.stats.cards, arrived);
+  return `<div class="delivery-road" role="img" aria-label="${arrived ? '목적지 도착' : '배달 길'}" data-kind="${node.kind}">
+    <svg class="road-ground" aria-hidden="true" width="100%" height="100%"><defs>
+      <pattern id="road-grass" width="32" height="32" patternUnits="userSpaceOnUse"><use href="#t-grass" width="32" height="32"/></pattern>
+      <pattern id="road-path" width="32" height="32" patternUnits="userSpaceOnUse"><use href="#t-path" width="32" height="32"/></pattern>
+    </defs><rect width="100%" height="100%" fill="url(#road-grass)"/><rect y="100%" transform="translate(0 -34)" width="100%" height="32" fill="url(#road-path)"/></svg>
+    <div class="road-track"><span class="road-flag first">${anim('flag-a','flag-b',32)}</span><span class="road-flag second">${anim('flag-a','flag-b',32)}</span>
+    <span class="road-goal">${goal}</span><span class="road-rider" style="left:${progress * 100}%">${rider}</span></div></div>`;
+}
+
 function displayMonster(node,N) {
   const w = node.kind === 'finale' ? G.ix.continents.find((c) => c.id === node.cid)?.worlds.at(-1) || G.world : G.world;
   let hash = 7; for (const ch of `${w.id}:${node.unit || node.tag || node.kind}`) hash = (hash*31+ch.charCodeAt(0))>>>0;
@@ -1114,7 +1146,17 @@ function paintHud() {
   $('#hp').style.width = `${b.N ? b.hp/b.N*100 : 0}%`; $('#hp-count').textContent = `${b.hp}/${b.N}`;
   const bar = $('.monster-health .hpbar'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax',b.N); bar.setAttribute('aria-valuenow',b.hp);
   $('#monster-hint').textContent = b.hp === 1 && G.run.left > 1 ? '마지막까지 힘내요' : '';
-  $('#combo').innerHTML = (G.run.items.shield ? spr(ITEM_SPR.shield, 24) : '') + (G.run.items.flame ? spr(ITEM_SPR.flame, 24) : '') + (G.run.combo >= 2 ? `연속 ${G.run.combo}` : ''); $('#combo').classList.toggle('hot', G.run.combo >= 5);
+  const rider = $('.road-rider');
+  const combo = G.run.combo;
+  let streak = combo >= 2 ? `연속 ${combo}` : '';
+  if (rider) {
+    rider.style.left = deliveryProgress(b.N, G.run.stats.cards) * 100 + '%';
+    if ([3, 5, 10].includes(combo) && document.getElementById('c024-combo-' + combo)) {
+      streak = `<span class="road-badge" role="img" aria-label="연속 ${combo}">${spr('c024-combo-' + combo,48)}</span>`;
+    }
+  }
+  $('#combo').innerHTML = (G.run.items.shield ? spr(ITEM_SPR.shield, 24) : '') + (G.run.items.flame ? spr(ITEM_SPR.flame, 24) : '') + streak;
+  $('#combo').classList.toggle('hot', combo >= 5);
   $('#left').textContent = `남은 카드 ${G.run.left}`;
 }
 function bossPic(w, i) {
@@ -1299,7 +1341,7 @@ function endRun(reason) {
   if (go[0] === 'today' && G.world && !G.readonly && !G.stormEv && !stormBlocks(G.st, G.world.id, G.ix)) { const after = worldView(G.ix, G.world, G.st, todayISO());
     if (after.monster.present && node.kind !== 'monster' && !after.bat.full) { go = ['chain', `몬스터가 나타났어요! 물리치면 별 2배`]; goId = 'monster'; }
     else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
-  $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
+  $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : ''}${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
   <div class="tiles"><div class="result-cards">${resultCards}</div><div><b>1</b><span>몬스터와 한 판</span></div><div><b>${rec.learned}</b><span>새로 배운 카드</span></div></div>
   ${ups.length ? `<p class="mut">등급이 오른 카드</p><div class="minis">${ups.map((c) => miniCard(G.byId[c.id], c.to)).join('')}</div>` : ''}
   <button class="go" data-act="${go[0]}" data-id="${esc(goId)}">${esc(go[1])}</button>${go[0] !== 'today' ? '<p><button class="link" data-act="today">지도에서 보기</button></p>' : ''}</div>`;
@@ -1755,4 +1797,7 @@ async function onClick(e) {
     case 'names': G.meta.names = { son: $('#nm-son').value.trim() || '아들', daughter: $('#nm-daughter').value.trim() || '딸' }; localStorage.setItem('cards.v0.meta', JSON.stringify(G.meta)); G.sync?.changed('meta'); return parent();
   }
 }
-boot();
+if (typeof window !== 'undefined') {
+  window.__cards = G;
+  boot();
+}

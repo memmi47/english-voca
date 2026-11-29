@@ -49,11 +49,31 @@ def check_front_layers():
             assert [(r.tag,r.attrib) for r in source]==[(r.tag,r.attrib) for r in copy],key
 
 
+def check_postal_palette(sprites, root):
+    sheets=['sprites.svg'] + [f'{name}/sprites.svg' for name in
+            ('motion','feedback','world-pixels','wardrobe','kids','atlas','item-tiers','carry','stamps')]
+    allowed=set()
+    for sheet in sheets:
+        for node in ET.parse(BASE.parent/sheet).iter():
+            for attr in ('fill','stroke','stop-color'):
+                # Terrain fills include CSS variables with a literal fallback colour.
+                allowed.update(c.upper() for c in re.findall(r'#[0-9a-fA-F]{6}\b',node.get(attr,'')))
+    used={c for pixels in sprites.values() for c in pixels.values()}
+    assert used <= allowed, sorted(used-allowed)
+    badges=ET.parse(BASE/'badges.svg').getroot()
+    assert [sym.get('id') for sym in badges]==[f'c024-combo-{n}' for n in (3,5,10)]
+    for badge in badges:
+        source=root.find(f'*[@id="{badge.get("id")}"]')
+        assert ET.tostring(badge)==ET.tostring(source)
+    print(f'Postal palette: {len(used)}/{len(used)} colours from the original sheets; 3 runtime badges match')
+
+
 def main():
     root=ET.parse(BASE/'sprites.svg').getroot()
     keys=[node.attrib['id'] for node in root]
     assert len(set(keys))==len(keys)==65
     sprites={key.removeprefix('c024-'):read_pixels(node) for key,node in zip(keys,root)}
+    check_postal_palette(sprites,root)
     index=json.loads((BASE/'manifest.json').read_text())
     assert set(index['symbols'])==set(sprites)
     distinct=set()
