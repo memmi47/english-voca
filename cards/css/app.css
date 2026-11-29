@@ -665,3 +665,16 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
   .fever-target,.chest-icon .spr{width:32px;height:32px}
   .event-hud{top:58px;font-size:13px}
 }
+
+/* Hints occupy the card's footer. Opening one leaves both the card and its answers in place. */
+.example-toggle{position:absolute;bottom:12px;left:12px;min-height:44px;padding:4px 7px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px}
+#card-example{position:absolute;bottom:12px;left:108px;right:76px;margin:0;padding:5px 8px;background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:600 clamp(15px,2.6vw,19px)/1.28 var(--word);overflow-wrap:break-word}
+#card-example mark{background:#ffdf88;color:var(--ink);font-weight:850}
+.card.back:has(.example-toggle){padding-bottom:56px}
+.card.back:has(.example-toggle) .line{bottom:76px}
+@media (max-width:560px),(max-height:580px){
+  .example-toggle{left:5px;bottom:4px;min-height:31px;padding:2px 4px;font-size:12px}
+  #card-example{left:69px;right:58px;bottom:4px;padding:3px 4px;font-size:14px}
+  .card.back:has(.example-toggle){padding-bottom:40px}
+  .card.back:has(.example-toggle) .line{bottom:44px}
+}

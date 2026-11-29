@@ -13,6 +13,8 @@ import { roadProgress } from './road.js';
 import { canSteal, canChase, chooseReply } from './thief.js';
 import { studyEvents, studyEvent, answerEvent } from './events.js';
 
+import { cardExample, splitExample } from './examples.js';
+
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const FAST = qs.get('fast') === '1';                     // test hook: short animation pauses
@@ -194,7 +196,8 @@ async function boot() {
     G.dataNote = doc.status === 'draft' || doc.playable === false ? '세계 파일: 초안(뜻·소리 검토 전)' : '';
     const lost = Object.keys(G.ix.wordWorld).filter((id) => !G.byId[id]); if (lost.length) throw new Error(`세계 파일의 카드 ${lost.length}장이 카드 목록에 없어요 (예: ${lost[0]})`);
   } catch (e) { $('#app').innerHTML = `<div class="page center"><h1 class="title">열 수 없어요</h1><p class="note" id="fatal">${esc(e.message)}</p></div>`; return; }
-  step('단어 형태'); await loadForms();
+  step('단어 형태');
+  await Promise.all([loadForms(), loadExamples()]);
   if (storage && qs.get('nosync') !== '1') {
     step('Mac 서버 기록 맞추기');
     G.sync = new Sync({ storage, fetchImpl: (u, o) => fetch(u, o), debounceMs: 800, ix: G.ix, onMerged, onStatus: (s) => { G.syncStatus = s; paintSync(); } });
@@ -1192,6 +1195,32 @@ function fitCardWord() {
   }
 }
 
+async function loadExamples() {
+  G.examples = {};
+  try {
+    const response = await fetch('data/examples.json');
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data && typeof data === 'object' && !Array.isArray(data)) G.examples = data;
+  } catch { /* Examples are optional. Cards still open if this file is unavailable. */ }
+}
+
+function exampleHint(word) {
+  const sentence = cardExample(G.examples, word.id);
+  if (!sentence) return '';
+  const text = splitExample(sentence, word.form).map((part,i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
+  return `<button type="button" class="example-toggle" data-act="example" aria-expanded="false" aria-controls="card-example">예문 보기</button>
+    <p id="card-example" lang="en" hidden>${text}</p>`;
+}
+
+function toggleExample(button) {
+  const sentence = $('#card-example');
+  if (!sentence) return;
+  sentence.hidden = !sentence.hidden;
+  button.setAttribute('aria-expanded', String(!sentence.hidden));
+  button.textContent = sentence.hidden ? '예문 보기' : '예문 접기';
+}
+
 function front(it, w) {
   const g = gradeOf(G.st.words[w.id]); const chk = it.form === 'check' || it.verifying; const listen = chk && isSight(w) && !it.shown;   // a function word: hear it, pick the spelling
   const card = $('#card'), prompt = G.reviewPrompt;
@@ -1201,12 +1230,12 @@ function front(it, w) {
     const sentence = prompt.sentence;
     const question = sentence ? `<p class="study-sentence" id="word" lang="en">${esc(sentence[0])}<mark>${esc(sentence[1])}</mark>${esc(sentence[2])}</p>` :
       `<div class="ko study-meaning" id="word">${esc(w.ko)}</div>`;
-    card.innerHTML = `<div class="tag chk" id="tag">${REVIEW_TAG[prompt.type]}</div>${question}`;
+    card.innerHTML = `<div class="tag chk" id="tag">${REVIEW_TAG[prompt.type]}</div>${question}${exampleHint(w)}`;
     return;
   }
   card.className = `card g${g} ${listen ? 'listen' : ''}`;
   card.innerHTML = `<div class="tag ${chk ? 'chk' : ''}" id="tag">${chk ? (isSight(w) ? '확인! 글자를 골라요' : '확인! 뜻을 골라요') : TAG[it.role]}</div>
-    ${listen ? `<div class="ear" id="word" data-hidden="1"><svg class="spr" width="96" height="96" viewBox="0 0 32 32" aria-hidden="true"><use href="#sound" width="32" height="32"/></svg><span>소리를 듣고 글자를 골라요</span></div>` : `<div class="word" id="word" lang="en">${esc(w.form)}</div>`}${HEAR}`;
+    ${listen ? `<div class="ear" id="word" data-hidden="1"><svg class="spr" width="96" height="96" viewBox="0 0 32 32" aria-hidden="true"><use href="#sound" width="32" height="32"/></svg><span>소리를 듣고 글자를 골라요</span></div>` : `<div class="word" id="word" lang="en">${esc(w.form)}</div>`}${HEAR}${exampleHint(w)}`;
   fitCardWord();
 }
 // A word the child marked as unknown is not asked again: one button shows the meaning (judge(false)).
@@ -1419,7 +1448,7 @@ function reveal(res, picked) {
     card.className = `card back g${gradeOf(G.st.words[w.id])} ${res.ok ? 'ok' : 'learn'} ${up ? 'up' : ''}${contrast ? ' comparison-back' : ''}`;
     const compared = contrast ? `<p class="study-contrast"><span lang="en">${esc(contrast.form)}</span> · ${esc(contrast.ko)}</p>` : '';
     const context = prompt?.sentence ? `<p class="study-example" lang="en">${esc(prompt.sentence[0])}<mark>${esc(prompt.sentence[1])}</mark>${esc(prompt.sentence[2])}</p>` : '';
-    card.innerHTML = `${up ? `<span class="sparkle">${anim('sparkle-a', 'sparkle-b', 48, 'fast')}</span><span class="sparkle l">${anim('sparkle-b', 'sparkle-a', 48, 'fast')}</span>` : ''}${sight ? `<div class="word" lang="en">${esc(w.form)}</div>` : `${w.emoji ? `<div class="emoji">${pimg(w.emoji, 88)}</div>` : ''}<div class="ko">${esc(w.ko)}</div><div class="word small" lang="en">${esc(w.form)}</div>`}${compared}${context}${line ? `<div class="line">${up ? spr(MEDAL[up], 24) : ''}${line}</div>` : ''}`;
+    card.innerHTML = `${up ? `<span class="sparkle">${anim('sparkle-a', 'sparkle-b', 48, 'fast')}</span><span class="sparkle l">${anim('sparkle-b', 'sparkle-a', 48, 'fast')}</span>` : ''}${sight ? `<div class="word" lang="en">${esc(w.form)}</div>` : `${w.emoji ? `<div class="emoji">${pimg(w.emoji, 88)}</div>` : ''}<div class="ko">${esc(w.ko)}</div><div class="word small" lang="en">${esc(w.form)}</div>`}${compared}${context}${line ? `<div class="line">${up ? spr(MEDAL[up], 24) : ''}${line}</div>` : ''}${exampleHint(w)}`;
     fitCardWord();
   }, FAST ? 0 : 90);
   if (res.ok) { G.displayBoss.hp = Math.max(1,G.displayBoss.hp-1); const f = $('#floater'); f.textContent = '-1'; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
@@ -1876,7 +1905,7 @@ function download(nm, obj) { const a = document.createElement('a'); a.href = URL
 
 async function onClick(e) {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const a = b.dataset.act;
-  if (!['yes', 'no', 'opt', 'hear', 'lt-yes', 'lt-no', 'node', 'mem', 'mail', 'tmark', 'st-opt', 'storm'].includes(a)) G.sound.sfxPlay('tap');
+  if (!['yes', 'no', 'opt', 'hear', 'lt-yes', 'lt-no', 'node', 'mem', 'mail', 'example', 'tmark', 'st-opt', 'storm'].includes(a)) G.sound.sfxPlay('tap');
   switch (a) {
     case 'music': await G.sound.unlock(); G.sound.setMusic(!G.sound.musicOn); savePref(); return today(G.pid);
     case 'sfx': G.sound.setSfx(!G.sound.sfx); savePref(); G.sound.sfxPlay('tap'); return today(G.pid);
@@ -1937,6 +1966,7 @@ async function onClick(e) {
     case 'lt-quit': clearInterval(G.timer); G.lt = null; return today(G.pid);
     case 'yes': return onJudge(true);
     case 'no': return onJudge(false);
+    case 'example': return toggleExample(b);
     case 'opt': return onPick(Number(b.dataset.i));
     case 'next': return next();
     case 'sortk': return sortMark(b);
