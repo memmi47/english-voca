@@ -718,9 +718,9 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   });
   const fixedMonster = await fb.evaluate(()=>({id:window.__cards.displayBoss.id,n:window.__cards.displayBoss.N,hp:window.__cards.displayBoss.hp,svg:document.querySelector('#boss use').getAttribute('href')}));
   const missHP = await fb.evaluate(()=>{const g=window.__cards;document.querySelector('[data-act=no]').click();return {hp:g.displayBoss.hp,down:document.querySelector('#boss').classList.contains('down'),hit:document.querySelector('#boss').classList.contains('hit')};});
-  ok('C024: answering advances against the initial count even when the miss adds retries', await fb.evaluate(()=>{
-    const {run,displayBoss}=window.__cards;
-    return run.queue.length>displayBoss.N && parseFloat(document.querySelector('.road-rider').style.left)===100/displayBoss.N;
+  ok('C024: answering moves the courier by the share of the run done (road.js), even when the miss adds retries', await fb.evaluate(()=>{
+    const {run,displayBoss}=window.__cards; const pos=parseFloat(document.querySelector('.road-rider').style.left);
+    return run.queue.length>displayBoss.N && pos>0 && Math.abs(pos-Math.min(90,100*run.stats.cards/(run.stats.cards+run.left)))<1e-6;
   }));
   ok('C011: one labelled original monster starts at initial cards; unknown keeps HP and has no hit/down',fixedMonster.n===10 && fixedMonster.hp===10 && fixedMonster.svg==='#'+fixedMonster.id && missHP.hp===10 && !missHP.down && !missHP.hit && /몬스터 체력/.test(await fb.textContent('.monster-panel')));
   await nextCard(fb).click();
@@ -728,10 +728,11 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   const hpAnswer = await fb.evaluate(()=>{const g=window.__cards;g.run.rng=()=>.99;g.run.boss.hp=1;g.run.items.flame=true;document.querySelector('[data-act=yes]').click();return {hp:g.displayBoss.hp,id:g.displayBoss.id,idx:g.run.boss.idx,floater:document.querySelector('#floater').textContent};});
   ok('C011: correct answer removes one display HP, even with flame and internal boss rollover',hpAnswer.hp===9 && hpAnswer.id===fixedMonster.id && hpAnswer.floater==='-1' && hpAnswer.idx>=1,JSON.stringify(hpAnswer));
   await play(fb,()=>true); await fb.waitForSelector('.tiles');
-  ok('C024: a real retry queue never reverses or arrives before the last card', await fb.evaluate(initial=>{
+  ok('C024: a real retry queue never reverses, keeps walking past the starting count and arrives only at the end', await fb.evaluate(initial=>{
     const steps=window.roadSteps;
-    return steps.some(s=>s.role==='relearn') && steps.some(s=>s.answered>initial && s.pos===90) &&
-      steps.every((s,i)=>s.pos<100 && (!i || steps[i-1].pos<=s.pos));
+    const late=steps.filter(s=>s.answered>initial);   // C-024 review: it keeps walking after the starting count (was: stood at 90% from card 9 of 38)
+    return steps.some(s=>s.role==='relearn') && late.length>2 && late.at(-1).pos>late[0].pos && late[0].pos<90 &&
+      steps.every((s,i)=>s.pos<=90 && (!i || steps[i-1].pos<=s.pos));
   },fixedMonster.n));
   ok('C024: completing the village reaches the cleared stone', await fb.evaluate(()=>
     document.querySelector('.road-rider')?.style.left==='100%' && !!document.querySelector('.road-goal use[href="#stone-done"]')));

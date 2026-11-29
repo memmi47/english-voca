@@ -9,6 +9,7 @@ import { Sync, mergeCards } from './sync.js';
 import { loadRecord, compact, totals, readBackup, migrate, setAside } from './store.js';
 import { STORM, indexForms, formDone, hereOf, stormOf, stormBlocks, stormRelease, stormTick, StormRun, settleStorm } from './storm.js';
 import { ORIGINALS_BETWEEN_PROMPTS, reviewPrompt } from './study_prompts.js';
+import { roadProgress } from './road.js';
 
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -1089,7 +1090,7 @@ function begin(node, rng) {
   G.run = new Run({ state: G.st, words: G.words, today: todayISO(), rng, boss: G.boss, scope: node.scope, items, tag: node.tag });
   G.reviewPlan = ['tile','monster','review'].includes(node.kind) ? {next:ORIGINALS_BETWEEN_PROMPTS,slot:G.st.runs.length} : null;
   clearPresentation(); G.displayBoss = displayMonster(node, G.run.queue.length); G.ending = false; G.view = 'card'; band(true); G.shieldSeen = 0; G.sound.sfxPlay('step'); G.sound.scene(['castle', 'bat', 'finale'].includes(node.kind) ? 'castle' : 'study', node.kind === 'finale' ? { variant: 'continent-castle' } : {});
-  const road = deliveryRoad(node);
+  G.roadAt = 0; const road = deliveryRoad(node);
   $('#app').innerHTML = `<div class="run${road ? ' road-run' : ''}">
   <header class="hud"><button class="x" data-act="quit" aria-label="그만하기">✕</button>
     <div class="boss monster-panel ${['castle','finale'].includes(node.kind) ? 'guardian' : ''}"><span class="boss-emoji" id="boss"></span><div class="monster-health"><b>몬스터 체력</b><div class="hpbar" role="progressbar" aria-label="몬스터 체력"><i id="hp"></i></div><span id="hp-count"></span><small id="monster-hint"></small></div><span class="floater" id="floater"></span></div>
@@ -1111,20 +1112,15 @@ function begin(node, rng) {
 }
 const roadKinds = new Set(['tile', 'monster', 'review', 'bat']);
 
-// Retries increase the queue, never the length of the road. Reserve its end for normal completion.
-export function deliveryProgress(initialCards, answered, arrived = false) {
-  if (initialCards <= 0) return 0;
-  return arrived ? 1 : Math.min(0.9, Math.max(0, answered) / initialCards);
-}
 
 function deliveryRoad(node, arrived = false, cleared = false) {
   if (!roadKinds.has(node.kind)) return '';
   const bat = node.kind === 'bat';
-  const goal = node.kind === 'tile' ? spr(cleared ? STONE.cleared : STONE.open, 32)
-    : bat ? anim('bat-a','bat-b',32) + spr(arrived ? 'c011-door-open' : 'c011-door-locked',32)
-    : spr(G.displayBoss.id,32);
+  const goal = node.kind === 'tile' ? spr(cleared ? STONE.cleared : STONE.open, 64)
+    : bat ? anim('bat-a','bat-b',48) + spr(arrived ? 'c011-door-open' : 'c011-door-locked',64)
+    : spr(G.displayBoss.id,64);
   const rider = arrived ? courier('walk1',96) : '<span class="road-step">'+courier('walk1',96)+courier('walk2',96)+'</span>';
-  const progress = deliveryProgress(G.displayBoss.N, G.run.stats.cards, arrived);
+  const progress = arrived ? 1 : G.roadAt || 0;
   return `<div class="delivery-road" role="img" aria-label="${arrived ? '목적지 도착' : '배달 길'}" data-kind="${node.kind}">
     <svg class="road-ground" aria-hidden="true" width="100%" height="100%"><defs>
       <pattern id="road-grass" width="32" height="32" patternUnits="userSpaceOnUse"><use href="#t-grass" width="32" height="32"/></pattern>
@@ -1150,7 +1146,8 @@ function paintHud() {
   const combo = G.run.combo;
   let streak = combo >= 2 ? `연속 ${combo}` : '';
   if (rider) {
-    rider.style.left = deliveryProgress(b.N, G.run.stats.cards) * 100 + '%';
+    G.roadAt = roadProgress(G.run.stats.cards, G.run.left, G.roadAt || 0);   // the share of the run done, never back (road.js)
+    rider.style.left = G.roadAt * 100 + '%';
     if ([3, 5, 10].includes(combo) && document.getElementById('c024-combo-' + combo)) {
       streak = `<span class="road-badge" role="img" aria-label="연속 ${combo}">${spr('c024-combo-' + combo,48)}</span>`;
     }

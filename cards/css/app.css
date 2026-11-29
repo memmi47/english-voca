@@ -562,8 +562,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 .road-track{position:absolute;left:64px;right:92px;bottom:-4px}
 .road-goal,.road-flag,.road-rider{position:absolute;bottom:0;line-height:0}
 .road-rider{transform:translateX(-50%);transition:left .38s ease-out;z-index:1}
-.delivery-road[data-kind="bat"] .road-track{right:124px}
-.road-goal{left:100%;margin-left:48px;bottom:4px;display:flex;align-items:flex-end}
+.road-track{right:104px}.delivery-road[data-kind="bat"] .road-track{right:140px}
+.road-goal{left:100%;margin-left:24px;bottom:2px;display:flex;align-items:flex-end}
 .road-flag{bottom:12px;transform:translateX(-50%)}
 .road-flag.first{left:33.3333%}.road-flag.second{left:66.6667%}
 .road-step{display:block;position:relative}
@@ -580,9 +580,9 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 @media(max-width:600px),(max-height:580px){
   .delivery-road{height:70px;margin-inline:6px}
   .road-rider .spr{width:48px;height:48px}
-  .road-goal .spr,.road-flag .spr{width:16px;height:16px}
+  .road-goal .spr{width:32px;height:32px}.road-flag .spr{width:16px;height:16px}
   .road-track{left:32px;right:46px;bottom:-2px}
-  .delivery-road[data-kind="bat"] .road-track{right:62px}
+  .road-track{right:52px}.delivery-road[data-kind="bat"] .road-track{right:76px}
   .road-goal{margin-left:24px;bottom:2px}
   .road-run .monster-health{grid-template-columns:1fr auto}
   .road-run .monster-health .hpbar{grid-row:2;grid-column:1/-1}

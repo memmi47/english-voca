@@ -1115,15 +1115,14 @@ test('G4: reworked levels (user 2026-11-20): pairs flip limit 40, bat tap and ma
   assert.equal((heartsHtml(2).match(/class="on"/g) || []).length, 2); assert.equal((heartsHtml(2).match(/class="off"/g) || []).length, 1);
 });
 
-test('C024 road: initial card count fixes distance; retries hold before arrival', async () => {
-  const { deliveryProgress } = await import('../cards/js/main.js');
-  assert.equal(deliveryProgress(0, 0), 0);
-  for (const initial of [1, 3, 10, 25]) {
-    const positions = Array.from({ length: initial + 6 }, (_, i) => deliveryProgress(initial, i));
-    assert.equal(positions[0], 0);
-    assert.equal(positions[1], Math.min(0.9, 1 / initial));
-    assert.ok(positions.every((p, i) => p < 1 && (!i || p >= positions[i - 1])));
-    assert.equal(positions[initial], positions.at(-1));
-    assert.equal(deliveryProgress(initial, initial + 5, true), 1);
-  }
+test('C024 road: the courier walks with the share of the run done, never walks back when cards come back, and only a finished run reaches the end', async () => {
+  const { roadProgress, ROAD_HOLD } = await import('../cards/js/road.js');
+  assert.equal(roadProgress(0, 0), 0); assert.equal(roadProgress(0, 10), 0);
+  // a new-word village of 10 that became 38 cards (Codex measurement): done/left after each card, as the game sees them
+  const seen = [[1, 11], [2, 13], [3, 15], [4, 17], [5, 16], [9, 15], [10, 17], [12, 21], [20, 16], [30, 8], [37, 1]];
+  let at = 0; const path = seen.map(([d, l]) => (at = roadProgress(d, l, at)));
+  assert.ok(path.every((p, i) => p > 0 && p <= ROAD_HOLD && (!i || p >= path[i - 1])), JSON.stringify(path));   // never back, never at the end
+  assert.ok(path[6] < 0.5 && path[9] > 0.7, JSON.stringify(path));                                              // still walking late in the run
+  assert.equal(roadProgress(12, 21, 0.4), 0.4);                                                                  // more cards came back: it waits
+  assert.equal(roadProgress(37, 1, at, true), 1);
 });
