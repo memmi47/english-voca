@@ -2215,21 +2215,27 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   eventPage.on('pageerror',e=>errs.push(String(e)));
   await eventPage.goto(BASE+'?today=2026-11-20&triage=off&sound=off&seed=47&nosync=1&storm=off');
   await eventPage.waitForSelector('.profiles');
-  const eventFixture = async (kind='monster') => {
+  const eventFixture = async (kind='monster', costume=false) => {
     if (!await eventPage.locator('.profiles').count()) {
       await eventPage.reload();
       await eventPage.waitForSelector('.profiles');
     }
-    await eventPage.evaluate(async kind=>{
+    await eventPage.evaluate(async ({kind,costume})=>{
       const g=window.__cards, {newState}=await import('./js/deck.js'), record=newState('son');
+      const {ensureMap}=await import('./js/map.js');
+      if (costume) {
+        ensureMap(record).bought={'c023-hat-fish':{day:'2026-11-19',price:1500},'w-letter':{day:'2026-11-19',price:1}};
+        localStorage.setItem('cards.v0.look.son',JSON.stringify({
+          slots:{hat:{id:'c023-hat-fish',color:0},pet:{id:'w-letter',color:0}}
+        }));
+      }
       const words=g.words.filter(w=>w.ko && w.track!=='sight').slice(0,14);
-      for (const w of words) record.words[w.id]={st:'review',step:2,due:'2026-11-20'};
+      if (kind!=='A1') for (const w of words) record.words[w.id]={st:'review',step:2,due:'2026-11-20'};
       if(kind==='bat') {
-        const {ensureMap}=await import('./js/map.js');
         Object.assign(ensureMap(record).bat,{fill:40,met:words.map(w=>w.id)});
       }
       localStorage.setItem('cards.v0.p.son',JSON.stringify(record));
-    },kind);
+    },{kind,costume});
     await eventPage.click('[data-act=pick][data-id=son]');
     await eventPage.waitForSelector('.world');
     await startNode(eventPage,kind);
@@ -2328,7 +2334,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   for(const [result,random] of [['star',.70],['shield',.05],['wrong',.70]]){
     await eventFixture();
     // A forced threshold lets each outcome be checked on the same ordinary second card.
-    await eventPage.evaluate(value=>{const events=window.__cards.events;events.chestAt=1;events.random=()=>value;},random);
+    await eventPage.evaluate(value=>{const events=window.__cards.events;events.stageAt=1;events.nextStage='chest';events.random=()=>value;},random);
     await eventPick();
     const closed=await eventPage.locator('.chest-card use[href="#c024-chest-closed"]').count()===1;
     if(result==='star') await captureSizes('closed');
@@ -2355,7 +2361,8 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await eventFixture();
   await eventPage.evaluate(()=>{
     const {events,run}=window.__cards;
-    events.chestAt=run.queue.length-1;
+    events.stageAt=run.queue.length-1;
+    events.nextStage='chest';
     events.feverStarts=2;
     events.random=()=>.70;
   });
@@ -2367,8 +2374,142 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await eventFixture('bat');
   for(let i=0;i<10;i++)await eventPick();
   ok('C024 events: the forced bat test has no fever or chest',
-    await eventPage.locator('.event-hud,.fever-shot,.chest-card').count()===0 &&
+    await eventPage.locator('.event-hud,.fever-shot,.chest-card,.choice-stage').count()===0 &&
     await eventPage.evaluate(()=>window.__cards.events===null && window.__cards.run.combo>=5));
+  const stageShots='/tmp/c024-stage-screens';
+  fs.mkdirSync(stageShots,{recursive:true});
+  const openStage=async kind=>{
+    await eventFixture('monster',true);
+    await eventPage.evaluate(roll=>{
+      const events=window.__cards.events;
+      events.stageAt=1;
+      events.random=()=>roll;
+    },kind==='mole'?.5:.9);
+    await eventPick();
+    await eventPage.locator(`.stage-${kind} .opt:enabled`).first().waitFor();
+  };
+  const pickStage=async right=>{
+    const it=await cur(eventPage), chosen=right?it.ans:(it.ans+1)%3;
+    const expected=await eventPage.evaluate(index=>{
+      const {run,events}=window.__cards, expected=Object.create(Object.getPrototypeOf(run));
+      Object.assign(expected,structuredClone(Object.fromEntries(Object.entries(run).filter(([key])=>!['now','rng'].includes(key)))));
+      expected.now=()=>Date.parse('2026-11-20T10:00:00Z');
+      expected.rng=()=>.5;
+      expected.pick(index);
+      return {event:expected.s.log.at(-1),word:expected.s.words[run.current.id],stars:expected.stats.stars,bonus:events.bonus};
+    },chosen);
+    await eventPage.locator(`#card .opt[data-i="${chosen}"]`).click();
+    const actual=await eventPage.evaluate(id=>{
+      const {st,run,events}=window.__cards;
+      return {event:st.log.at(-1),word:st.words[id],stars:run.stats.stars,bonus:events.bonus};
+    },it.id);
+    for (const record of [expected,actual]) {
+      delete record.event.t; delete record.event.ms; delete record.word.at;
+    }
+    return isDeepStrictEqual(actual,expected);
+  };
+  const stageAnim=async time=>eventPage.locator('.stage-reaction').evaluate((el,time)=>{
+    for (const animation of el.getAnimations({subtree:true})) {
+      if (animation.effect.getTiming().iterations===Infinity) continue;
+      animation.pause();
+      animation.currentTime=time;
+    }
+  },time);
+  for(const [width,height] of [[1024,768],[768,1024]]) {
+    await eventPage.setViewportSize({width,height});
+    await eventPage.emulateMedia({reducedMotion:'no-preference'});
+    const captureStage=name=>eventPage.screenshot({path:`${stageShots}/${name}-${width}x${height}.png`});
+    for(const kind of ['mole','roof']) {
+      await openStage(kind);
+      await sleep(width===1024 ? 1600 : 610);
+      ok(`C024 stages: ${kind} has the same three labels, order and tappable bounds at ${width}x${height}`,
+        await eventPage.evaluate(kind=>{
+          const g=window.__cards, card=document.querySelector('.choice-stage'), bounds=card.getBoundingClientRect();
+          const buttons=[...card.querySelectorAll('.opt')];
+          const species=['bell','stack','elbow'];
+          return buttons.length===3 && buttons.every((el,i)=>{
+            const r=el.getBoundingClientRect();
+            const art=kind==='mole' ? el.querySelector('use[href="#mailbox"]') && el.querySelector('use[href="#bat-a"]')
+              : el.querySelector(`use[href="#c024-chimney-${species[i]}"]`);
+            return art && +el.dataset.i===i && el.textContent.trim()===g.run.current.options[i].ko &&
+              r.left>=bounds.left && r.right<=bounds.right && r.top>=bounds.top && r.bottom<=bounds.bottom &&
+              document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
+          }) && !!document.querySelector('#actions [data-i="-1"]');
+        },kind));
+      await captureStage(kind+'-entry');
+      const same=await pickStage(true);
+      ok(`C024 stages: ${kind} correct tap matches ordinary scoring and advances at ${width}x${height}`,
+        same && await eventPage.locator(`.stage-reaction.${kind}.right`).count()===1 &&
+        await eventPage.locator('.act.opt:enabled').first().isVisible() &&
+        await eventPage.locator(kind==='mole'?'.stage-reaction .caught .mole-stars':'.stage-reaction .roof-jump').count()===1);
+      if (kind==='roof') {
+        await stageAnim(230);
+        await sleep(190);
+        await captureStage('roof-jump');
+        ok(`C024 stages: roof uses the equipped hat and royal luggage during the jump at ${width}x${height}`,
+          await eventPage.locator('.stage-reaction .roof-courier use[href="#c023-hat-fish-0"]').count()===1 &&
+          await eventPage.locator('.stage-reaction .roof-courier use[href="#c023-carry-letter-back-0"]').count()===1);
+      } else {
+        await stageAnim(180);
+        await sleep(190);
+        await captureStage('mole-hit');
+      }
+      await openStage(kind);
+      const wrong=await pickStage(false);
+      await eventPage.locator('#card.back.learn').waitFor();
+      ok(`C024 stages: ${kind} wrong tap matches ordinary recording and shows the meaning at ${width}x${height}`,
+        wrong && await nextCard(eventPage).isEnabled() && await eventPage.locator('#card.back .ko').isVisible() &&
+        await eventPage.locator(kind==='mole'?'.stage-reaction .miss .bat-tongue':'.stage-reaction .roof-return').count()===1);
+      await stageAnim(kind==='mole'?150:690);
+      await captureStage(kind+'-miss');
+      await nextCard(eventPage).click();
+      await eventPage.locator(READY).first().waitFor();
+    }
+  }
+  await eventPage.emulateMedia({reducedMotion:'reduce'});
+  for(const kind of ['mole','roof']) {
+    await openStage(kind);
+    const stillAndReady=()=>eventPage.locator(`.stage-${kind}`).evaluate(el=>
+      el.getAnimations({subtree:true}).length===0 && el.querySelectorAll('.opt:enabled').length===3 &&
+      [...el.querySelectorAll('.mole-pop,.chimney,.roof-courier')].every(target=>getComputedStyle(target).opacity==='1'));
+    const immediately=await stillAndReady();
+    await sleep(1500);
+    const waiting=await stillAndReady();
+    await pickStage(true);
+    ok(`C024 stages: ${kind} choices persist, with stationary art and feedback in reduced motion`,
+      immediately && waiting && await eventPage.locator('.stage-reaction').evaluate(el=>el.getAnimations({subtree:true}).length===0));
+  }
+
+  await eventFixture('monster');
+  while(await eventPage.locator('#card[data-prompt="original"]').count()) await eventPick();
+  const variantTurn=await eventPage.evaluate(()=>window.__cards.run.stats.cards);
+  await eventFixture('monster');
+  await eventPage.evaluate(turn=>{
+    const events=window.__cards.events;
+    events.stageAt=turn;
+    events.feverStarts=2;
+  },variantTurn);
+  for(let i=0;i<variantTurn;i++) await eventPick();
+  ok('C024 stages: a due scene is skipped for a C-022 card',
+    await eventPage.locator('.study-variant').count()===1 && await eventPage.locator('.choice-stage,.chest-card').count()===0 &&
+    await eventPage.evaluate(()=>window.__cards.events.stageAt===window.__cards.run.stats.cards));
+
+  await eventPage.goto(BASE+'?set=demo&today=2026-11-20&triage=off&sound=off&seed=47&nosync=1&storm=off');
+  await eventPage.waitForSelector('.profiles');
+  await eventFixture('A1');
+  while ((await cur(eventPage)).form==='check') await eventPick();
+  await eventPage.evaluate(()=>{
+    const g=window.__cards, original=g.run.rng;
+    g.events.stageAt=0;
+    g.run.rng=()=>{g.run.rng=original;return 0;};
+  });
+  const firstMeet=await cur(eventPage);
+  ok('C024 stages: a due scene is skipped on a first meeting and its verification',
+    firstMeet.role==='new' && await eventPage.locator('.choice-stage,.chest-card').count()===0 &&
+    await (async()=>{
+      await eventPage.locator('.act.yes').click();
+      return await eventPage.locator('.opt').count()===3 && await eventPage.locator('.choice-stage,.chest-card').count()===0;
+    })());
   await eventCtx.close();
 
   const exampleCtx=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});
