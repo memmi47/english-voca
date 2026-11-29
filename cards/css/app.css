@@ -690,6 +690,8 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 @keyframes roof-entry{from{left:0;opacity:0}to{left:7%;opacity:1}}
 
 .stage-feedback{position:absolute;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
+.stage-feedback .stage-reaction{zoom:2}   /* C-024 review: the reaction plays over the road at twice the pixel size so it reads after the next card appears (a 48-grid sprite at an integer scale); small screens keep 1x */
+@media(max-width:560px),(max-height:580px){.stage-feedback .stage-reaction{zoom:1}}
 .stage-feedback:empty{display:none}
 .stage-reaction{position:relative;width:222px;height:76px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px var(--ink)}
 .reaction-props{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:end}
