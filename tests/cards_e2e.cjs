@@ -2056,6 +2056,24 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
       getComputedStyle(document.querySelector('.road-flag .spr+.spr')).opacity==='0'));
   await formCtx.close();
 
+  const exampleBoxes = page=>page.locator('#card').evaluate(async card=>{
+    // The existing card entrance translates the entire card for 180ms.
+    await Promise.allSettled(card.getAnimations().map(animation=>animation.finished));
+    return [card,...document.querySelectorAll('.act.opt')].map(el=>{
+      const {x,y,width,height}=el.getBoundingClientRect();
+      return [x,y,width,height];
+    });
+  });
+  const tryExample=async(page,sentence,word)=>{
+    const toggle=page.getByRole('button',{name:'예문 보기'});
+    const hint=page.locator('#card-example');
+    if(!await hint.isHidden()) return false;
+    await toggle.click();
+    return await hint.isVisible() && await hint.getAttribute('lang')==='en' &&
+      await hint.textContent()===sentence && await hint.locator('mark').textContent()===word &&
+      !/[가-힣]/.test(await hint.textContent()) &&
+      await page.getByRole('button',{name:'예문 접기'}).getAttribute('aria-expanded')==='true';
+  };
   const thiefCtx = await browser.newContext({viewport:{width:1024,height:768},hasTouch:true,reducedMotion:'reduce'});
   const chase = await open(thiefCtx,'today=2026-11-12&triage=off&seed=9&sound=off&fast=1');
   const thiefShots = '/tmp/c024-thief-screens';
@@ -2138,6 +2156,11 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('C024 thief: reduced motion keeps the letter bat still',
     await chase.locator('.bat-chase .letter-bat .spr').first().evaluate(e=>getComputedStyle(e).animationName==='none') &&
     await chase.locator('.thief-flight').isHidden());
+  const chaseBoxes=await exampleBoxes(chase);
+  ok('C025 examples: the bat chase opens a hint without moving the three bats',
+    await tryExample(chase,'A frog caught a fly with its tongue.','frog') &&
+    isDeepStrictEqual(chaseBoxes,await exampleBoxes(chase)));
+  await chase.locator('.example-toggle').click();
   await chaseShot('chase');
   // Answer normally once, then use the same saved fixture to answer the same in-card option.
   const rect = await chase.locator('.bat-chase').boundingBox();
@@ -2251,6 +2274,11 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     }));
     await eventShot('fever',width,height);
   }
+  const feverBoxes=await exampleBoxes(eventPage);
+  ok('C025 examples: the fever card opens a hint without moving the three monsters',
+    await tryExample(eventPage,'I share a desk with my classmate at school.','classmate') &&
+    isDeepStrictEqual(feverBoxes,await exampleBoxes(eventPage)));
+  await eventPage.locator('.example-toggle').click();
   const baseAnswer=await cur(eventPage);
   await eventPick();
   ok('C024 events: a monster answer records the same card through Run.pick and reduced motion is still',
@@ -2342,6 +2370,83 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     await eventPage.locator('.event-hud,.fever-shot,.chest-card').count()===0 &&
     await eventPage.evaluate(()=>window.__cards.events===null && window.__cards.run.combo>=5));
   await eventCtx.close();
+
+  const exampleCtx=await browser.newContext({viewport:{width:1024,height:768},reducedMotion:'reduce'});
+  const ex=await exampleCtx.newPage();
+  ex.on('pageerror',error=>errs.push(String(error)));
+  const exampleScreens='/tmp/c025-screens';
+  fs.mkdirSync(exampleScreens,{recursive:true});
+  await ex.goto(BASE+'?today=2026-11-20&triage=off&storm=off&sound=off&nosync=1');
+  await ex.waitForSelector('.profiles');
+  const startExampleReview=async form=>{
+    await ex.evaluate(async form=>{
+      const {newState}=await import('./js/deck.js');
+      const rec=newState('son'), g=window.__cards;
+      const id=g.words.find(w=>w.form===form).id;
+      rec.words[id]={st:'review',step:2,due:'2026-11-20'};
+      localStorage.setItem('cards.v0.p.son',JSON.stringify(rec));
+    },form);
+    await ex.click('[data-act=pick][data-id=son]');
+    await startNode(ex,'review');
+  };
+  await startExampleReview('look for');
+  for (const [width,height] of [[1024,768],[768,1024]]) {
+    await ex.setViewportSize({width,height});
+    const shot=stage=>ex.screenshot({path:`${exampleScreens}/${stage}-${width}x${height}.png`,animations:'disabled'});
+    await shot('front-closed');
+    const before=await exampleBoxes(ex);
+    const saved=await state(ex,'son');
+    ok(`C025 examples: English hint opens without moving the card or answers at ${width}x${height}`,
+      await tryExample(ex,'We look for shells along the beach.','look for') &&
+      isDeepStrictEqual(await exampleBoxes(ex),before) &&
+      isDeepStrictEqual(saved,await state(ex,'son')));
+    await shot('front-open');
+    await ex.locator('.example-toggle').click();
+    ok(`C025 examples: close hides the hint and updates its accessible state at ${width}x${height}`,
+      await ex.locator('#card-example').isHidden() &&
+      await ex.getByRole('button',{name:'예문 보기'}).getAttribute('aria-expanded')==='false');
+  }
+  const wrong=await cur(ex);
+  await ex.click(`.opt[data-i="${(wrong.ans+1)%3}"]`);
+  await ex.locator('#card.back').waitFor();
+  ok('C025 examples: the answer side shows the same English hint while Next stays ready',
+    await tryExample(ex,'We look for shells along the beach.','look for') && await nextCard(ex).isEnabled());
+  for(const [width,height] of [[1024,768],[768,1024]]) {
+    await ex.setViewportSize({width,height});
+    await ex.screenshot({path:`${exampleScreens}/back-${width}x${height}.png`,animations:'disabled'});
+  }
+
+  await ex.reload();
+  await ex.waitForSelector('.profiles');
+  await startExampleReview('parent-teacher conference');
+  const longHint=ex.locator('#card-example');
+  await ex.locator('.example-toggle').click();
+  ok('C025 examples: a long example wraps inside the card clear of the answers',await longHint.evaluate(el=>{
+    const hint=el.getBoundingClientRect(), card=el.closest('.card').getBoundingClientRect();
+    const buttons=[...document.querySelectorAll('.opt')].map(b=>b.getBoundingClientRect());
+    return el.clientHeight>parseFloat(getComputedStyle(el).lineHeight)+10 &&
+      hint.left>=card.left && hint.right<=card.right && hint.bottom<card.bottom &&
+      buttons.length===3 && buttons.every(box=>box.top>=hint.bottom);
+  }));
+  const plainExample=await open(exampleCtx,'today=2026-11-12&triage=off&sound=off&seed=9');
+  await plainExample.click('[data-act=pick][data-id=daughter]');
+  await startNode(plainExample,'A1');
+  ok('C025 examples: the first meeting opens the example without a time limit or a grade',
+    await tryExample(plainExample,'A butterfly landed on the yellow flower.','butterfly') &&
+    await plainExample.evaluate(()=>window.__cards.run.stats.cards===0 && !!document.querySelector('.act.yes:not([disabled])')));
+  await answer(plainExample,'.act.no');
+  for(let i=0;i<10;i++){
+    await plainExample.waitForSelector(READY);
+    if(!await plainExample.locator('.example-toggle').count()) break;
+    const card=await cur(plainExample);
+    await answer(plainExample,card.form==='check'||card.verifying?`.opt[data-i="${card.ans}"]`:'.act.no');
+  }
+  ok('C025 examples: a card with no example has no button or empty panel',
+    await plainExample.evaluate(()=>{
+      const g=window.__cards;
+      return g.run?.current && !g.examples[g.run.current.id] && !document.querySelector('.example-toggle,#card-example');
+    }));
+  await exampleCtx.close();
 
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();

@@ -1,0 +1,2202 @@
+{
+  "E001:기본:look at:1": {
+    "en": "Look at the rainbow above the trees.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E002:기본:look for:1": {
+    "en": "We look for shells along the beach.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E003:기본:look after:1": {
+    "en": "I look after the baby while Dad cooks.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E004:기본:look up:1": {
+    "en": "I look up new words in my dictionary.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E005:기본:look around:1": {
+    "en": "We look around the shop before buying anything.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E006:기본:look out:1": {
+    "en": "Look out, a ball is coming your way!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E007:기본:look forward to:1": {
+    "en": "We look forward to our school trip.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E008:기본:look like:1": {
+    "en": "You look like a bear in that big coat.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E009:기본:look into:1": {
+    "en": "The teacher will look into the missing books.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E010:기본:look back:1": {
+    "en": "Look back and wave to your friends.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E011:기본:get up:1": {
+    "en": "I get up at six every morning.",
+    "src": "tatoeba",
+    "ref": "261797"
+  },
+  "E012:기본:get out:1": {
+    "en": "Let's get out of this hot car.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E013:기본:get in:1": {
+    "en": "Open the door and get in the car.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E014:기본:get on:1": {
+    "en": "Three more passengers got on the bus.",
+    "src": "tatoeba",
+    "ref": "53977"
+  },
+  "E015:기본:get off:1": {
+    "en": "I get off the bus near home.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E016:기본:get back:1": {
+    "en": "We get back from school before dinner.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E017:기본:get along:1": {
+    "en": "My neighbors get along and often play together.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E018:기본:get over:1": {
+    "en": "I finally got over my fear of swimming.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E019:기본:get away:1": {
+    "en": "The rabbit got away from the dog.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E020:기본:get ready:1": {
+    "en": "We get ready for school by packing our bags.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E021:기본:get lost:1": {
+    "en": "Keep this map so you don't get lost.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E022:기본:get dressed:1": {
+    "en": "I get dressed before I leave my room.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E023:기본:give up:1": {
+    "en": "Don't give up when the puzzle gets hard.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E024:기본:give back:1": {
+    "en": "Please give back the book you borrowed.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E025:기본:give away:1": {
+    "en": "We give away toys we don't use.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E026:기본:give in:1": {
+    "en": "I gave in and let my sister choose.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E027:기본:put on:1": {
+    "en": "Put on your coat before going outside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E028:기본:put off:1": {
+    "en": "We put off our picnic until Sunday.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E029:기본:put away:1": {
+    "en": "Please put away your toys in the box.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E030:기본:put down:1": {
+    "en": "Put down that heavy box and rest.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E031:기본:put out:1": {
+    "en": "We put out the fire with water.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E032:기본:put up:1": {
+    "en": "We put up a tent in the garden.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E033:기본:take off:1": {
+    "en": "Take off your muddy shoes at the door.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E034:기본:take out:1": {
+    "en": "Please take out a pencil from your bag.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E035:기본:take away:1": {
+    "en": "The wind can take away your hat.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E036:기본:take back:1": {
+    "en": "You can take back the toy you lent me.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E037:기본:take care of:1": {
+    "en": "We take care of our dog every day.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E038:기본:take turns:1": {
+    "en": "We take turns riding the same bike.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E039:기본:take place:1": {
+    "en": "The school play will take place on Friday.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E040:기본:take part in:1": {
+    "en": "Many children take part in the school race.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E041:기본:take a look:1": {
+    "en": "Take a look at this tiny frog.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E042:기본:come in:1": {
+    "en": "Please come in and shut the door.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E043:기본:come out:1": {
+    "en": "The chicks come out of their eggs.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E044:기본:come back:1": {
+    "en": "Please come back home before dark.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E045:기본:come on:1": {
+    "en": "Come on, the bus is leaving!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E046:기본:come across:1": {
+    "en": "I came across an old photo while cleaning.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E047:기본:come up with:1": {
+    "en": "Can you come up with a name for it?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E048:기본:come along:1": {
+    "en": "You can come along on our walk.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E049:기본:come true:1": {
+    "en": "Her birthday wish finally came true.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E050:기본:go out:1": {
+    "en": "Let's go out to play in the garden.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E051:기본:go back:1": {
+    "en": "I must go back home for my keys.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E052:기본:go on:1": {
+    "en": "Please go on reading from the next page.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E053:기본:go away:1": {
+    "en": "We watched the ducks go away across the lake.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E054:기본:go ahead:1": {
+    "en": "You can go ahead while I tie my shoes.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E055:기본:go through:1": {
+    "en": "We all go through hard times at school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E056:기본:go over:1": {
+    "en": "Let's go over our answers before handing them in.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E057:기본:go to bed:1": {
+    "en": "You look tired, so you should go to bed early.",
+    "src": "tatoeba",
+    "ref": "3709608"
+  },
+  "E058:기본:go to sleep:1": {
+    "en": "Babies go to sleep when the room gets quiet.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E059:기본:turn on:1": {
+    "en": "Turn on the light so we can read.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E060:기본:turn off:1": {
+    "en": "Turn off the lamp before you leave.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E061:기본:turn up:1": {
+    "en": "Turn up the radio so everyone can hear.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E062:기본:turn down:1": {
+    "en": "Turn down the music so the baby can sleep.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E063:기본:turn around:1": {
+    "en": "Turn around and see who's behind you.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E064:기본:turn into:1": {
+    "en": "Caterpillars turn into butterflies with wings.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E065:기본:turn over:1": {
+    "en": "Turn over the card to see its picture.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E066:기본:pick up:1": {
+    "en": "Please pick up the pencil from the floor.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E067:기본:pick out:1": {
+    "en": "Pick out the biggest apple in the box.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E068:기본:find out:1": {
+    "en": "We can find out when the library opens.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E069:기본:figure out:1": {
+    "en": "I can't figure out why the clock stopped.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E070:기본:work out:1": {
+    "en": "Can you work out the answer to this sum?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E071:기본:try on:1": {
+    "en": "Try on these shoes before you buy them.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E072:기본:try out:1": {
+    "en": "Let's try out the new swing.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E073:기본:carry on:1": {
+    "en": "Carry on reading while I get some water.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E074:기본:carry out:1": {
+    "en": "We carry out each step in the plan.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E075:기본:run away:1": {
+    "en": "The rabbit ran away when it saw us.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E076:기본:run out of:1": {
+    "en": "We ran out of paint after two pictures.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E077:기본:run into:1": {
+    "en": "I ran into my teacher at the market.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E078:기본:run after:1": {
+    "en": "The puppy ran after the rolling ball.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E079:기본:break down:1": {
+    "en": "Our bus broke down and would not move.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E080:기본:break out:1": {
+    "en": "A big storm can break out very quickly.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E081:기본:break into:1": {
+    "en": "Someone tried to break into the locked house.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E082:기본:break up:1": {
+    "en": "The band broke up and stopped playing together.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E083:기본:wake up:1": {
+    "en": "She woke up to the sound of the alarm clock.",
+    "src": "wordnet",
+    "ref": "00018526-v"
+  },
+  "E084:기본:grow up:1": {
+    "en": "Children grow up and become adults.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E085:기본:clean up:1": {
+    "en": "Clean up the juice you spilled.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E086:기본:tidy up:1": {
+    "en": "Let's tidy up the books on the shelf.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E087:기본:dress up:1": {
+    "en": "We dress up in fancy clothes for parties.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E088:기본:hurry up:1": {
+    "en": "Hurry up or we'll miss the bus!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E089:기본:slow down:1": {
+    "en": "Slow down as you ride around that corner.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E090:기본:calm down:1": {
+    "en": "Take a deep breath and calm down.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E091:기본:sit down:1": {
+    "en": "Please sit down on this chair.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E092:기본:stand up:1": {
+    "en": "Please stand up so I can see you.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E093:기본:lie down:1": {
+    "en": "Lie down on the bed and rest.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E094:기본:fall down:1": {
+    "en": "Be careful not to fall down the stairs.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E095:기본:fall asleep:1": {
+    "en": "I fall asleep when the room goes quiet.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E096:기본:fall apart:1": {
+    "en": "The old box fell apart into little pieces.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E097:기본:fall behind:1": {
+    "en": "Walk faster so you don't fall behind us.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E098:기본:hang on:1": {
+    "en": "Hang on while I tie my shoes.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E099:기본:hold on:1": {
+    "en": "Hold on while I get my bag.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E100:기본:hold up:1": {
+    "en": "Hold up your picture so we can see it.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E101:기본:hold back:1": {
+    "en": "She tried to hold back her tears.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E102:기본:keep on:1": {
+    "en": "Keep on trying until the kite flies.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E103:기본:keep up:1": {
+    "en": "I ran to keep up with my friends.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E104:기본:keep away:1": {
+    "en": "Keep away from the edge of the river.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E105:기본:keep out:1": {
+    "en": "Keep out of the room with wet paint.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E106:기본:bring back:1": {
+    "en": "Please bring back the book you borrowed.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E107:기본:bring up:1": {
+    "en": "They bring up their children with love.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E108:기본:set off:1": {
+    "en": "We set off for school just after breakfast.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E109:기본:set up:1": {
+    "en": "We set up the tent before it got dark.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E110:기본:set out:1": {
+    "en": "We set out for the beach before breakfast.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E111:기본:show up:1": {
+    "en": "My friends show up at my door after school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E112:기본:show off:1": {
+    "en": "He tried to show off his new bike.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E113:기본:make up:1": {
+    "en": "Let's make up a story about a bird.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E114:기본:make sure:1": {
+    "en": "Make sure the door is shut before leaving.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E115:기본:make sense:1": {
+    "en": "These steps make sense when you read them slowly.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E116:기본:pay attention:1": {
+    "en": "Pay attention when the teacher explains the game.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E117:기본:be afraid of:1": {
+    "en": "You need not be afraid of that little dog.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E118:기본:be proud of:1": {
+    "en": "You should be proud of the picture you painted.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E119:기본:be interested in:1": {
+    "en": "I am interested in how plants grow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E120:기본:be good at:1": {
+    "en": "She is good at drawing faces.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E121:기본:be supposed to:1": {
+    "en": "We are supposed to meet here at noon.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E122:기본:belong to:1": {
+    "en": "These shoes belong to my sister.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E123:기본:depend on:1": {
+    "en": "Our picnic plans depend on the weather.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E124:기본:care about:1": {
+    "en": "I care about keeping our park clean.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E125:기본:agree with:1": {
+    "en": "I agree with your idea to share.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E126:기본:deal with:1": {
+    "en": "We can deal with the mess after lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E127:기본:wait for:1": {
+    "en": "We wait for the bus at the stop.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E128:기본:listen to:1": {
+    "en": "Please listen to the teacher's words.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E129:기본:ask for:1": {
+    "en": "You can ask for help with the puzzle.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E130:기본:search for:1": {
+    "en": "We search for shells along the beach.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E131:기본:think about:1": {
+    "en": "I think about my dog when I'm away.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E132:기본:think of:1": {
+    "en": "Can you think of a name for our cat?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E133:기본:learn about:1": {
+    "en": "We learn about plants in science class.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E134:기본:a lot of:1": {
+    "en": "There are a lot of stars in the sky.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E135:기본:lots of:1": {
+    "en": "Lots of children came to the school fair.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E136:기본:a little:1": {
+    "en": "Put a little water in my cup.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E137:기본:a few:1": {
+    "en": "I picked a few shells from the beach.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E138:기본:a bit:1": {
+    "en": "That hat is a bit small for him.",
+    "src": "wiktionary",
+    "ref": "a bit@508004"
+  },
+  "E139:기본:a couple of:1": {
+    "en": "I bought a couple of apples for lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E140:기본:a pair of:1": {
+    "en": "I bought a pair of socks for my feet.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E141:기본:a piece of:1": {
+    "en": "She cut a piece of cake for me.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E142:기본:a kind of:1": {
+    "en": "A robin is a kind of bird.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E143:기본:all kinds of:1": {
+    "en": "The market sells all kinds of fruit.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E144:기본:as well:1": {
+    "en": "I like apples, and pears as well.",
+    "src": "wiktionary",
+    "ref": "as well@472327"
+  },
+  "E145:기본:as well as:1": {
+    "en": "We sell books as well as toys.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E146:기본:as soon as:1": {
+    "en": "Call me as soon as you get home.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E147:기본:as long as:1": {
+    "en": "You can play as long as you stay here.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E148:기본:as if:1": {
+    "en": "He walks as if he owns the place.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E149:기본:even if:1": {
+    "en": "We'll play outside even if it rains.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E150:기본:even though:1": {
+    "en": "She walked home even though it was raining.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E151:기본:so that:1": {
+    "en": "Speak slowly so that we can understand.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E152:기본:in order to:1": {
+    "en": "We left early in order to catch the bus.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E153:기본:such as:1": {
+    "en": "I like fruit such as apples and pears.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E154:기본:instead of:1": {
+    "en": "I walked instead of taking the bus.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E155:기본:because of:1": {
+    "en": "We stayed inside because of the rain.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E156:기본:due to:1": {
+    "en": "School closed early due to heavy snow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E157:기본:according to:1": {
+    "en": "According to the map, the park is close.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E158:기본:thanks to:1": {
+    "en": "Thanks to your help, we finished on time.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E159:기본:except for:1": {
+    "en": "Everyone came except for my little brother.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E160:기본:rather than:1": {
+    "en": "I walked home rather than taking the bus.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E161:기본:no matter:1": {
+    "en": "No matter how hard it gets, keep trying.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E162:기본:at first:1": {
+    "en": "At first, I couldn't ride without help.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E163:기본:at last:1": {
+    "en": "At last, the long wait was over.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E164:기본:at once:1": {
+    "en": "Come inside at once when you hear thunder.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E165:기본:at least:1": {
+    "en": "This will take at least an hour.",
+    "src": "wiktionary",
+    "ref": "at least@548482"
+  },
+  "E166:기본:at most:1": {
+    "en": "We can fit at most four people here.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E167:기본:at all:1": {
+    "en": "I can't see anything at all without my glasses.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E168:기본:at times:1": {
+    "en": "At times, I still need help with the knot.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E169:기본:at the same time:1": {
+    "en": "We both reached the door at the same time.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E170:기본:in the end:1": {
+    "en": "In the end, we found our way home.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E171:기본:in fact:1": {
+    "en": "She looks away but is in fact listening.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E172:기본:in case:1": {
+    "en": "Take an umbrella in case it rains.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E173:기본:in time:1": {
+    "en": "We got there in time to catch the bus.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E174:기본:on time:1": {
+    "en": "The train left on time at nine.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E175:기본:in front of:1": {
+    "en": "The puppy sits in front of the door.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E176:기본:next to:1": {
+    "en": "Put your shoes next to mine.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E177:기본:far from:1": {
+    "en": "Our house is far from the sea.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E178:기본:out of:1": {
+    "en": "The mouse ran out of the box.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E179:기본:up to:1": {
+    "en": "This bus can carry up to twenty people.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E180:기본:along with:1": {
+    "en": "Bring your brother along with you to the park.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E181:기본:all of a sudden:1": {
+    "en": "All of a sudden, it began to rain.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E182:기본:once upon a time:1": {
+    "en": "Once upon a time, there lived a king.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E183:기본:from now on:1": {
+    "en": "From now on, please leave your muddy shoes outside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E184:기본:from time to time:1": {
+    "en": "From time to time, we visit our old school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E185:기본:so far:1": {
+    "en": "So far, I've read three books this week.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E186:기본:right away:1": {
+    "en": "Put ice on that bump right away.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E187:기본:by the way:1": {
+    "en": "By the way, did you find your keys?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E188:기본:after all:1": {
+    "en": "We went inside after all, because it rained.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E189:기본:of course:1": {
+    "en": "Of course you can use my pencil.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E190:기본:for example:1": {
+    "en": "Some birds, for example ducks, can swim.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E191:기본:for instance:1": {
+    "en": "Some fruit, for instance apples, grows on trees.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E192:기본:in addition:1": {
+    "en": "In addition to drawing, she likes to sing.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E193:기본:on the other hand:1": {
+    "en": "The sun warms, and shade, on the other hand, cools.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E194:기본:in other words:1": {
+    "en": "In other words, we need to start again.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E195:기본:first of all:1": {
+    "en": "First of all, wash your hands before cooking.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E196:기본:step by step:1": {
+    "en": "Follow the pictures step by step.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E197:기본:one by one:1": {
+    "en": "The children went through the door one by one.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E198:기본:again and again:1": {
+    "en": "She played the same song again and again.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E199:기본:more and more:1": {
+    "en": "More and more children came as the game began.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E200:기본:sooner or later:1": {
+    "en": "Sooner or later, those baby birds will fly.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E201:기본:little by little:1": {
+    "en": "Little by little, the room grew warmer.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E202:기본:on purpose:1": {
+    "en": "She hid the toy on purpose for our game.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E203:기본:by accident:1": {
+    "en": "I spilled my milk by accident.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E204:기본:by mistake:1": {
+    "en": "I wore my brother's shoes by mistake.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E205:기본:for a while:1": {
+    "en": "Let's sit here for a while and rest.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E206:기본:all the time:1": {
+    "en": "The baby wants to play all the time.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E207:기본:most of the time:1": {
+    "en": "Most of the time, we walk to school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E208:기본:once in a while:1": {
+    "en": "Once in a while, we eat breakfast outside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E209:기본:over and over:1": {
+    "en": "I watched the same funny part over and over.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E210:기본:upside down:1": {
+    "en": "That picture is hanging upside down.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E211:기본:inside out:1": {
+    "en": "Your shirt is inside out, showing its seams.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E212:기본:back and forth:1": {
+    "en": "The swing moves back and forth.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E213:기본:side by side:1": {
+    "en": "We sat side by side on the bench.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E214:기본:face to face:1": {
+    "en": "They sat face to face across the table.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E215:기본:out of breath:1": {
+    "en": "I was out of breath after running uphill.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E216:기본:out of sight:1": {
+    "en": "The boat went out of sight behind the hill.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E217:기본:out of control:1": {
+    "en": "Our boat was out of control in the wind.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E218:기본:in trouble:1": {
+    "en": "We were in trouble when our boat stopped.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E219:기본:in danger:1": {
+    "en": "The little plant is in danger without water.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E220:기본:in a hurry:1": {
+    "en": "In a hurry, I forgot my lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E221:기본:in a daze:1": {
+    "en": "He wandered around in a daze after waking up.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E222:기본:in tears:1": {
+    "en": "She came home in tears after losing her toy.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E223:기본:for sure:1": {
+    "en": "I know for sure that I locked the door.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E224:기본:no longer:1": {
+    "en": "We no longer walk there after school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E225:기본:not yet:1": {
+    "en": "The bus is not yet here.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E226:기본:not only ... but also ...:1": {
+    "en": "She plays not only piano but also drums.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E227:기본:neither ... nor ...:1": {
+    "en": "Neither the blue hat nor the red one fits.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E228:기본:either ... or ...:1": {
+    "en": "We can walk either home or to school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E229:기본:both ... and ...:1": {
+    "en": "Both the dog and the cat fell asleep.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E230:기본:the rest of:1": {
+    "en": "Put the rest of the apples in the bag.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E231:기본:each other:1": {
+    "en": "We helped each other carry the heavy box.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E232:기본:one another:1": {
+    "en": "The two friends smiled at one another.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E233:기본:any more:1": {
+    "en": "This coat doesn't fit me any more.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E234:기본:how come:1": {
+    "en": "How come your shoes are wet?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E235:기본:what if:1": {
+    "en": "What if we miss the last bus?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E236:기본:what about:1": {
+    "en": "What about making soup for lunch?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E237:기본:how about:1": {
+    "en": "How about a walk after lunch?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E238:기본:used to:1": {
+    "en": "I used to swim here when I was little.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E239:기본:have to:1": {
+    "en": "I have to finish my homework before playing.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E240:기본:ought to:1": {
+    "en": "You ought to wash your hands before lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E241:기본:would rather:1": {
+    "en": "I would rather see a film than stay home.",
+    "src": "wiktionary",
+    "ref": "would rather@513613"
+  },
+  "E242:기본:had better:1": {
+    "en": "We had better leave before the rain starts.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E243:기본:be able to:1": {
+    "en": "She is able to read that book alone.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E244:기본:be about to:1": {
+    "en": "The bus is about to leave, so hurry!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0062:기본:after:1": {
+    "en": "We played outside after eating lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0184:기본:arrive:1": {
+    "en": "We arrive at school at eight.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/arrive"
+  },
+  "W0277:기본:bark:1": {
+    "en": "I heard the dog bark at the door.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0287:기본:bat:1": {
+    "en": "A bat sleeps upside down in a cave.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0301:기본:bear:1": {
+    "en": "A bear caught a fish in the river.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0317:기본:before:1": {
+    "en": "We washed our hands before eating lunch.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0337:기본:between:1": {
+    "en": "The ball is between the two chairs.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0388:기본:book:1": {
+    "en": "Open your book to page nine.",
+    "src": "tatoeba",
+    "ref": "18406"
+  },
+  "W0426:기본:break:1": {
+    "en": "A glass can break when it hits the floor.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0440:기본:bring:1": {
+    "en": "Can you bring me a towel?",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/bring"
+  },
+  "W0488:기본:butterfly:1": {
+    "en": "A butterfly landed on the yellow flower.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0516:기본:can:1": {
+    "en": "I can swim across the pool.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0647:기본:choose:1": {
+    "en": "You can choose one toy.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/choose"
+  },
+  "W0673:기본:classmate:1": {
+    "en": "I share a desk with my classmate at school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0695:기본:close:1": {
+    "en": "Please close the door.",
+    "src": "xlsx",
+    "ref": "Catchup_Vocabulary_DB_20261111.xlsx / 학습 카드 / 201"
+  },
+  "W0723:기본:cold:1": {
+    "en": "My wet hands felt cold in the snow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1334:기본:fall:1": {
+    "en": "Leaves fall from trees on windy days.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1427:기본:floor:1": {
+    "en": "My muddy shoes left marks on the floor.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1500:기본:frog:1": {
+    "en": "A frog caught a fly with its tongue.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1689:기본:hard:1": {
+    "en": "We work hard to finish before noon.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1996:기본:kind:1": {
+    "en": "Our kind neighbor helped me find my dog.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2053:기본:lead:1": {
+    "en": "The teacher will lead us to our seats.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2062:기본:leave:1": {
+    "en": "Our bus will leave without us soon.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2079:기본:letter:1": {
+    "en": "I sent a letter to my friend.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2093:기본:light:1": {
+    "en": "I light a candle when the room is dark.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2110:기본:listen:1": {
+    "en": "We listen to the birds singing outside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2115:기본:live:1": {
+    "en": "We live here in this little house.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2136:기본:look:1": {
+    "en": "Look at the moon above the tree.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2220:기본:match:1": {
+    "en": "Can you match the two socks?",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/match"
+  },
+  "W2549:기본:over:1": {
+    "en": "The dog jumped over the low fence.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2595:기본:park:1": {
+    "en": "We played on the swings in the park.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2720:기본:plant:1": {
+    "en": "I water my plant so it will grow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2747:기본:point:1": {
+    "en": "Point to the word on the page.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2816:기본:present:1": {
+    "en": "I got a present on my birthday.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2910:기본:quiet:1": {
+    "en": "The room was quiet enough to hear rain.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2963:기본:read:1": {
+    "en": "I read a letter from my friend.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/read"
+  },
+  "W3090:기본:ride:1": {
+    "en": "I ride my bike to school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W3092:기본:right:1": {
+    "en": "You got the right answer to the sum.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W3759:기본:tell:1": {
+    "en": "Can you tell me your name?",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/tell"
+  },
+  "W3899:기본:train:1": {
+    "en": "We took the train to town.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/train"
+  },
+  "W3982:기본:under:1": {
+    "en": "The cat sleeps under the kitchen table.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W4122:기본:water:1": {
+    "en": "We drink water after a long run.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W4132:기본:wear:1": {
+    "en": "I wear a coat in winter.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/wear"
+  },
+  "W4149:기본:well:1": {
+    "en": "She can sing that song very well.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W4197:기본:wind:1": {
+    "en": "The wind shook the leaves.",
+    "src": "xlsx",
+    "ref": "Catchup_Vocabulary_DB_20261111.xlsx / 학습 카드 / 1088"
+  },
+  "W4230:기본:work:1": {
+    "en": "They work at the post office.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/work"
+  },
+  "E245:기본:ice cream:1": {
+    "en": "My ice cream melted in the sun.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E246:기본:living room:1": {
+    "en": "We sat on the couch in the living room.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E247:기본:dining room:1": {
+    "en": "We eat dinner together in the dining room.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E248:기본:air conditioner:1": {
+    "en": "Turn on the air conditioner to cool the room.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E249:기본:washing machine:1": {
+    "en": "I put my socks in the washing machine.",
+    "src": "wiktionary",
+    "ref": "washing machine@548048"
+  },
+  "E250:기본:vacuum cleaner:1": {
+    "en": "The vacuum cleaner picked up dust from the floor.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E251:기본:hair dryer:1": {
+    "en": "She used a hair dryer on her wet hair.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E252:기본:traffic light:1": {
+    "en": "We stop when the traffic light turns red.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E253:기본:bus stop:1": {
+    "en": "We waited at the bus stop beside the road.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E254:기본:train station:1": {
+    "en": "We bought train tickets at the train station.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E255:기본:police station:1": {
+    "en": "We took the lost bag to the police station.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E256:기본:fire station:1": {
+    "en": "Fire trucks wait at the fire station.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E257:기본:post office:1": {
+    "en": "You can buy stamps at any post office.",
+    "src": "tatoeba",
+    "ref": "272462"
+  },
+  "E258:기본:swimming pool:1": {
+    "en": "We jumped into the water at the swimming pool.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E259:기본:board game:1": {
+    "en": "We roll dice and move pieces in this board game.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E260:기본:video game:1": {
+    "en": "I use a controller to play my video game.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E261:기본:computer game:1": {
+    "en": "My computer game uses the mouse and keyboard.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E262:기본:card game:1": {
+    "en": "We turn over cards in our card game.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E263:기본:jigsaw puzzle:1": {
+    "en": "I put the last piece into the jigsaw puzzle.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E264:기본:tennis racket:1": {
+    "en": "She hit the ball with her tennis racket.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E265:기본:baseball cap:1": {
+    "en": "My baseball cap keeps sun out of my eyes.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E266:기본:polar bear:1": {
+    "en": "A polar bear walks across the snow and ice.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E267:기본:guinea pig:1": {
+    "en": "My guinea pig is small and likes to eat leaves.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E268:기본:sea lion:1": {
+    "en": "A sea lion barked and slid into the water.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E269:기본:sea turtle:1": {
+    "en": "A sea turtle laid eggs on the beach.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E270:기본:sea urchin:1": {
+    "en": "A sea urchin has sharp points all over it.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E271:기본:hermit crab:1": {
+    "en": "A hermit crab moved into a bigger shell.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E272:기본:praying mantis:1": {
+    "en": "The praying mantis held its front legs together.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E273:기본:life cycle:1": {
+    "en": "A frog's life cycle starts with eggs in water.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E274:기본:food chain:1": {
+    "en": "One food chain goes from leaves to bugs to birds.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E275:기본:food web:1": {
+    "en": "A food web shows how food chains join up.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E276:기본:body part:1": {
+    "en": "An ear is the body part you hear with.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E277:기본:living thing:1": {
+    "en": "A seed is a living thing that can grow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E278:기본:natural resource:1": {
+    "en": "Fresh water is a natural resource we all need.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E279:기본:water cycle:1": {
+    "en": "In the water cycle, rain becomes clouds again.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E280:기본:solar system:1": {
+    "en": "Our solar system has a sun and eight planets.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E281:기본:space station:1": {
+    "en": "People live and work in a space station.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E282:기본:carbon dioxide:1": {
+    "en": "Plants use carbon dioxide from the air to grow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E283:기본:global warming:1": {
+    "en": "Global warming makes the whole world warmer.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E284:기본:climate change:1": {
+    "en": "With climate change, some places get less snow.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E285:기본:renewable energy:1": {
+    "en": "Sunlight gives us renewable energy again every day.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E286:기본:fossil fuel:1": {
+    "en": "Coal is a fossil fuel made from old plants.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E287:기본:main idea:1": {
+    "en": "The main idea is what the story is about.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E288:기본:supporting detail:1": {
+    "en": "A supporting detail gives an example of the idea.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E289:기본:cause and effect:1": {
+    "en": "In cause and effect, rain makes the ground wet.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E290:기본:point of view:1": {
+    "en": "The dog tells the story from its point of view.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E291:기본:first person:1": {
+    "en": "I tell my own story in first person.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E292:기본:third person:1": {
+    "en": "In third person, we write she ran, not I.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E293:기본:table of contents:1": {
+    "en": "The table of contents shows where each chapter starts.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E294:기본:question mark:1": {
+    "en": "Put a question mark after a question.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E295:기본:exclamation mark:1": {
+    "en": "An exclamation mark shows how excited she feels.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E296:기본:quotation mark:1": {
+    "en": "A quotation mark shows where someone's words begin.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E297:기본:capital letter:1": {
+    "en": "Start your name with a capital letter.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E298:기본:small letter:1": {
+    "en": "Write a small letter a after the big A.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E299:기본:proper noun:1": {
+    "en": "A proper noun names a particular person or place.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E300:기본:plural noun:1": {
+    "en": "Cats is a plural noun for many cats.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E301:기본:past tense:1": {
+    "en": "We use past tense for things that already happened.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E302:기본:present tense:1": {
+    "en": "I walk is an example of present tense.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E303:기본:future tense:1": {
+    "en": "I will walk is written in future tense.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E304:기본:noun phrase:1": {
+    "en": "The little red boat is a noun phrase.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E305:기본:topic sentence:1": {
+    "en": "The topic sentence tells what the whole paragraph covers.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E306:기본:complete sentence:1": {
+    "en": "A complete sentence can tell who did what.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E307:기본:fairy tale:1": {
+    "en": "In the fairy tale, a frog becomes a prince.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E308:기본:folk tale:1": {
+    "en": "Families told this folk tale for many years.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E309:기본:short story:1": {
+    "en": "This short story is only two pages long.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E310:기본:picture book:1": {
+    "en": "This picture book tells its story with big pictures.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E311:기본:chapter book:1": {
+    "en": "Our chapter book has ten short chapters.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E312:기본:graphic novel:1": {
+    "en": "This graphic novel tells a long story in comics.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E313:기본:nonfiction book:1": {
+    "en": "This nonfiction book explains how rain forms.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E314:기본:book report:1": {
+    "en": "I wrote what happened in my book report.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E315:기본:reading log:1": {
+    "en": "My reading log lists the books I finished.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E316:기본:sight word:1": {
+    "en": "A sight word is one you read at once.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E317:기본:word family:1": {
+    "en": "Cat, bat, and hat are in one word family.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E318:기본:word bank:1": {
+    "en": "Use a word from the word bank above.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E319:기본:word search:1": {
+    "en": "I found all the animal names in the word search.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E320:기본:fill in the blank:1": {
+    "en": "Fill in the blank with the missing word.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E321:기본:multiple choice:1": {
+    "en": "Pick one of the answers on the multiple choice test.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E322:기본:true or false:1": {
+    "en": "Mark each answer true or false.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E323:기본:matching game:1": {
+    "en": "In the matching game, we find two alike cards.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E324:기본:show and tell:1": {
+    "en": "I brought my shell for show and tell.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E325:기본:field trip:1": {
+    "en": "We went to the museum on a field trip.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E326:기본:school bus:1": {
+    "en": "The school bus takes us to class each morning.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E327:기본:lunch box:1": {
+    "en": "I packed a sandwich in my lunch box.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E328:기본:pencil case:1": {
+    "en": "My ruler and pencils fit in my pencil case.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E329:기본:school supplies:1": {
+    "en": "We bought school supplies like pens and paper.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E330:기본:report card:1": {
+    "en": "My report card shows how well I did in school.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E331:기본:parent-teacher conference:1": {
+    "en": "We talked about my work at the parent-teacher conference.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E332:기본:first aid:1": {
+    "en": "She used first aid to clean the small cut.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E333:기본:emergency exit:1": {
+    "en": "In a fire, leave by the emergency exit.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E334:기본:safety rule:1": {
+    "en": "Look both ways when crossing, our main safety rule.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E335:기본:treasure hunt:1": {
+    "en": "We followed a map in our treasure hunt.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E336:기본:hide and seek:1": {
+    "en": "We play hide and seek, hiding behind trees.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E337:기본:rock paper scissors:1": {
+    "en": "We played rock paper scissors to pick who starts.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E338:기본:tug of war:1": {
+    "en": "Both teams pulled the same rope in tug of war.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E339:기본:roller coaster:1": {
+    "en": "The roller coaster goes up and down very fast.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E340:기본:Ferris wheel:1": {
+    "en": "The Ferris wheel took our seat high above town.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E341:기본:hot air balloon:1": {
+    "en": "Hot air makes a hot air balloon rise.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E342:기본:fire engine:1": {
+    "en": "The fire engine carried water to the fire.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E343:기본:ice rink:1": {
+    "en": "We put on skates at the ice rink.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E344:기본:bowling alley:1": {
+    "en": "We rolled balls at pins in the bowling alley.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E345:기본:shopping mall:1": {
+    "en": "Many shops share one roof at the shopping mall.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E346:기본:department store:1": {
+    "en": "A department store sells clothes, toys, and much more.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E347:기본:toy store:1": {
+    "en": "I found my toy train at the toy store.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E348:기본:pet shop:1": {
+    "en": "The pet shop sells food for our fish.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E349:기본:grocery store:1": {
+    "en": "We buy milk and bread at the grocery store.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E350:기본:coffee shop:1": {
+    "en": "Dad ordered a cup of coffee at the coffee shop.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E351:기본:fast food:1": {
+    "en": "We got our fast food burgers in two minutes.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E352:기본:takeout food:1": {
+    "en": "We took our takeout food home in boxes.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E353:기본:sugar cube:1": {
+    "en": "I put a sugar cube in my hot drink.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E354:기본:sweet potato:1": {
+    "en": "My sweet potato is soft and sweet inside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E355:기본:bell pepper:1": {
+    "en": "I pulled seeds from a red bell pepper.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E356:기본:green bean:1": {
+    "en": "I picked a long green bean from the plant.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E357:기본:peanut butter:1": {
+    "en": "I put peanut butter between two pieces of bread.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E358:기본:cotton candy:1": {
+    "en": "Cotton candy is like a sweet cloud on a stick.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E359:기본:hot dog:1": {
+    "en": "I put a hot dog sausage in my bun.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E360:기본:French fries:1": {
+    "en": "The French fries are long thin pieces of potato.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E361:기본:mashed potatoes:1": {
+    "en": "I made mashed potatoes by pressing the cooked pieces.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E362:기본:scrambled eggs:1": {
+    "en": "I mixed the scrambled eggs as they cooked.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E363:기본:boiled egg:1": {
+    "en": "I peeled the shell off my boiled egg.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E364:기본:fried rice:1": {
+    "en": "We cooked fried rice with eggs in the pan.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E365:기본:orange juice:1": {
+    "en": "We made orange juice from fresh fruit.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E366:기본:apple pie:1": {
+    "en": "The warm apple pie had slices of apple inside.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E367:기본:birthday cake:1": {
+    "en": "We put candles on my birthday cake.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E368:기본:best friend:1": {
+    "en": "I tell my best friend all my secrets.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E369:기본:good luck:1": {
+    "en": "Good luck with your race this afternoon!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E370:기본:have fun:1": {
+    "en": "Have fun at the game with your friends!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E371:기본:well done:1": {
+    "en": "Well done, you found every missing piece!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E372:기본:never mind:1": {
+    "en": "Never mind the broken cup, we have another.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E373:기본:excuse me:1": {
+    "en": "Excuse me, may I get past you?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E374:기본:thank you:1": {
+    "en": "Thank you for helping me find my bag.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E375:기본:you're welcome:1": {
+    "en": "You're welcome, I'm glad I could help.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E376:기본:see you:1": {
+    "en": "See you at school tomorrow morning!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E377:기본:don't worry:1": {
+    "en": "Don't worry, your pet is safe with me.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E378:기본:be careful:1": {
+    "en": "Be careful as you walk on the wet floor.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E379:기본:watch out:1": {
+    "en": "Watch out, the ball is coming toward you!",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E380:기본:help yourself:1": {
+    "en": "Help yourself to some cake on the table.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E381:기본:take your time:1": {
+    "en": "Take your time, the bus won't leave yet.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E382:기본:it's your turn:1": {
+    "en": "It's your turn to roll the dice.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E385:기본:martial arts:1": {
+    "en": "We practice kicks and blocks in martial arts.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E386:기본:o'clock:1": {
+    "en": "School starts at eight o'clock every morning.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0272:기본:bank:1": {
+    "en": "I put my money in the bank.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W0398:기본:borrow:1": {
+    "en": "Can I borrow your pencil until lunch?",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W1011:기본:desert:1": {
+    "en": "Camels walk across sand in the desert.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W2072:기본:lend:1": {
+    "en": "Can you lend me your bike?",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/lend"
+  },
+  "W2981:기본:record:1": {
+    "en": "I keep a record of the books I read.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W3125:기본:rose:1": {
+    "en": "A red rose grew in front of our house.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "W3527:기본:spring:1": {
+    "en": "We filled a bottle at the spring.",
+    "src": "c022",
+    "ref": "cards/js/study_prompts.js#SENTENCES/spring"
+  },
+  "W3753:기본:tear:1": {
+    "en": "A tear rolled down her cheek.",
+    "src": "xlsx",
+    "ref": "Catchup_Vocabulary_DB_20261111.xlsx / 학습 카드 / 2052"
+  },
+  "E383:기본:give someone the creeps:1": {
+    "en": "Spiders give me the creeps and make me shake.",
+    "src": "new",
+    "ref": "C-025 original"
+  },
+  "E384:기본:pitch-black:1": {
+    "en": "The room was pitch-black when the lights went out.",
+    "src": "new",
+    "ref": "C-025 original"
+  }
+}
