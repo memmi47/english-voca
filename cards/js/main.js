@@ -389,7 +389,7 @@ function today(id, msg = '', wid = null) {
   const hint = msg || (v.bat.full ? (v.bat.byDebt ? '미뤄 둔 복습이 쌓여 박쥐 떼가 몰려왔어요! 박쥐 시험을 치러야 해요' : '박쥐 떼가 몰려왔어요! 박쥐 시험을 치러야 해요') : stormHint || story || (v.continent.finale.status === 'open' ? `${v.continent.name}의 세계 성과 마을 조건을 채웠어요. 세계 지도에서 큰 성에 도전해요!` : v.monster.present ? `복습 ${v.monster.count}장이 쌓였어요. 몬스터를 물리치면 별이 2배!` : '가고 싶은 길을 골라요'));
   const dock = (id, inner, label, status, extra = '') => `<button class="dockbtn ${status} ${extra}" data-act="node" data-id="${id}" aria-label="${esc(label)}">${inner}<span class="lbl">${esc(label)}</span></button>`;
   $('#app').innerHTML = `<div class="page map"><button class="back" data-act="${id === DEV ? 'dev' : 'home'}" aria-label="${id === DEV ? '개발자 놀이터로' : '처음으로'}">‹</button>
-  <div class="maphud"><b class="who">${esc(name(id))}</b><span class="chip stars-chip" title="쓸 수 있는 별 (지금까지 모은 별 ${v.stars.toLocaleString('ko-KR')})" aria-label="쓸 수 있는 별 ${walletStars(st)}개">${spr('star', 24)} ${walletStars(st).toLocaleString('ko-KR')}</span><button class="chip gift-chip wardrobe-btn" data-act="wardrobe" aria-label="꾸미기: 모자·가방·옷 바꾸기">${courier('idle', 30, id, st)}<b>꾸미기</b><small>${spr('c011-gift-closed', 18)} ${esc(nextGift(v.stars))}</small></button><button class="chip" title="열쇠" data-act="key-help">${spr('key', 24)} ${v.keys}</button>
+  <div class="maphud"><b class="who">${esc(name(id))}</b><span class="chip stars-chip" title="쓸 수 있는 별 (지금까지 모은 별 ${v.stars.toLocaleString('ko-KR')})" aria-label="쓸 수 있는 별 ${walletStars(st)}개">${spr('star', 24)} ${walletStars(st)}</span><button class="chip gift-chip wardrobe-btn" data-act="wardrobe" aria-label="꾸미기: 모자·가방·옷 바꾸기">${courier('idle', 30, id, st)}<b>꾸미기</b><small>${spr('c011-gift-closed', 18)} ${esc(nextGift(v.stars))}</small></button><button class="chip" title="열쇠" data-act="key-help">${spr('key', 24)} ${v.keys}</button>
     <button class="tgl" data-act="atlas">세계 지도</button>
     <button class="tgl ${G.sound.musicOn ? 'on' : ''}" data-act="music" aria-pressed="${G.sound.musicOn}" aria-label="음악" title="음악">♪</button><button class="tgl ${G.sound.sfx ? 'on' : ''}" data-act="sfx" aria-pressed="${G.sound.sfx}" aria-label="효과음" title="효과음">${spr('sound', 24)}</button></div>
   <div class="wtitle" id="wtitle"><b>${esc(v.continent.name)} · ${esc(w.name)}</b><span>${v.unitsDone}/${v.units}칸${v.crown ? ' · 왕관' : v.castle.status === 'cleared' ? ' · 열쇠' : ''}</span></div>
@@ -629,7 +629,7 @@ function deviceSeen() {
   return deviceMemory[G.pid] || (deviceMemory[G.pid] = { doors:{}, gifts:{}, newGifts:{}, viewedGifts:{} });
 }
 function writeDevice() { try { localStorage.setItem('cards.v0.seen', JSON.stringify(deviceMemory)); } catch {} }
-function nextGift(stars) { const g = GIFTS.find((x) => stars < x.stars); return g ? `별 ${g.stars-stars}개 더 모으면 선물` : '선물을 모두 열었어요'; }
+function nextGift(stars) { const g = GIFTS.find((x) => stars < x.stars); return g ? `다음 선물까지 ★ ${g.stars-stars}` : '선물을 모두 열었어요'; }
 // Rides are off the wardrobe for now (user 2026-11-20: decide later, made properly). Their art, unlock rule and any saved
 // choice stay; with this true they come back as before.
 const RIDES_ON = false;
