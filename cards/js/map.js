@@ -12,7 +12,9 @@ export const BAT = { cap: 40, min: 20, max: 80, test: 25, up: 0.9, down: 0.7, st
 //   batOverdue: the bat also comes when overdue reviews reach this many times the gauge capacity (0 = off)
 //   batDebtFixed: measure that against the starting capacity (BAT.cap), not the capacity the last test left
 //   batGrace: a review counts as overdue only after this many days past its date (0 = from the next day)
-export const RULES = { tileDue: 8, tileDueMax: 20, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0 };
+//   batRest: never two bats in a row (batRested). Off until the user chooses (2026-11-29): alone it lets the backlog grow for a
+//            child who skips the monster; with tileDueMax 40 the simulation keeps memory as before but village runs get longer.
+export const RULES = { tileDue: 8, tileDueMax: 20, tileDueShare: 0.5, monsterPerDay: 99, batOverdue: 1, batDebtFixed: false, batGrace: 0, batRest: false };
 // Tile triage (docs/LEARNING_VALUE_SPEC.md 2.3, 2.4; card T-003). on: false = every new word is asked one card at a time, as before.
 //   spotFrom: this many passed words get two spot checks (fewer: one)   sample: cards per bunch check   auditDays: when a bunch is checked
 //   splitDays: a bunch with a miss: the other words get their first check this many days later   auditsPerRun: bunches checked in one run
@@ -84,12 +86,20 @@ export function batPool(state, today, rng = null) {
   return { due, fresh: met.slice(0, BAT.test - due.length) };
 }
 // The gauge is full when enough new words were met without reviews, or when too many reviews were put off.
+// Never two bats in a row (user 2026-11-29: keeping the children moving matters more than clearing every review at once):
+// right after a finished bat test (its run is the latest, `bat.last`) the gauge waits for one other run. A big backlog is
+// then also worked off by the reviews mixed into tile runs, and the next bat comes after that run.
+export function batRested(state) {
+  const b = ensureMap(state).bat; if (!b.last) return false;
+  let latest = null; for (const r of state.runs || []) if (r && (latest === null || String(r.endedAt) > String(latest))) latest = r.endedAt;
+  return latest === b.last;
+}
 export function batState(state, today) {
   const m = ensureMap(state); const pool = batPool(state, today); const has = pool.due.length + pool.fresh.length > 0;
   const overdue = overdueCount(state, today); const limit = RULES.batOverdue > 0 ? Math.round(RULES.batOverdue * (RULES.batDebtFixed ? BAT.cap : m.bat.cap)) : 0;
-  const byDebt = limit > 0 && overdue >= limit;
+  const byDebt = limit > 0 && overdue >= limit; const rested = RULES.batRest && batRested(state);
   const shown = Math.min(m.bat.cap, Math.max(m.bat.fill, limit > 0 ? Math.floor(overdue / limit * m.bat.cap) : 0));
-  return { fill: shown, raw: m.bat.fill, cap: m.bat.cap, overdue, limit, byDebt, full: has && (m.bat.fill >= m.bat.cap || byDebt) };
+  return { fill: shown, raw: m.bat.fill, cap: m.bat.cap, overdue, limit, byDebt, rested, full: has && !rested && (m.bat.fill >= m.bat.cap || byDebt) };
 }
 
 // Settle a finished run: stars, item drops, the gauge. rec = run.finish() record, run = the Run.

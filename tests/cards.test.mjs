@@ -463,11 +463,37 @@ test('G6: reviews put off also bring the bat: overdue cards as many as the capac
   s.words[WORDS[19].id] = { st: 'learn', due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 };            // a word still to learn counts too
   b = batState(s, d); assert.deepEqual([b.overdue, b.full, b.byDebt, b.fill, m.bat.fill], [20, true, true, 20, 0]);
   assert.equal(batState(s, addDays(D1, 1)).full, false);                                                           // due today is not overdue yet
+  assert.equal(view(s, d).bat.full, false);                                                                        // the post office of this world comes first (2026-11-29)
+  ensureMap(s).worlds[W1.id] = { castle: null, cleared: {}, stamps: {}, seen: D1, sorted: 1e9 };                    // letters sorted: now the bat blocks
   const v = view(s, d); assert.equal(status(v, 'A1'), 'blocked'); const node = nodeRun(IX, v, 'bat', s, WORDS, mulberry32(1));
   assert.ok(node.scope.bat.due.includes(WORDS[19].id)); const r = exam(s, node, d);
   assert.equal(r.out.bat.done, true); assert.equal(batState(s, d).full, false); assert.equal(s.words[WORDS[19].id].st, 'review');   // the test worked the debt off
   const off = { ...RULES }; RULES.batOverdue = 0; const s2 = newState('x'); WORDS.slice(0, 60).forEach((w) => { s2.words[w.id] = { st: 'review', step: 1, due: D1, lastDay: '2026-11-01', firstDay: '2026-11-01', lapses: 0 }; });
   assert.equal(batState(s2, d).full, false); Object.assign(RULES, off);                                            // the rule can be switched off
+});
+
+test('G6b: never two bats in a row (RULES.batRest): right after a finished bat test the gauge waits for one other run, however big the backlog (user 2026-11-29)', () => {
+  const was = RULES.batRest; RULES.batRest = true; try {
+  const s = newState('son'); const m = ensureMap(s); m.bat.cap = 20; const d = addDays(D1, 3);
+  WORDS.slice(0, 60).forEach((w) => { s.words[w.id] = { st: 'review', step: 1, due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 }; });
+  assert.equal(batState(s, d).full, true);
+  s.runs.push({ day: d, n: 1, tag: 'bat', reason: 'done', endedAt: '2026-11-20T10:00:00.000Z' }); m.bat.last = '2026-11-20T10:00:00.000Z';
+  assert.deepEqual([batState(s, d).full, batState(s, d).rested, batState(s, d).byDebt], [false, true, true]);   // the debt is still there, the bat waits
+  s.runs.push({ day: d, n: 2, tag: 'tile:A1', reason: 'done', endedAt: '2026-11-20T10:05:00.000Z' });
+  assert.deepEqual([batState(s, d).full, batState(s, d).rested], [true, false]);                                 // after one other run it may come again
+  const quit = newState('son'); WORDS.slice(0, 60).forEach((w) => { quit.words[w.id] = { st: 'review', step: 1, due: addDays(D1, 1), lastDay: D1, firstDay: D1, lapses: 0 }; });
+  ensureMap(quit).bat.cap = 20; quit.runs.push({ day: d, n: 1, tag: 'bat', reason: 'left', endedAt: '2026-11-20T10:00:00.000Z' });
+  assert.equal(batState(quit, d).full, true);                                                                    // a test left halfway does not count
+  } finally { RULES.batRest = was; }
+});
+
+test('G6c: a world whose post office still has letters to sort is not blocked by a full gauge; the bat comes once the letters are sorted (user 2026-11-29)', () => {
+  const s = newState('son'); const m = ensureMap(s); m.bat.fill = 99;
+  WORDS.slice(0, 3).forEach((w) => { s.words[w.id] = { st: 'review', step: 1, due: D1, lastDay: addDays(D1, -3), firstDay: addDays(D1, -3), lapses: 0 }; });
+  const before = view(s, D1); assert.equal(before.bat.full, false); assert.ok(before.sort.left > 0);
+  assert.equal(nodeRun(IX, before, 'bat', s, WORDS, mulberry32(1)), null);
+  m.worlds[W1.id] = { castle: null, cleared: {}, stamps: {}, seen: D1, sorted: 1e9 };
+  const after = view(s, D1); assert.equal(after.sort.left, 0); assert.equal(after.bat.full, true);
 });
 
 oldTest('G7: a tile run carries more reviews when more are waiting: half of the backlog, between 8 and 20', () => {
@@ -684,7 +710,7 @@ test('F6: everything finished and 3 words still to learn: the map offers "review
   const mon = newState('son'); WORDS.slice(0, 8).forEach((w) => { mon.words[w.id] = { st: 'review', step: 1, due: T, firstDay: '2026-11-01', lastDay: '2026-11-05', lapses: 0 }; });
   const mv = view(mon, T); assert.deepEqual([mv.monster.present, mv.review.present], [true, false]); assert.equal(nodeRun(IX, mv, 'review', mon, WORDS, mulberry32(1)), null);
   const few = newState('son'); WORDS.slice(0, 2).forEach((w) => { few.words[w.id] = { st: 'review', step: 1, due: T, firstDay: '2026-11-01', lastDay: '2026-11-05', lapses: 0 }; }); assert.deepEqual(view(few, T).review, { present: true, count: 2 });
-  ensureMap(few).bat.fill = 99; const fv = view(few, T); assert.equal(fv.bat.full, true); assert.equal(nodeRun(IX, fv, 'review', few, WORDS, mulberry32(1)), null);
+  ensureMap(few).bat.fill = 99; ensureMap(few).worlds[W1.id] = { castle: null, cleared: {}, stamps: {}, seen: T, sorted: 1e9 }; const fv = view(few, T); assert.equal(fv.bat.full, true); assert.equal(nodeRun(IX, fv, 'review', few, WORDS, mulberry32(1)), null);
 });
 
 test('F8: a continent castle marked pending-config (or with cards / passRate null) is "준비 중": it never starts and never opens the next continent; with values or without a finale it works', () => {

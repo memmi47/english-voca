@@ -148,7 +148,10 @@ export function currentWorld(ix, state) {
 
 // What the map of one world shows. Node status: cleared | open | locked | blocked (a full bat gauge comes first).
 export function worldView(ix, w, state, today) {
-  const m = ensureMap(state); const ws = wstate(state, w.id); const r = reach(w, state); const bat = batState(state, today); const due = dueCount(state, today); const wait = waitingCount(state, today);
+  const m = ensureMap(state); const ws = wstate(state, w.id); const r = reach(w, state); const due = dueCount(state, today); const wait = waitingCount(state, today);
+  // A world's post office comes before the bat (user 2026-11-29): known words are set aside first, so the gauge waits while
+  // letters of this world are still to be sorted.
+  const sorting = sortOn() && sortView(w, state).left > 0; const bat0 = batState(state, today); const bat = sorting ? { ...bat0, full: false } : bat0;
   const castleDone = !!ws.castle; const gate = (s) => (s === 'open' && bat.full ? 'blocked' : s); const exploration = worldGate(w, state, r);
   const nodes = w.map.nodes.map((n) => {
     if (n.kind === 'tile') { const cleared = tileDone(state, w.id, n.id, n.words); return { ...n, status: cleared ? 'cleared' : gate(r.open.has(n.id) ? 'open' : 'locked'), bonus: castleDone && !cleared, left: n.words.filter((id) => !state.words[id]).length }; }
