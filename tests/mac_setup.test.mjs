@@ -122,6 +122,27 @@ test('MAC3: an occupied destination or existing agent configuration stops before
   assert.notEqual(denied.status, 0); assert.deepEqual(tree(existing.root), saved);
 });
 
+test('MAC8: --existing-data re-registers a records folder in use without copying or changing anything in it (folders moved, 2026-11-29)', () => {
+  const f = fixture();
+  write(path.join(f.data, 'p.son.json'), 'record in use\n'); write(path.join(f.data, 'daily/p.son.2026-11-28.json'), 'daily\n');
+  const records = tree(f.data), source = tree(f.source), dry = call(f, 'install_mac.sh', ['--data', f.data, '--existing-data', '--backup-repo', f.backup, '--dry-run']);
+  assert.equal(dry.status, 0, dry.out); assert.match(dry.out, /그대로 사용/); assert.equal(calls(f).length, 0);
+  const r = call(f, 'install_mac.sh', ['--data', f.data, '--existing-data', '--backup-repo', f.backup]);
+  assert.equal(r.status, 0, r.out); assert.match(r.out, /\/api\/ping: OK/);
+  assert.deepEqual(tree(f.data), records); assert.deepEqual(tree(f.source), source);              // nothing copied in, nothing changed
+  const server = plist(plistPath(f, serverLabel)), backup = plist(plistPath(f, backupLabel));
+  assert.equal(server.ProgramArguments.at(-1), f.data); assert.equal(server.WorkingDirectory, f.game); assert.equal(backup.EnvironmentVariables.CARDS_BACKUP_REPO, f.backup);
+  const missing = fixture(), m = call(missing, 'install_mac.sh', ['--data', missing.data, '--existing-data']);
+  assert.notEqual(m.status, 0); assert.match(m.out, /이미 쓰던 기록 폴더가 없습니다/); assert(!fs.existsSync(missing.data));
+  const empty = fixture(); fs.mkdirSync(empty.data, { recursive: true }); const e = call(empty, 'install_mac.sh', ['--data', empty.data, '--existing-data']);
+  assert.notEqual(e.status, 0); assert.match(e.out, /기록 파일/); assert.equal(calls(empty).length, 0);
+  const inside = fixture(); write(path.join(inside.game, 'records/p.son.json'), 'x\n'); const i = call(inside, 'install_mac.sh', ['--data', path.join(inside.game, 'records'), '--existing-data']);
+  assert.notEqual(i.status, 0); assert.match(i.out, /겹치지 않는/);
+  const again = fixture(); write(path.join(again.data, 'p.son.json'), 'x\n'); write(plistPath(again, serverLabel), 'existing user configuration');
+  const saved = tree(again.root), a2 = call(again, 'install_mac.sh', ['--data', again.data, '--existing-data']);
+  assert.notEqual(a2.status, 0); assert.deepEqual(tree(again.root), saved);
+});
+
 test('MAC4: both valid plists contain explicit server paths and the optional 21:07 backup schedule', () => {
   const f = fixture(); install(f);
   const server = plist(plistPath(f, serverLabel)), backup = plist(plistPath(f, backupLabel));

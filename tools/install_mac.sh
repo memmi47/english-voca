@@ -9,10 +9,13 @@ root = pathlib.Path(sys.argv[1]).resolve().parent.parent
 parser = argparse.ArgumentParser(description='Mac 집 안 서버 설치 (기록은 복사만 합니다)')
 parser.add_argument('--data', default=str(pathlib.Path.home() / 'english-voca-data'))
 parser.add_argument('--backup-repo', help='별도로 받아 둔 비공개 Git 저장소')
+parser.add_argument('--existing-data', action='store_true',
+                    help='이미 쓰던 기록 폴더(--data)를 그대로 씁니다. 복사·덮어쓰기 없음 (폴더를 옮긴 뒤 다시 등록할 때)')
 parser.add_argument('--dry-run', action='store_true')
 args = parser.parse_args(sys.argv[2:])
 user_home = pathlib.Path.home().resolve()
-data = pathlib.Path(args.data).expanduser().resolve()
+data_given = pathlib.Path(args.data).expanduser()
+data = data_given.resolve()
 old = root / 'state-cards'
 agents = (user_home / 'Library/LaunchAgents').resolve()
 logs = (user_home / 'Library/Logs').resolve()
@@ -51,9 +54,16 @@ def check():
     if backup and (overlaps(data, backup) or overlaps(root, backup) or overlaps(agents, backup) or overlaps(logs, backup)):
         fail('백업 저장소는 기록·게임·설정·로그와 겹치면 안 됩니다')
     if backup and not (backup / '.git').is_dir(): fail('별도로 git clone 한 백업 저장소가 필요합니다: ' + str(backup))
-    if data.exists() and (not data.is_dir() or any(data.iterdir())):
+    if args.existing_data:
+        # Re-register a records folder that is already in use (moved together with the game, 2026-11-29). Nothing is copied
+        # or written into it; it must hold the server's records, so a mistyped path is not taken for an empty new start.
+        if data_given.is_symlink(): fail('기록 폴더 경로가 링크입니다. 실제 폴더 경로를 주세요: ' + str(data_given))
+        if not data.is_dir(): fail('이미 쓰던 기록 폴더가 없습니다: ' + str(data))
+        if not any((data / (name + '.json')).is_file() for name in ('meta', 'p.son', 'p.daughter')):
+            inventory(data); fail('이 폴더에서 기록 파일(meta.json, p.son.json, p.daughter.json)을 찾지 못했습니다. 경로를 확인하세요')
+    elif data.exists() and (not data.is_dir() or any(data.iterdir())):
         inventory(old); inventory(data)
-        fail('새 기록 폴더가 비어 있지 않습니다. 아무 파일도 덮어쓰지 않았습니다')
+        fail('새 기록 폴더가 비어 있지 않습니다. 아무 파일도 덮어쓰지 않았습니다. 이미 쓰던 기록 폴더라면 --existing-data 를 붙이세요')
     for path in (server_plist, backup_plist):
         if path.exists() or path.is_symlink(): fail('기존 설정을 덮어쓰지 않습니다: ' + str(path))
     if old.exists() and not old.is_dir(): fail('기존 state-cards가 폴더가 아닙니다')
@@ -78,8 +88,11 @@ def copy_into(source, target):
 
 print('설치 계획')
 print('  게임:', root)
-print('  기존 기록을 복사:', old, '→', data)
-print('  기존 기록:', '새 폴더로 복사' if old.exists() else '없음 — 빈 기록 폴더로 시작')
+if args.existing_data:
+    print('  기록 폴더(그대로 사용, 복사·덮어쓰기 없음):', data)
+else:
+    print('  기존 기록을 복사:', old, '→', data)
+    print('  기존 기록:', '새 폴더로 복사' if old.exists() else '없음 — 빈 기록 폴더로 시작')
 print('  필요한 폴더 생성:', data, agents, logs)
 print('  서버 자동 시작:', server_plist)
 print('  Python:', python)
@@ -108,9 +121,10 @@ except (EOFError, OSError):
 if not approved:
     print('설치를 취소했습니다. 파일을 바꾸지 않았습니다.'); sys.exit(0)
 check()  # Recheck after the user prompt before any writes.
-data.mkdir(mode=0o700, parents=True, exist_ok=True)
-if any(data.iterdir()): fail('확인 중 기록 폴더가 바뀌었습니다')
-if old.exists(): copy_into(old, data)
+if not args.existing_data:
+    data.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if any(data.iterdir()): fail('확인 중 기록 폴더가 바뀌었습니다')
+    if old.exists(): copy_into(old, data)
 agents.mkdir(parents=True, exist_ok=True)
 logs.mkdir(parents=True, exist_ok=True)
 environment = {'PATH': os.environ.get('PATH', '/usr/bin:/bin:/usr/sbin:/sbin'), 'CARDS_STATE_DIR': str(data)}
