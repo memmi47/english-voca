@@ -2,17 +2,17 @@
 from PIL import Image, ImageDraw
 
 INK = "#233F3A"
-CREAM = "#FFF1CB"
-GOLD = "#F4BE58"
-RUST = "#B75B49"
-RED = "#EA8067"
-JADE = "#44877B"
-FOAM = "#A3D4B4"
-SLATE = "#57617B"
-VIOLET = "#866BA7"
-LILAC = "#C1A9D3"
-WOOD = "#96674C"
-SAND = "#DBAB77"
+CREAM = "#FFF0CA"
+GOLD = "#F7BF55"
+RUST = "#C84F52"
+RED = "#E9834B"
+JADE = "#387D74"
+FOAM = "#A3DABA"
+SLATE = "#435D88"
+VIOLET = "#8E5FB0"
+LILAC = "#C1AFD7"
+WOOD = "#98664B"
+SAND = "#D9AE69"
 
 
 class Tile:
@@ -51,13 +51,13 @@ def envelope(t, x, y, w, h, sealed=False):
 
 def road(kind):
     sky, far, near, path = {
-        'village': ('#BBE4DE','#84BAB1','#538D75','#EBC387'),
-        'freight': ('#F2CCA6','#C3987B','#94755E','#E0A86D'),
-        'watch': ('#464767','#726184','#595373','#9694AD'),
+        'village': ('#BDE4DD','#83B89C','#4A9983','#EBC27A'),
+        'freight': ('#E4CC9D','#C49859','#98664B','#D9AE69'),
+        'watch': ('#344973','#6A5683','#6A5683','#A995BC'),
     }[kind]
     t=Tile(sky)
     if kind=='village':
-        t.oval((30,6,38,14),'#FFE5A2',None)
+        t.oval((30,6,38,14),'#F6DE9A',None)
         t.line([(6,12),(15,12)],CREAM,2)
         t.line([(9,10),(13,10)],CREAM,2)
         t.poly([(0,26),(10,17),(21,23),(33,15),(47,26),(47,36),(0,36)],far,None)
@@ -73,7 +73,7 @@ def road(kind):
             t.box((x,26,x+8,32),near)
             t.line([(x+1,27),(x+6,31)],SAND)
     else:
-        t.oval((31,5,41,15),'#F9D891',None)
+        t.oval((31,5,41,15),'#F7D58D',None)
         t.oval((28,3,37,12),sky,None)
         for x,y in [(7,10),(19,6),(28,17),(44,21)]:
             spark(t,x,y,1,CREAM)
@@ -92,8 +92,8 @@ def destination(kind, after):
     t=Tile()
     if kind=='house':
         t.box((31,6,35,17),RUST,INK)
-        t.box((8,21,39,42),'#D7A471',INK)
-        t.box((12,23,36,40),'#F4CF92')
+        t.box((8,21,39,42),'#D9AE69',INK)
+        t.box((12,23,36,40),'#F6D28A')
         t.poly([(3,22),(19,6),(24,6),(42,22),(42,25),(3,25)],RUST)
         t.line([(6,22),(20,9),(24,9),(38,22)],RED,2)
         for x in [12,19,26]:
@@ -112,7 +112,7 @@ def destination(kind, after):
     elif kind=='cargo':
         def crate(x,y,w,h):
             t.box((x,y,x+w,y+h),JADE,INK)
-            t.box((x+2,y+2,x+w-2,y+h-2),'#5CA18B',INK)
+            t.box((x+2,y+2,x+w-2,y+h-2),'#4A9983',INK)
             t.line([(x+2,y+h-2),(x+w-2,y+2)],FOAM,2)
             t.box((x+w//2,y,x+w//2+2,y+h),SAND,INK)
         t.box((2,40,45,43),SAND,INK)
@@ -158,14 +158,14 @@ def marker(second):
         t.line([(12,11),(12,39)],SAND,2)
     else:
         t.poly([(11,38),(9,34),(9,18),(14,12),(29,12),(36,23),(32,33),(25,38)],JADE)
-        t.poly([(15,33),(14,20),(19,16),(27,16),(31,23),(28,30),(23,34)],'#579A83')
+        t.poly([(15,33),(14,20),(19,16),(27,16),(31,23),(28,30),(23,34)],'#4A9983')
         t.line([(21,21),(24,19),(24,28)],CREAM,2)
         t.box((9,38,32,41),WOOD,INK)
     return t
 
 
 # The three carriers keep their own silhouettes through the wing cycle.
-BAT_PALETTES = [(VIOLET,LILAC),('#CE714B','#F5BA72'),('#4D9697','#A5D5C0')]
+BAT_PALETTES = [(VIOLET,LILAC),('#CC6651','#F7BB75'),('#4F9AA8','#A3DABA')]
 WINGS = [
     [[(18,23),(12,12),(4,6),(4,18),(1,21),(6,32),(9,27),(15,31),(20,29)],
      [(18,23),(10,18),(1,17),(2,28),(6,25),(9,33),(13,28),(20,30)],
@@ -278,8 +278,8 @@ def roof():
     for row in range(3):
         y=17+row*6
         for x in range(-16+8*(row%2),49,16):
-            t.poly([(x,y),(x+15,y),(x+12,y+6),(x-3,y+6)],('#68788D','#75859A','#53697B')[row],INK)
-            t.line([(x+1,y+1),(x+13,y+1)],'#98A9AB')
+            t.poly([(x,y),(x+15,y),(x+12,y+6),(x-3,y+6)],('#397E8B','#927BAB','#435D88')[row],INK)
+            t.line([(x+1,y+1),(x+13,y+1)],'#A7B7AC')
     t.box((0,37,47,40),INK)
     t.box((0,41,47,43),WOOD)
     for x in (4,20,36):
@@ -334,21 +334,21 @@ def roof_effect(pose):
 def smoke():
     t=Tile()
     for x,y,r in [(20,37,4),(23,29,6),(28,20,7),(22,10,5),(13,5,2)]:
-        t.oval((x-r,y-r,x+r,y+r),'#D6D9CB','#8FA1A2')
+        t.oval((x-r,y-r,x+r,y+r),'#D8E0D1','#659BA2')
         t.line([(x-r+2,y),(x-1,y-r+2)],CREAM)
     return t
 
 
 def fever_sky():
     # Distant mail routes and constellations stay at the perimeter, leaving the centre quiet.
-    t=Tile('#293A54')
-    t.poly([(0,15),(8,9),(19,8),(23,5),(35,5),(41,1),(47,0),(47,6),(36,10),(23,9),(17,12),(8,12),(0,20)],'#344760',None)
-    t.line([(1,40),(9,35),(14,36),(20,32)],'#3D5065')
-    t.line([(32,45),(36,42),(40,43),(46,39)],'#40506B')
+    t=Tile('#193945')
+    t.poly([(0,15),(8,9),(19,8),(23,5),(35,5),(41,1),(47,0),(47,6),(36,10),(23,9),(17,12),(8,12),(0,20)],'#344973',None)
+    t.line([(1,40),(9,35),(14,36),(20,32)],'#415967')
+    t.line([(32,45),(36,42),(40,43),(46,39)],'#415967')
     for x,y in [(3,6),(11,7),(18,3),(42,12),(5,31),(37,34),(30,41),(44,29)]:
-        spark(t,x,y,1,'#657790')
-    t.oval((35,3,42,10),'#58617B',None)
-    t.line([(32,10),(46,4)],'#818495',2)
+        spark(t,x,y,1,'#397E8B')
+    t.oval((35,3,42,10),'#435D88',None)
+    t.line([(32,10),(46,4)],'#927BAB',2)
     return t
 
 
@@ -459,7 +459,7 @@ def badge(value):
     t=Tile()
     if value==3:
         t.oval((8,6,39,37),JADE)
-        t.oval((11,9,36,34),'#3D776D')
+        t.oval((11,9,36,34),'#367B70')
         t.poly([(14,35),(21,36),(16,42),(12,41)],JADE)
     elif value==5:
         t.poly([(2,23),(11,16),(8,13),(16,11),(24,4),(32,11),(40,13),(37,16),(46,23),(35,28),(24,37),(13,28)],RED)
@@ -484,7 +484,7 @@ def reply(kind):
     """Nine postcard vignettes. Transparent margins let each silhouette read at HUD size."""
     t=Tile()
     if kind=='fish':
-        t.oval((1,6,13,17),'#ACDDDA',JADE)
+        t.oval((1,6,13,17),'#ACD6CE',JADE)
         envelope(t,3,10,8,5)
         t.poly([(7,26),(12,19),(22,17),(31,21),(35,24),(45,18),(44,35),(35,30),(26,35),(15,34),(10,30)],RED)
         t.poly([(20,19),(24,12),(31,14),(28,20)],RUST)
@@ -521,7 +521,7 @@ def reply(kind):
         t.poly([(9,27),(4,23),(3,19),(1,23),(5,31),(12,33)],VIOLET)
         t.line([(14,41),(8,43)],INK,2)
     elif kind=='accordion':
-        t.poly([(3,27),(6,16),(12,15),(16,20),(33,13),(40,15),(44,24),(42,32),(37,34),(32,30),(15,37),(7,35)],'#872D52')
+        t.poly([(3,27),(6,16),(12,15),(16,20),(33,13),(40,15),(44,24),(42,32),(37,34),(32,30),(15,37),(7,35)],'#9C315B')
         for x in (14,18,22,26,30):
             y=21-(x-14)//3
             t.poly([(x,y),(x+3,y-3),(x+4,y+10),(x+1,y+13)],SAND)
@@ -534,7 +534,7 @@ def reply(kind):
     elif kind=='snail':
         t.oval((8,12,28,33),GOLD)
         t.line([(13,27),(12,20),(17,16),(23,18),(24,24),(20,27),(17,24),(19,22)],WOOD,2)
-        t.poly([(2,37),(7,32),(20,33),(26,30),(29,22),(35,20),(38,26),(39,30),(45,32),(42,37),(32,39),(11,39)],'#9ABF59')
+        t.poly([(2,37),(7,32),(20,33),(26,30),(29,22),(35,20),(38,26),(39,30),(45,32),(42,37),(32,39),(11,39)],'#86B682')
         t.line([(31,23),(29,15),(27,14)],INK,2)
         t.line([(35,23),(38,15),(40,14)],INK,2)
         envelope(t,10,5,17,10,True)
@@ -542,7 +542,7 @@ def reply(kind):
         t.line([(8,4),(36,4)],WOOD,3)
         t.line([(22,4),(22,11),(27,12),(27,4)],INK)
         inverted=Tile()
-        inverted.image=bat(0,2,False,palette=("#37548C",LILAC)).image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        inverted.image=bat(0,2,False,palette=("#2E5FA8",LILAC)).image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
         t.place(inverted,4,1,39)
         t.box((20,29,27,34),WOOD,INK)
         t.box((16,34,31,37),RED,INK)
@@ -559,7 +559,7 @@ def reply(kind):
         t.oval((24,8,33,17),SAND)
         t.line([(30,17),(30,27)],INK)
         envelope(t,23,25,16,10,True)
-        t.poly([(12,36),(17,32),(37,32),(42,36),(40,44),(14,44)],'#4D3824')
+        t.poly([(12,36),(17,32),(37,32),(42,36),(40,44),(14,44)],'#49352F')
         t.line([(16,38),(37,38)],FOAM,2)
         t.place(bat(2,1,False),-1,-2,27)
     return t

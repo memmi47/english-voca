@@ -1114,3 +1114,16 @@ test('G4: reworked levels (user 2026-11-20): pairs flip limit 40, bat tap and ma
   assert.deepEqual([1, 9, 10, 11, 20, 23, 25].map(numKo), ['일', '구', '십', '십일', '이십', '이십삼', '이십오']);
   assert.equal((heartsHtml(2).match(/class="on"/g) || []).length, 2); assert.equal((heartsHtml(2).match(/class="off"/g) || []).length, 1);
 });
+
+test('C024 road: initial card count fixes distance; retries hold before arrival', async () => {
+  const { deliveryProgress } = await import('../cards/js/main.js');
+  assert.equal(deliveryProgress(0, 0), 0);
+  for (const initial of [1, 3, 10, 25]) {
+    const positions = Array.from({ length: initial + 6 }, (_, i) => deliveryProgress(initial, i));
+    assert.equal(positions[0], 0);
+    assert.equal(positions[1], Math.min(0.9, 1 / initial));
+    assert.ok(positions.every((p, i) => p < 1 && (!i || p >= positions[i - 1])));
+    assert.equal(positions[initial], positions.at(-1));
+    assert.equal(deliveryProgress(initial, initial + 5, true), 1);
+  }
+});

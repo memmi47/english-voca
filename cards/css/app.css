@@ -547,3 +547,45 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
 .map-monster .mm-say{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;line-height:1;background:var(--paper);border:2px solid var(--ink);padding:2px 5px}
 .motion-quiet .map-monster>.anim2{animation:none}
 @media(prefers-reduced-motion:reduce){.map-monster>.anim2{animation:none}}
+
+/* The road shares the old HUD's space. Its per-world tiles inherit the map's theme. */
+.road-run{grid-template-rows:auto auto minmax(0,1fr) auto}
+.road-run .hud{padding-block:2px}
+.road-run .monster-panel{min-height:52px;padding-block:0;border-width:2px}
+.road-run .monster-panel .boss-emoji .spr{width:48px;height:48px}
+.road-run .monster-health{grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:2px 8px}
+.road-run .monster-health small{grid-column:1/-1;min-height:0}
+.road-run .monster-health small:empty{display:none}
+.combo .road-badge .spr{width:48px;height:48px}
+.delivery-road{position:relative;isolation:isolate;pointer-events:none;height:124px;margin:0 14px;border:3px solid var(--ink);background:var(--w-ground);overflow:hidden}
+.road-ground{position:absolute;inset:0;shape-rendering:crispEdges}
+.road-track{position:absolute;left:64px;right:92px;bottom:-4px}
+.road-goal,.road-flag,.road-rider{position:absolute;bottom:0;line-height:0}
+.road-rider{transform:translateX(-50%);transition:left .38s ease-out;z-index:1}
+.delivery-road[data-kind="bat"] .road-track{right:124px}
+.road-goal{left:100%;margin-left:48px;bottom:4px;display:flex;align-items:flex-end}
+.road-flag{bottom:12px;transform:translateX(-50%)}
+.road-flag.first{left:33.3333%}.road-flag.second{left:66.6667%}
+.road-step{display:block;position:relative}
+.road-step>.spr+.spr{position:absolute;inset:0;opacity:0}
+.road-rider.walking .road-step>.spr:first-child{animation:fa .2s steps(1) 2}
+.road-rider.walking .road-step>.spr+.spr{animation:fb .2s steps(1) 2}
+.page .delivery-road{width:min(100%,660px);margin:8px auto}
+.motion-quiet .delivery-road *{animation:none!important;transition:none!important}
+.motion-quiet .delivery-road .anim2>.spr+.spr{opacity:0}
+@media(prefers-reduced-motion:reduce){
+  .delivery-road *{animation:none!important;transition:none!important}
+  .delivery-road .anim2>.spr+.spr{opacity:0}
+}
+@media(max-width:600px),(max-height:580px){
+  .delivery-road{height:70px;margin-inline:6px}
+  .road-rider .spr{width:48px;height:48px}
+  .road-goal .spr,.road-flag .spr{width:16px;height:16px}
+  .road-track{left:32px;right:46px;bottom:-2px}
+  .delivery-road[data-kind="bat"] .road-track{right:62px}
+  .road-goal{margin-left:24px;bottom:2px}
+  .road-run .monster-health{grid-template-columns:1fr auto}
+  .road-run .monster-health .hpbar{grid-row:2;grid-column:1/-1}
+  .road-run .monster-health b{font-size:12px}
+  .road-run .hud{gap:5px}
+}

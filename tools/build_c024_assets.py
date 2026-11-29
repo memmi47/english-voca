@@ -179,6 +179,10 @@ def main():
     index={'sheet':'sprites.svg','grid':48,'symbols':info}
     files={ASSETS/'sprites.svg':ET.tostring(svg,encoding='utf-8')+b'\n',
            ASSETS/'manifest.json':(json.dumps(index,ensure_ascii=False,indent=2)+'\n').encode()}
+    # The study screen needs just the three badges, not the whole concept gallery.
+    badges=ET.Element('svg',svg.attrib)
+    badges.extend(node for node in svg if node.get('id').startswith('c024-combo-'))
+    files[ASSETS/'badges.svg']=ET.tostring(badges,encoding='utf-8')+b'\n'
     if args.sheet:
         files[SHEET]=sheet_art(sections,args.font)
     for path,data in files.items():

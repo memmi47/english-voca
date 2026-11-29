@@ -164,10 +164,14 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('full gauge: the bat node appears and every other node says the bats come first', !!(await w1.$('[data-id=bat]')) && /\bblocked\b/.test(await nodeStatus(w1, 'castle')) && /\bblocked\b/.test(await nodeStatus(w1, 'B2')));
   await w1.click('[data-act=node][data-id=B2]'); ok('a tile cannot start while the gauge is full', /박쥐/.test(await w1.textContent('#msg')) && !(await w1.$('.run')));
   await startNode(w1, 'bat'); const batQ = await w1.evaluate(() => window.__cards.run.queue.map((q) => q.form + ':' + q.role));
+  ok('C024: bat escorts the locked door', await w1.locator('.road-goal use').evaluateAll(nodes=>
+    nodes.map(n=>n.getAttribute('href')).join(' ')==='#bat-a #bat-b #c011-door-locked'));
   ok('the bat test is 25 check cards over the words just met', batQ.length === 25 && batQ.every((x) => x.startsWith('check:')), batQ.length + ' ' + batQ[0]);
   await w1.click('[data-act=quit]'); await w1.waitForSelector('.tiles');
+  ok('C024: leaving a run never shows arrival', await w1.locator('.delivery-road').count()===0);
   ok('leaving the test early keeps the gauge full', /박쥐가 남았어요/.test(await w1.textContent('h1')) && (await state(w1, 'daughter')).map.bat.fill === 40);
   await w1.click('[data-act=bat-go]'); await w1.waitForSelector(READY); await play(w1); await w1.waitForSelector('.tiles');
+  ok('C024: completing the bat run opens the same door', await w1.locator('.road-goal use[href="#c011-door-open"]').count()===1);
   const batDone = await state(w1, 'daughter');
   ok('passing the test empties the gauge and raises the capacity to 50', /박쥐를 쫓아냈어요/.test(await w1.textContent('h1')) && batDone.map.bat.fill === 0 && batDone.map.bat.cap === 50 && batDone.runs.at(-1).tag === 'bat', JSON.stringify(batDone.map.bat));
   ok('F10: a bat test with no reviews left over says the gauge goes back to 0', /박쥐 게이지가 0으로 돌아가요/.test(await w1.textContent('.page')));
@@ -218,6 +222,8 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('the parent view lists the overdue reviews and the gauge', await (async () => { await m1.click('[data-act=home]'); await m1.click('[data-act=parent]'); const t = await m1.textContent('.parent'); await m1.click('[data-act=home]'); await m1.click('[data-act=pick][data-id=daughter]'); await m1.waitForSelector('.world'); return /밀린 복습 10장/.test(t) && /박쥐 0\/40/.test(t); })());
   await m1.click('[data-act=node][data-id=monster]'); await m1.waitForSelector(READY);
   const mq = await m1.evaluate(() => window.__cards.run.queue.map((q) => q.role));
+  ok('C024: monster destination matches its HP monster', await m1.evaluate(()=>
+    document.querySelector('.delivery-road[data-kind="monster"] .road-goal use')?.getAttribute('href')===document.querySelector('#boss use').getAttribute('href')));
   ok('monster run is reviews only', mq.length === 10 && mq.every((r) => r === 'review'), mq.join());
   await play(m1); await m1.waitForSelector('.tiles');
   ok('beating the monster gives double stars and an item', /물리쳤어요/.test(await m1.textContent('h1')) && /\(×2\)/.test(await m1.textContent('.gain')) && /얻었어요/.test(await m1.textContent('.page')));
@@ -585,6 +591,8 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await r6.click('[data-act=pick][data-id=son]'); await r6.waitForSelector('.world');
   ok('F6: all done but 3 words to learn: no monster, a "복습 3장" button', !(await r6.$('[data-id=monster]')) && /복습 3장/.test((await r6.textContent('[data-id=review]').catch(() => '')) || ''));
   await startNode(r6, 'review'); const q6 = await r6.evaluate(() => window.__cards.run.queue.map((q) => q.role + ':' + q.id));
+  ok('C024: review destination matches its HP monster', await r6.evaluate(()=>
+    document.querySelector('.delivery-road[data-kind="review"] .road-goal use')?.getAttribute('href')===document.querySelector('#boss use').getAttribute('href')));
   ok('F6: the review run starts with those 3 words as re-tries', q6.length === 3 && learn6.every((id) => q6.includes('retry:' + id)), q6.join());
   await play(r6, () => true); await r6.waitForSelector('.tiles'); const s6 = await state(r6, 'son');
   ok('F6: after the run the words are on the 1-day review and the button is gone', learn6.every((id) => s6.words[id].st === 'review') && /\+\d+/.test(await r6.textContent('.gain')) && await (async () => { await toMap(r6); return !(await r6.$('[data-id=review]')); })());
@@ -693,14 +701,40 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await fb.click('[data-act=pick][data-id=son]'); await fb.waitForSelector('.world');
   await fb.evaluate(()=>{const g=window.__cards;g.st.map.stars=11;localStorage.setItem('cards.v0.p.son',JSON.stringify(g.st));});
   await startNode(fb,'A1'); await fb.screenshot({path:'/tmp/c011-screens/monster.png',animations:'disabled'});
+  const roadStart = await fb.locator('.delivery-road').evaluate(el=>({
+    left:el.querySelector('.road-rider').style.left, goal:el.querySelector('.road-goal use').getAttribute('href'),
+    flags:el.querySelectorAll('.road-flag use[href="#flag-a"]').length, ground:!!el.querySelector('use[href="#t-grass"]') && !!el.querySelector('use[href="#t-path"]'),
+    body:el.querySelector('.road-rider use[data-layer="body"]').getAttribute('href')
+  }));
+  ok('C024: a village starts at its open stone with two flags, world ground and the walking courier',
+    roadStart.left==='0%' && roadStart.goal==='#stone-open' && roadStart.flags===2 && roadStart.ground && roadStart.body==='#courier-teal-walk1');
+  await fb.evaluate(()=>{
+    const target=document.querySelector('.road-rider'), left=document.querySelector('#left');
+    const steps=window.roadSteps=[];
+    new MutationObserver(()=>{
+      const run=window.__cards.run;
+      if (run) steps.push({pos:parseFloat(target.style.left), answered:run.stats.cards, role:run.current?.role});
+    }).observe(left,{childList:true});
+  });
   const fixedMonster = await fb.evaluate(()=>({id:window.__cards.displayBoss.id,n:window.__cards.displayBoss.N,hp:window.__cards.displayBoss.hp,svg:document.querySelector('#boss use').getAttribute('href')}));
   const missHP = await fb.evaluate(()=>{const g=window.__cards;document.querySelector('[data-act=no]').click();return {hp:g.displayBoss.hp,down:document.querySelector('#boss').classList.contains('down'),hit:document.querySelector('#boss').classList.contains('hit')};});
+  ok('C024: answering advances against the initial count even when the miss adds retries', await fb.evaluate(()=>{
+    const {run,displayBoss}=window.__cards;
+    return run.queue.length>displayBoss.N && parseFloat(document.querySelector('.road-rider').style.left)===100/displayBoss.N;
+  }));
   ok('C011: one labelled original monster starts at initial cards; unknown keeps HP and has no hit/down',fixedMonster.n===10 && fixedMonster.hp===10 && fixedMonster.svg==='#'+fixedMonster.id && missHP.hp===10 && !missHP.down && !missHP.hit && /몬스터 체력/.test(await fb.textContent('.monster-panel')));
   await nextCard(fb).click();
   await fb.waitForFunction(()=>window.__cards.run.i>=1); await fb.waitForSelector(READY);
   const hpAnswer = await fb.evaluate(()=>{const g=window.__cards;g.run.rng=()=>.99;g.run.boss.hp=1;g.run.items.flame=true;document.querySelector('[data-act=yes]').click();return {hp:g.displayBoss.hp,id:g.displayBoss.id,idx:g.run.boss.idx,floater:document.querySelector('#floater').textContent};});
   ok('C011: correct answer removes one display HP, even with flame and internal boss rollover',hpAnswer.hp===9 && hpAnswer.id===fixedMonster.id && hpAnswer.floater==='-1' && hpAnswer.idx>=1,JSON.stringify(hpAnswer));
   await play(fb,()=>true); await fb.waitForSelector('.tiles');
+  ok('C024: a real retry queue never reverses or arrives before the last card', await fb.evaluate(initial=>{
+    const steps=window.roadSteps;
+    return steps.some(s=>s.role==='relearn') && steps.some(s=>s.answered>initial && s.pos===90) &&
+      steps.every((s,i)=>s.pos<100 && (!i || steps[i-1].pos<=s.pos));
+  },fixedMonster.n));
+  ok('C024: completing the village reaches the cleared stone', await fb.evaluate(()=>
+    document.querySelector('.road-rider')?.style.left==='100%' && !!document.querySelector('.road-goal use[href="#stone-done"]')));
   ok('C011: normal completion collapses the same monster to zero and crossing 12 stars announces the first gift',await fb.evaluate((id)=>window.__cards.displayBoss.hp===0&&window.__cards.displayBoss.id===id&&window.__cards.displayBoss.down&&document.querySelector('.monster-finished')?.dataset.hp==='0'&&window.__cards.st.map.stars>=12&&!!document.querySelector('#giftgain'),fixedMonster.id));
   await toMap(fb);
   // Replay from a fresh child state to test identity independently of day/boss index.
@@ -709,6 +743,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('C011: same tile has the same monster across fresh runs and internal boss indices',await fb.evaluate((id)=>window.__cards.displayBoss.id===id,fixedMonster.id));
   await fb.evaluate(()=>{window.__cards.displayBoss.hp=1;});
   const verifyHP = await fb.evaluate(()=>{const g=window.__cards;g.run.rng=()=>0;const before=g.displayBoss.hp;document.querySelector('[data-act=yes]').click();return {before,after:g.displayBoss.hp,verify:g.run.current.verifying,hit:document.querySelector('#boss').classList.contains('hit')};});
+  ok('C024: a pending verification has not moved the courier', await fb.locator('.road-rider').evaluate(e=>e.style.left==='0%'));
   ok('C011: verification pending does no damage',verifyHP.verify && verifyHP.before===1 && verifyHP.after===1 && !verifyHP.hit);
   const oneHP = await fb.evaluate(()=>{const g=window.__cards;const i=g.run.current.options.findIndex(o=>o.id===g.run.current.id);document.querySelector(`.opt[data-i="${i}"]`).click();return {hp:g.displayBoss.hp,left:g.run.left,down:g.displayBoss.down};});
   ok('C011: display HP stays at one while a retried queue still has cards',oneHP.hp===1&&oneHP.left>1&&!oneHP.down);
@@ -864,6 +899,7 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   await castleMotion.waitForSelector('.guardian-entry'); await castleMotion.screenshot({path:'/tmp/c014-screens/castle.png'});
   const skipEntry = castleMotion.getByRole('button',{name:'등장 장면 건너뛰기'});
   await skipEntry.evaluate(b=>b.click());
+  ok('C024: a castle keeps its original header', await castleMotion.locator('.delivery-road').count()===0);
   ok('C014: a castle entrance can be skipped while choices remain enabled', await castleMotion.locator('.guardian-entry').count()===0 && await castleMotion.locator('.opt:not([disabled])').count()>0);
   await castleMotion.close();await castleMotionCtx.close();
 
@@ -1971,6 +2007,34 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   const wrapped = await wordFits();
   ok('C022: long real spellings fit on one line on Mac-sized viewports and wrap only when the 28px minimum cannot fit',
     layouts.every(Boolean) && wrapped.size===28 && wrapped.lines>1 && !wrapped.over);
+  await reviewFixture([...warmup,'bread',...rest], 0);
+  for (const [width, height] of [[1024,768],[768,1024]]) {
+    await formPage.setViewportSize({width,height});
+    const fits = await formPage.evaluate(() => {
+      const rect = el => el.getBoundingClientRect();
+      const card = rect(document.querySelector('#card')), road = rect(document.querySelector('.delivery-road'));
+      const choices = [...document.querySelectorAll('.act.opt')].map(rect);
+      const expectedWidth = (Math.min(900,innerWidth) - 40 - 24) / 3;
+      return card.width === 600 && card.height === 380 && road.bottom <= card.top - 8 && choices.length === 3 &&
+        choices.every((c,i) => c.top >= card.bottom + 8 && c.bottom <= innerHeight && c.left >= 0 && c.right <= innerWidth &&
+          c.height >= 100 && Math.abs(c.width - expectedWidth) < 1 && (!i || choices[i-1].right <= c.left));
+    });
+    ok(`C024: card and choices retain size and clearance at ${width}x${height}`, fits);
+  }
+  const badgeSteps = [];
+  for (let count=1; count<=11; count++) {
+    await answerRight();
+    const badge = await formPage.locator('#combo').evaluate(el=>({
+      id:el.querySelector('.road-badge use')?.getAttribute('href'), label:el.querySelector('.road-badge')?.getAttribute('aria-label'), text:el.textContent,
+    }));
+    badgeSteps.push([3,5,10].includes(count) ? badge.id==='#c024-combo-'+count && badge.label==='연속 '+count :
+      !badge.id && (count<2 || badge.text==='연속 '+count));
+  }
+  ok('C024: real streaks show 3, 5, 10 badges and keep the count between milestones', badgeSteps.every(Boolean));
+  ok('C024: reduced motion updates position with no travel, walking or flag animation',
+    await formPage.evaluate(()=>parseFloat(document.querySelector('.road-rider').style.left)>0 &&
+      [...document.querySelectorAll('.delivery-road *')].every(el=>getComputedStyle(el).animationName==='none' && getComputedStyle(el).transitionDuration==='0s') &&
+      getComputedStyle(document.querySelector('.road-flag .spr+.spr')).opacity==='0'));
   await formCtx.close();
 
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
