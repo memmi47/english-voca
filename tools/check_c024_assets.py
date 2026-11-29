@@ -79,11 +79,13 @@ def check_thief_sheet(root):
 def check_event_sheet(root):
     assets=ET.parse(BASE/'events.svg').getroot()
     expected={'c024-'+key for key in ('fever-sky','paper-shot','hit','chest-closed','chest-shake','chest-open',
-                                     'loot-star','loot-shield','loot-flame')}
+                                     'loot-star','loot-shield','loot-flame','box-open','star-splash','roof-tile',
+                                     'chimney-bell','chimney-stack','chimney-elbow','roof-fx-jump','roof-fx-land',
+                                     'roof-fx-deliver','smoke')}
     assert len(assets)==len(expected) and {asset.get('id') for asset in assets}==expected
     for asset in assets:
         assert ET.tostring(asset)==ET.tostring(root.find(f'*[@id="{asset.get("id")}"]'))
-    print('Event sheet: the nine runtime assets match their originals')
+    print(f'Event sheet: {len(expected)} runtime assets match their originals')
 
 
 def main():

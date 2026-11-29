@@ -1102,7 +1102,7 @@ function begin(node, rng) {
   <header class="hud"><button class="x" data-act="quit" aria-label="그만하기">✕</button>
     <div class="boss monster-panel ${['castle','finale'].includes(node.kind) ? 'guardian' : ''}"><span class="boss-emoji" id="boss"></span><div class="monster-health"><b>몬스터 체력</b><div class="hpbar" role="progressbar" aria-label="몬스터 체력"><i id="hp"></i></div><span id="hp-count"></span><small id="monster-hint"></small></div><span class="floater" id="floater"></span></div>
     <div class="combo" id="combo"></div><div class="left" id="left"></div></header>${road}
-  ${G.events ? `<div class="event-hud"><span id="fever-status" role="status"></span><span class="study-event-fx" aria-live="polite"></span></div><div class="fever-sky" aria-hidden="true"><svg class="spr" viewBox="0 0 48 48" preserveAspectRatio="none"><use href="#c024-fever-sky"/></svg></div>` : ''}
+  ${G.events ? `<div class="event-hud"><span id="fever-status" role="status"></span><span class="study-event-fx" aria-live="polite"></span><div class="stage-feedback" aria-hidden="true"></div></div><div class="fever-sky" aria-hidden="true"><svg class="spr" viewBox="0 0 48 48" preserveAspectRatio="none"><use href="#c024-fever-sky"/></svg></div>` : ''}
   <section class="stage"><div class="card" id="card"></div></section>
   <footer class="actions" id="actions"></footer><div class="card-motion"></div>${road ? '<div class="thief-flight" aria-hidden="true" hidden></div>' : ''}</div>`;
   const rider = $('.road-rider');
@@ -1358,6 +1358,49 @@ function showEventEffect(effect, picked) {
   }
 }
 
+const chimneys = ['bell', 'stack', 'elbow'];
+const stageSize = 48;
+const isChoiceStage = kind => kind === 'mole' || kind === 'roof';
+
+function mailboxBat(index, reaction = '') {
+  return `<span class="mailbox-bat ${reaction}" style="--order:${index}" aria-hidden="true">
+    ${spr('mailbox', stageSize, 'mailbox-shut')}
+    ${spr('c024-box-open', stageSize, 'mailbox-open')}
+    <span class="mole-pop">${anim('bat-a', 'bat-b', stageSize)}${reaction === 'miss' ? '<i class="bat-tongue"></i>' : ''}</span>
+    ${reaction === 'caught' ? spr('c024-star-splash', stageSize, 'mole-stars') : ''}
+  </span>`;
+}
+
+function roofline() {
+  return `<span class="roofline" aria-hidden="true">${spr('c024-roof-tile', stageSize).repeat(13)}</span>`;
+}
+
+function roofCourier(picked = -1, ok = false) {
+  const landing = ((picked + .5) * 100 / chimneys.length).toFixed(2);
+  const art = picked < 0 ? courier('walk1', stageSize) : courier('idle', stageSize) +
+    ['jump', 'land', 'deliver'].map(pose => spr('c024-roof-fx-' + pose, stageSize, 'roof-' + pose)).join('') +
+    (ok ? '' : spr('c024-sealed-letter', stageSize, 'roof-return'));
+  return `<span class="roof-courier" style="--landing:${landing}%" aria-hidden="true">${art}</span>`;
+}
+
+function showStageFeedback(kind, picked, res) {
+  if (!isChoiceStage(kind) || picked == null || picked < 0) return false;
+  const layer = $('.stage-feedback');
+  const turn = String(G.run.i);
+  const correct = G.run.current.options.findIndex(option => option.id === res.word.id);
+  const props = chimneys.map((chimney, i) => kind === 'mole'
+    ? mailboxBat(i, i === picked ? (res.ok ? 'caught' : 'miss') : '')
+    : `<span class="roof-prop">${spr('c024-chimney-' + chimney, stageSize)}${i === correct ? spr('c024-smoke', stageSize, 'roof-smoke') : ''}</span>`).join('');
+  layer.dataset.answer = turn;
+  layer.innerHTML = `<div class="stage-reaction ${kind} ${res.ok ? 'right' : 'wrong'}" data-choice="${picked}">
+    ${kind === 'roof' ? roofline() + roofCourier(picked, res.ok) : ''}<span class="reaction-props">${props}</span>
+  </div>`;
+  later(() => {
+    if (layer.dataset.answer === turn) layer.replaceChildren();
+  }, 1040);
+  return true;
+}
+
 function optionButtons(it) {
   const prompt = G.reviewPrompt;
   const english = prompt ? !prompt.sentence : isSight(G.byId[it.id]);
@@ -1367,13 +1410,19 @@ function optionButtons(it) {
   const chase = eligible && G.thief.pending.has(it.id);
   G.cardEvent = studyEvent(G.events, G.run.stats.cards, { chase, meaning: !sight, ordinary: eligible && it.role !== 'new' });
   const fever = G.cardEvent === 'fever' && eligible;
-  const inCard = chase || fever;
+  const stage = isChoiceStage(G.cardEvent) ? G.cardEvent : '';
+  const inCard = chase || fever || stage;
   const fleet = fever ? G.world.bossSprites?.filter(id => document.getElementById(id)) || [] : [];
-  const optionList = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${chase ? letterBat(64) : fever ? spr(fleet[i % fleet.length] || G.displayBoss.id,64,'fever-target') : ''}<span>${esc(label)}</span></button>`).join('')}</div>`;
+  const optionArt = i => chase ? letterBat(64)
+    : fever ? spr(fleet[i % fleet.length] || G.displayBoss.id,64,'fever-target')
+    : stage === 'mole' ? mailboxBat(i)
+    : stage === 'roof' ? spr('c024-chimney-' + chimneys[i], stageSize, 'chimney') : '';
+  const optionList = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${stage === 'roof' ? roofline() + roofCourier() : ''}${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${optionArt(i)}<span>${esc(label)}</span></button>`).join('')}</div>`;
   const card = $('#card');
   if (inCard) {
-    card.classList.add(chase ? 'bat-chase' : 'fever-shot');
-    $('#tag').textContent = chase ? '편지를 되찾아요' : '피버! 뜻을 골라요';
+    card.classList.add(chase ? 'bat-chase' : fever ? 'fever-shot' : 'choice-stage');
+    if (stage) card.classList.add(`stage-${stage}`);
+    $('#tag').textContent = chase ? '편지를 되찾아요' : fever ? '피버! 뜻을 골라요' : stage === 'mole' ? '우체통 두더지' : '지붕 점프';
     card.insertAdjacentHTML('beforeend', optionList);
     fitCardWord();
   } else if (G.cardEvent === 'chest') {
@@ -1460,7 +1509,8 @@ function reveal(res, picked) {
   paintStudyEvents();
   if (effect) showEventEffect(effect, picked);
   paintHud();
-  if (showThiefResult(res, card, picked) || effect) $('.card-motion').replaceChildren();
+  const stagePlayed = showStageFeedback(G.cardEvent, picked, res);
+  if (showThiefResult(res, card, picked) || effect || stagePlayed) $('.card-motion').replaceChildren();
   else playCardMotion(res, line);
   if (res.ok && !prompt) { $('#actions').innerHTML = ''; if (FAST) G.timer = setTimeout(next, 30); else next(); }
   else {                                                 // misses wait for Next; new checks briefly show the meaning after a correct answer
@@ -1521,16 +1571,17 @@ function endRun(reason) {
     else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
   const road = reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : '';
   const reply = reason === 'done' && rec.cards ? runReply(node) : '';
-  const effect = $('.study-event-fx');
-  const keepEffect = reason === 'done' && effect?.dataset.answer === String(run.i - 1) && effect.firstChild;
+  const endEffects = reason === 'done'
+    ? [...document.querySelectorAll('.study-event-fx, .stage-feedback')].filter(layer => layer.dataset.answer === String(run.i - 1) && layer.firstChild)
+    : [];
   $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${reply ? `<div class="delivery-result">${road}${reply}</div>` : ''}${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
   <div class="tiles"><div class="result-cards">${resultCards}</div><div><b>1</b><span>몬스터와 한 판</span></div><div><b>${rec.learned}</b><span>새로 배운 카드</span></div></div>
   ${ups.length ? `<p class="mut">등급이 오른 카드</p><div class="minis">${ups.map((c) => miniCard(G.byId[c.id], c.to)).join('')}</div>` : ''}
   <button class="go" data-act="${go[0]}" data-id="${esc(goId)}">${esc(go[1])}</button>${go[0] !== 'today' ? '<p><button class="link" data-act="today">지도에서 보기</button></p>' : ''}</div>`;
-  if (keepEffect) {
+  if (endEffects.length) {
     const hud = document.createElement('div');
     hud.className = 'event-hud';
-    hud.append(effect);
+    hud.append(...endEffects);
     $('#app').append(hud);
   }
   if (road && G.thief.finalCatch) {

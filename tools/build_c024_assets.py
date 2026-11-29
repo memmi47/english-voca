@@ -190,6 +190,8 @@ def main():
     events.extend(node for node in svg if node.get('id') in {
         'c024-fever-sky','c024-paper-shot','c024-hit','c024-chest-closed','c024-chest-shake','c024-chest-open',
         'c024-loot-star','c024-loot-shield','c024-loot-flame',
+        'c024-box-open','c024-star-splash','c024-roof-tile','c024-chimney-bell','c024-chimney-stack',
+        'c024-chimney-elbow','c024-roof-fx-jump','c024-roof-fx-land','c024-roof-fx-deliver','c024-smoke',
     })
     files[ASSETS/'events.svg']=ET.tostring(events,encoding='utf-8')+b'\n'
     if args.sheet:
