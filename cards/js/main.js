@@ -10,6 +10,7 @@ import { loadRecord, compact, totals, readBackup, migrate, setAside } from './st
 import { STORM, indexForms, formDone, hereOf, stormOf, stormBlocks, stormRelease, stormTick, StormRun, settleStorm } from './storm.js';
 import { ORIGINALS_BETWEEN_PROMPTS, reviewPrompt } from './study_prompts.js';
 import { roadProgress } from './road.js';
+import { canSteal, canChase, chooseReply } from './thief.js';
 
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -203,7 +204,7 @@ async function boot() {
   step('그림'); await loadSprites(); await loadSprites('assets/postal/motion/sprites.svg'); await loadSprites('assets/postal/atlas/sprites.svg'); await loadSprites('assets/postal/wardrobe/sprites.svg'); await loadSprites('assets/postal/kids/sprites.svg'); await loadSprites('assets/postal/feedback/sprites.svg'); await loadSprites('assets/postal/stamps/sprites.svg'); if (G.pack) await loadSprites(G.pack); if (STORM.on) await loadStormSprites(); G.meta = loadMeta();   // the world file may bring its own boss sprites
   if (ITEM_TIERS_FROM) await loadSprites('assets/postal/item-tiers/sprites.svg');
   await loadSprites('assets/postal/carry/sprites.svg');
-  await loadSprites('assets/postal/c024/badges.svg');
+  await Promise.all(['badges','thief'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)));
   addFaces();
   step('소리 목록'); G.sound = new Sound({ off: qs.get('sound') === 'off' }); await G.sound.init(); step('첫 화면');
   const pref = loadPref(); G.reduceMotion = pref.reduceMotion; G.homeProgress = pref.homeProgress; document.body.classList.toggle('motion-quiet', FAST || G.reduceMotion); G.sound.musicOn = pref.music; G.sound.sfx = pref.sfx;
@@ -1090,13 +1091,14 @@ function begin(node, rng) {
   G.run = new Run({ state: G.st, words: G.words, today: todayISO(), rng, boss: G.boss, scope: node.scope, items, tag: node.tag });
   G.reviewPlan = ['tile','monster','review'].includes(node.kind) ? {next:ORIGINALS_BETWEEN_PROMPTS,slot:G.st.runs.length} : null;
   clearPresentation(); G.displayBoss = displayMonster(node, G.run.queue.length); G.ending = false; G.view = 'card'; band(true); G.shieldSeen = 0; G.sound.sfxPlay('step'); G.sound.scene(['castle', 'bat', 'finale'].includes(node.kind) ? 'castle' : 'study', node.kind === 'finale' ? { variant: 'continent-castle' } : {});
+  G.thief = { pending: new Set(), stolen: 0, recovered: 0 };
   G.roadAt = 0; const road = deliveryRoad(node);
   $('#app').innerHTML = `<div class="run${road ? ' road-run' : ''}">
   <header class="hud"><button class="x" data-act="quit" aria-label="그만하기">✕</button>
     <div class="boss monster-panel ${['castle','finale'].includes(node.kind) ? 'guardian' : ''}"><span class="boss-emoji" id="boss"></span><div class="monster-health"><b>몬스터 체력</b><div class="hpbar" role="progressbar" aria-label="몬스터 체력"><i id="hp"></i></div><span id="hp-count"></span><small id="monster-hint"></small></div><span class="floater" id="floater"></span></div>
     <div class="combo" id="combo"></div><div class="left" id="left"></div></header>${road}
   <section class="stage"><div class="card" id="card"></div></section>
-  <footer class="actions" id="actions"></footer><div class="card-motion"></div></div>`;
+  <footer class="actions" id="actions"></footer><div class="card-motion"></div>${road ? '<div class="thief-flight" aria-hidden="true" hidden></div>' : ''}</div>`;
   const rider = $('.road-rider');
   if (rider) {
     rider.addEventListener('transitionstart', () => rider.classList.add('walking'));
@@ -1121,13 +1123,14 @@ function deliveryRoad(node, arrived = false, cleared = false) {
     : spr(G.displayBoss.id,64);
   const rider = arrived ? courier('walk1',96) : '<span class="road-step">'+courier('walk1',96)+courier('walk2',96)+'</span>';
   const progress = arrived ? 1 : G.roadAt || 0;
-  return `<div class="delivery-road" role="img" aria-label="${arrived ? '목적지 도착' : '배달 길'}" data-kind="${node.kind}">
+  return `<div class="delivery-road" role="group" aria-label="${arrived ? '목적지 도착' : '배달 길'}" data-kind="${node.kind}">
     <svg class="road-ground" aria-hidden="true" width="100%" height="100%"><defs>
       <pattern id="road-grass" width="32" height="32" patternUnits="userSpaceOnUse"><use href="#t-grass" width="32" height="32"/></pattern>
       <pattern id="road-path" width="32" height="32" patternUnits="userSpaceOnUse"><use href="#t-path" width="32" height="32"/></pattern>
     </defs><rect width="100%" height="100%" fill="url(#road-grass)"/><rect y="100%" transform="translate(0 -34)" width="100%" height="32" fill="url(#road-path)"/></svg>
     <div class="road-track"><span class="road-flag first">${anim('flag-a','flag-b',32)}</span><span class="road-flag second">${anim('flag-a','flag-b',32)}</span>
-    <span class="road-goal">${goal}</span><span class="road-rider" style="left:${progress * 100}%">${rider}</span></div></div>`;
+    <span class="road-goal">${goal}</span><span class="road-rider" style="left:${progress * 100}%">${rider}</span>${arrived ? '' : `<span class="road-thief" hidden>${letterBat(48)}</span>`}</div>
+    ${arrived ? '' : '<span class="thief-status" role="status"></span>'}</div>`;
 }
 
 function displayMonster(node,N) {
@@ -1148,6 +1151,7 @@ function paintHud() {
   if (rider) {
     G.roadAt = roadProgress(G.run.stats.cards, G.run.left, G.roadAt || 0);   // the share of the run done, never back (road.js)
     rider.style.left = G.roadAt * 100 + '%';
+    if (G.thief.pending.size) $('.road-thief').style.left = (G.roadAt + 1) * 50 + '%';
     if ([3, 5, 10].includes(combo) && document.getElementById('c024-combo-' + combo)) {
       streak = `<span class="road-badge" role="img" aria-label="연속 ${combo}">${spr('c024-combo-' + combo,48)}</span>`;
     }
@@ -1204,12 +1208,98 @@ function front(it, w) {
 }
 // A word the child marked as unknown is not asked again: one button shows the meaning (judge(false)).
 function judgeButtons(it) { $('#actions').innerHTML = it?.taught ? `<button class="act yes see" data-act="no">뜻 보기</button>` : `<button class="act no" data-act="no">몰라요</button><button class="act yes" data-act="yes">알아요</button>`; }
+function letterBat(size) {
+  return `<span class="letter-bat" aria-hidden="true">${anim('bat-a','bat-b',size)}${spr('c024-sealed-letter',size,'bat-letter')}</span>`;
+}
+
+function showThiefResult(res, card, picked) {
+  const track = $('.road-track');
+  if (!track) return false;
+  const { queue, i, current } = G.run;
+  const { pending } = G.thief;
+  const id = current.id;
+  let event;
+  if (res.ok && pending.delete(id)) {
+    G.thief.recovered++;
+    event = 'recovered';
+  } else if (res.said === 'wrong' && pending.has(id)) {
+    event = 'escaped';
+  } else if (G.reviewPrompt?.type !== 'meaning-to-word' && canSteal(queue, i, res.said, isSight(res.word))) {
+    pending.add(id);
+    G.thief.stolen++;
+    event = 'stolen';
+  }
+  if (!event) return false;
+
+  const sign = $('.thief-status');
+  const note = { stolen: '', recovered: '되찾았어요!', escaped: '박쥐가 도망갔어요!' }[event];
+  const left = pending.size ? `되찾을 편지 ${pending.size}` : '';
+  sign.textContent = [note, left].filter(Boolean).join(' · ');
+  const bat = $('.road-thief');
+  bat.hidden = !pending.size;
+  if (pending.size) bat.style.left = (G.roadAt + 1) * 50 + '%';
+  if (FAST || motionOff()) return true;
+  const source = (card.querySelector(`.opt[data-i="${picked}"]`) || card).getBoundingClientRect();
+  const caught = event === 'recovered' && card.classList.contains('bat-chase');
+  if (event === 'recovered' && G.run.left === 1 && !G.reviewPrompt) {
+    G.thief.finalCatch = { source, caught };
+  } else {
+    flyThief(event, source, caught);
+  }
+  return true;
+}
+
+function flyThief(event, source, caught) {
+  const flight = $('.thief-flight');
+  if (!flight?.animate) return;
+  flight.getAnimations().forEach(animation => animation.cancel());
+  const recovered = event === 'recovered';
+  const goal = $(recovered ? '.road-rider' : event === 'escaped' ? '.road-goal' : '.road-thief');
+  const end = goal.getBoundingClientRect();
+  const point = (rect, y = 0) => `translate(${rect.left + rect.width / 2 - 24}px,${rect.top + rect.height / 2 - 24 + y}px)`;
+  flight.innerHTML = recovered ? spr('c024-sealed-letter',48) : letterBat(48);
+  if (caught) {
+    const falling = document.createElement('span');
+    falling.className = 'thief-flight';
+    falling.setAttribute('aria-hidden', 'true');
+    falling.innerHTML = anim('bat-a','bat-b',48);
+    flight.after(falling);
+    const fall = falling.animate([
+      { transform: point(source), opacity: 1 },
+      { transform: point(source, 36), opacity: 0 },
+    ], { duration: 280 });
+    fall.onfinish = () => falling.remove();
+  }
+  flight.hidden = false;
+  const animation = flight.animate([
+    { transform: point(source) },
+    { transform: point(end, recovered ? Math.min(16, end.height / 4) : 0) },
+  ], { duration: 380, easing: 'ease-out' });
+  animation.onfinish = () => { flight.hidden = true; };
+}
+
+const previousReply = new Map();
+function runReply(node) {
+  const reply = chooseReply(node.kind, G.st.runs, previousReply.get(G.pid));
+  previousReply.set(G.pid, reply);
+  const { stolen, recovered } = G.thief;
+  return `<div class="run-reply"><span class="reply-picture" role="img" aria-label="도착 답장">${spr('c024-reply-' + reply,96)}</span>${stolen ? `<b>되찾은 편지 ${recovered}/${stolen}</b>` : ''}</div>`;
+}
+
 function optionButtons(it) {
   const prompt = G.reviewPrompt;
   const english = prompt ? !prompt.sentence : isSight(G.byId[it.id]);
   const choices = prompt?.choices || it.options.map((o,i) => ({label:o.ko,i}));
-  $('#actions').innerHTML = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${esc(label)}</button>`).join('')}</div>
-    <button class="link" data-act="opt" data-i="-1">몰라요</button>`;
+  const chase = canChase(it, G.thief.pending.has(it.id), prompt, english);
+  const optionList = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${chase ? letterBat(64) : ''}<span>${esc(label)}</span></button>`).join('')}</div>`;
+  if (chase) {
+    const card = $('#card');
+    card.classList.add('bat-chase');
+    $('#tag').textContent = '편지를 되찾아요';
+    card.insertAdjacentHTML('beforeend', optionList);
+    fitCardWord();
+  }
+  $('#actions').innerHTML = (chase ? '' : optionList) + '<button class="link" data-act="opt" data-i="-1">몰라요</button>';
 }
 const lock = (on) => document.querySelectorAll('.act').forEach((b) => { b.disabled = on; });
 async function speak(force) {
@@ -1249,7 +1339,7 @@ function onJudge(know) {
 }
 function onPick(i) {
   if (G.busy || G.view !== 'card') return;
-  reveal(G.run.pick(i));                                 // the card back shows the right answer; the options are cleared
+  reveal(G.run.pick(i), i);                                 // the card back shows the right answer; the options are cleared
 }
 function playCardMotion(res, line) {
   const layer = $('.card-motion');
@@ -1264,7 +1354,7 @@ function playCardMotion(res, line) {
   const note = G.reviewPrompt ? '' : `<span class="last-answer">${esc(res.word.ko || res.word.form)}${line ? ' · ' + esc(line) : ''}</span>`;
   layer.innerHTML = `${note}<span class="mail-flight ${motionOff() ? 'brief-flight' : ''}"><span class="thrower">${courier('throw',58)}</span>${spr('c014-mail',28,'air-mail')}${two ? spr('c014-mail',25,'air-mail second') + spr('c014-star',30,'combo-glint') : ''}</span>`;
 }
-function reveal(res) {
+function reveal(res, picked) {
   G.busy = true; lock(true); save(); const w = res.word; const card = $('#card'); const shielded = G.run.shieldUsed > (G.shieldSeen || 0); G.shieldSeen = G.run.shieldUsed;
   const up = res.grade && res.grade.to > res.grade.from ? res.grade.to : 0; const sight = isSight(w);
   const line = res.ok ? (up ? `${GRADE[up]} 카드!` : res.verified ? '확인 성공!' : '') : res.said === 'wrong' ? (sight ? '이 글자예요' : '이 뜻이에요') : '이제 배워요';
@@ -1285,7 +1375,8 @@ function reveal(res) {
   else G.sound.blip(res.said === 'wrong' && !shielded ? 'miss' : shielded ? 'shield' : 'retry');
   if (up) setTimeout(() => G.sound.jingle('grade'), 250);
   paintHud();
-  playCardMotion(res, line);
+  if (showThiefResult(res, card, picked)) $('.card-motion').replaceChildren();
+  else playCardMotion(res, line);
   if (res.ok && !prompt) { $('#actions').innerHTML = ''; if (FAST) G.timer = setTimeout(next, 30); else next(); }
   else {                                                 // misses wait for Next; new checks briefly show the meaning after a correct answer
     $('#actions').innerHTML = `<button class="act goon" data-act="next" id="goon">다음 ▶</button>`;
@@ -1338,10 +1429,17 @@ function endRun(reason) {
   if (go[0] === 'today' && G.world && !G.readonly && !G.stormEv && !stormBlocks(G.st, G.world.id, G.ix)) { const after = worldView(G.ix, G.world, G.st, todayISO());
     if (after.monster.present && node.kind !== 'monster' && !after.bat.full) { go = ['chain', `몬스터가 나타났어요! 물리치면 별 2배`]; goId = 'monster'; }
     else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
-  $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : ''}${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
+  const road = reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : '';
+  const reply = reason === 'done' && rec.cards ? runReply(node) : '';
+  $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${reply ? `<div class="delivery-result">${road}${reply}</div>` : ''}${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
   <div class="tiles"><div class="result-cards">${resultCards}</div><div><b>1</b><span>몬스터와 한 판</span></div><div><b>${rec.learned}</b><span>새로 배운 카드</span></div></div>
   ${ups.length ? `<p class="mut">등급이 오른 카드</p><div class="minis">${ups.map((c) => miniCard(G.byId[c.id], c.to)).join('')}</div>` : ''}
   <button class="go" data-act="${go[0]}" data-id="${esc(goId)}">${esc(go[1])}</button>${go[0] !== 'today' ? '<p><button class="link" data-act="today">지도에서 보기</button></p>' : ''}</div>`;
+  if (road && G.thief.finalCatch) {
+    const { source, caught } = G.thief.finalCatch;
+    $('#app').insertAdjacentHTML('beforeend','<div class="thief-flight" aria-hidden="true" hidden></div>');
+    flyThief('recovered', source, caught);
+  }
   G.run = null; G.node = null;
   G.sound.scene(musicOf(w), { worldId: w.id });
   const jg = celebration ? (ww.key ? 'world-fanfare' : 'continent-fanfare') : batNow ? 'bat' : ww.key || ww.finale?.pass ? 'victory' : ww.cleared || rw.monster || rw.bat?.done ? 'clear' : rw.item ? 'item' : null; if (jg) later(() => G.sound.jingle(jg), 150);

@@ -1,5 +1,6 @@
 // Browser test for the flashcard prototype (cards/). Run: node tests/cards_e2e.cjs
 const { chromium } = require('playwright');
+const { isDeepStrictEqual } = require('node:util');
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const PORT = 8091; const BASE = `http://localhost:${PORT}/`;
@@ -169,10 +170,13 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('the bat test is 25 check cards over the words just met', batQ.length === 25 && batQ.every((x) => x.startsWith('check:')), batQ.length + ' ' + batQ[0]);
   await w1.click('[data-act=quit]'); await w1.waitForSelector('.tiles');
   ok('C024: leaving a run never shows arrival', await w1.locator('.delivery-road').count()===0);
+  ok('C024 thief: leaving a run shows no reply',await w1.locator('.run-reply').count()===0);
   ok('leaving the test early keeps the gauge full', /박쥐가 남았어요/.test(await w1.textContent('h1')) && (await state(w1, 'daughter')).map.bat.fill === 40);
   await w1.click('[data-act=bat-go]'); await w1.waitForSelector(READY); await play(w1); await w1.waitForSelector('.tiles');
   ok('C024: completing the bat run opens the same door', await w1.locator('.road-goal use[href="#c011-door-open"]').count()===1);
   const batDone = await state(w1, 'daughter');
+  ok('C024 thief: a completed bat test shows a reply without counting words that never return',
+    await w1.locator('.run-reply .reply-picture').count()===1 && await w1.locator('.run-reply b').count()===0);
   ok('passing the test empties the gauge and raises the capacity to 50', /박쥐를 쫓아냈어요/.test(await w1.textContent('h1')) && batDone.map.bat.fill === 0 && batDone.map.bat.cap === 50 && batDone.runs.at(-1).tag === 'bat', JSON.stringify(batDone.map.bat));
   ok('F10: a bat test with no reviews left over says the gauge goes back to 0', /박쥐 게이지가 0으로 돌아가요/.test(await w1.textContent('.page')));
   await toMap(w1);
@@ -2022,6 +2026,20 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     });
     ok(`C024: card and choices retain size and clearance at ${width}x${height}`, fits);
   }
+  await warmupRounds();
+  const specialCard = await formPage.evaluate(()=>({
+    id:window.__cards.run.current.id, mode:document.querySelector('#card').dataset.prompt
+  }));
+  await reviewFixture([...warmup,'bread',...rest], 0);
+  await formPage.evaluate(id=>{ window.__cards.thief.pending.add(id); window.__cards.thief.stolen=1; },specialCard.id);
+  await warmupRounds();
+  ok('C024 thief: a returning C022 card keeps its special format and ordinary controls',
+    specialCard.mode!=='original' && await mode()===specialCard.mode &&
+    await formPage.locator('#actions .opt').count()>0 && await formPage.locator('.bat-chase').count()===0);
+  await answerRight();
+  ok('C024 thief: the ordinary C022 answer also returns a pending letter',
+    /되찾았어요/.test(await formPage.textContent('.thief-status')));
+  await reviewFixture([...warmup,'bread',...rest], 0);
   const badgeSteps = [];
   for (let count=1; count<=11; count++) {
     await answerRight();
@@ -2037,6 +2055,130 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
       [...document.querySelectorAll('.delivery-road *')].every(el=>getComputedStyle(el).animationName==='none' && getComputedStyle(el).transitionDuration==='0s') &&
       getComputedStyle(document.querySelector('.road-flag .spr+.spr')).opacity==='0'));
   await formCtx.close();
+
+  const thiefCtx = await browser.newContext({viewport:{width:1024,height:768},hasTouch:true,reducedMotion:'reduce'});
+  const chase = await open(thiefCtx,'today=2026-11-12&triage=off&seed=9&sound=off&fast=1');
+  const thiefShots = '/tmp/c024-thief-screens';
+  fs.mkdirSync(thiefShots,{recursive:true});
+  const chaseShot = async (name) => {
+    for (const [width,height] of [[1024,768],[768,1024]]) {
+      await chase.setViewportSize({width,height});
+      await chase.screenshot({path:`${thiefShots}/${name}-${width}x${height}.png`,animations:'disabled'});
+    }
+  };
+  const answerUntil = async selector => {
+    for (let i=0;i<70;i++) {
+      await chase.waitForSelector(READY);
+      if (await chase.locator(selector).count()) return;
+      const it=await cur(chase);
+      if (!it) break;
+      await answer(chase,it.form==='check'||it.verifying?`.opt[data-i="${it.ans}"]`:'.act.yes');
+    }
+    throw Error('Chase fixture did not reach '+selector);
+  };
+  const reachChase = async (capture) => {
+    await chase.click('[data-act=pick][data-id=son]');
+    await startNode(chase,'A1');
+    await chase.click('[data-act=no]');
+    await chase.locator('#card.back').waitFor();
+    if (capture) ok('C024 thief: an honest unknown schedules practice without stealing a letter',
+      await chase.locator('.road-thief').isHidden() && (await chase.textContent('.thief-status'))==='');
+    await nextCard(chase).click();
+    await chase.waitForSelector(READY);
+    await chase.evaluate(()=>{
+      const run=window.__cards.run;
+      const rng=run.rng;
+      run.rng=()=>0;
+      document.querySelector('.act.yes').click();
+      run.rng=rng;
+    });
+    const missed = await cur(chase);
+    await chase.locator(`.opt[data-i="${(missed.ans+1)%3}"]`).tap();
+    await chase.locator('#card.back').waitFor();
+    if (capture) ok('C024 thief: a missed verification with a same-run retry puts one bat on the road',
+      await chase.locator('.road-thief').isVisible() && await chase.textContent('.thief-status')==='되찾을 편지 1');
+    if (capture) await chaseShot('miss');
+    await nextCard(chase).click();
+    await chase.waitForSelector(READY);
+    await answer(chase,'.act.no');
+    // Ordinary rehearing of this word can also recover a letter. Leave it for the final meaning check here.
+    for (let i=0;i<70;i++) {
+      await chase.waitForSelector(READY);
+      if (await chase.locator('.bat-chase').count()) break;
+      const it=await cur(chase);
+      if (!it) throw Error('Missing chase for '+missed.id);
+      await answer(chase,it.form==='check'||it.verifying?`.opt[data-i="${it.ans}"]`:it.id===missed.id?'.act.no':'.act.yes');
+    }
+    return missed;
+  };
+  const missed = await reachChase(true);
+  const replay = await cur(chase);
+  ok('C024 thief: three bat choices use the original labels, indices and species',
+    replay?.id===missed.id && await chase.evaluate(()=>{
+      const options=window.__cards.run.current.options;
+      const choices=[...document.querySelectorAll('#card .opt')];
+      return choices.length===3 && choices.every((button,i)=>+button.dataset.i===i && button.textContent===options[i].ko &&
+        !!button.querySelector('use[href="#bat-a"]') && !!button.querySelector('use[href="#c024-sealed-letter"]')) &&
+        !document.querySelector('#actions .opt');
+    }));
+  for (const [width,height] of [[1024,768],[768,1024]]) {
+    await chase.setViewportSize({width,height});
+    ok(`C024 thief: all three bat buttons fit within the card at ${width}x${height}`,await chase.evaluate(()=>{
+      const bounds=document.querySelector('.bat-chase').getBoundingClientRect();
+      return bounds.bottom<=innerHeight && [...document.querySelectorAll('.bat-chase .opt')].every(button=>{
+        const box=button.getBoundingClientRect();
+        return box.left>=bounds.left && box.right<=bounds.right && box.top>=bounds.top && box.bottom<=bounds.bottom;
+      });
+    }));
+  }
+  ok('C024 thief: reduced motion keeps the letter bat still',
+    await chase.locator('.bat-chase .letter-bat .spr').first().evaluate(e=>getComputedStyle(e).animationName==='none') &&
+    await chase.locator('.thief-flight').isHidden());
+  await chaseShot('chase');
+  // Answer normally once, then use the same saved fixture to answer the same in-card option.
+  const rect = await chase.locator('.bat-chase').boundingBox();
+  const fixture = await chase.evaluate(()=>{
+    const g=window.__cards, run=g.run;
+    const expected=Object.create(Object.getPrototypeOf(run));
+    Object.assign(expected,structuredClone(Object.fromEntries(Object.entries(run).filter(([key])=>!['now','rng'].includes(key)))));
+    expected.now=()=>Date.parse('2026-11-12T10:00:00Z');
+    expected.rng=()=>.5;
+    expected.pick(run.current.options.findIndex(o=>o.id===run.current.id));
+    return { event:expected.s.log.at(-1), word:expected.s.words[run.current.id], stars:expected.stats.stars };
+  });
+  await chase.locator(`#card .opt[data-i="${replay.ans}"]`).tap();
+  const actual = await chase.evaluate(id=>({ event:window.__cards.st.log.at(-1),word:window.__cards.st.words[id],stars:window.__cards.run?.stats.stars ?? window.__cards.st.runs.at(-1).stars }),replay.id);
+  delete actual.event.t; delete fixture.event.t; delete actual.event.ms; delete fixture.event.ms;
+  delete actual.word.at; delete fixture.word.at;
+  ok('C024 thief: a correct bat uses Run.pick records and recovers the same letter', !!rect &&
+    isDeepStrictEqual(actual,fixture) && await chase.locator('.thief-status').evaluate(e=> /되찾았어요/.test(e.textContent)) &&
+    await chase.locator('.road-thief').isHidden());
+  await chaseShot('recovered');
+  await answerUntil('.tiles');
+  ok('C024 thief: completion shows one reply and recovered count with map action ready',
+    await chase.locator('.run-reply .reply-picture').count()===1 &&
+    await chase.locator('.run-reply').textContent()==='되찾은 편지 1/1' &&
+    await chase.locator('.page .go').isEnabled() &&
+    await chase.locator('.run-reply').evaluate(e=>getComputedStyle(e).animationName==='none'));
+  await chaseShot('reply');
+  await chase.goto(BASE+'?set=demo&today=2026-11-12&triage=off&seed=9&sound=off&fast=1&nosync=1&storm=off');
+  await chase.waitForSelector('.profiles');
+  await chase.evaluate(async()=>{
+    const {newState}=await import('./js/deck.js');
+    localStorage.setItem('cards.v0.p.son',JSON.stringify(newState('son')));
+  });
+  await reachChase(false);
+  const retry = await cur(chase);
+  await chase.locator(`#card .opt[data-i="${(retry.ans+1)%3}"]`).tap();
+  await chase.locator('#card.back.learn').waitFor();
+  ok('C024 thief: a wrong bat escapes, keeps the letter pending and reveals the ordinary meaning',
+    /박쥐가 도망갔어요.*되찾을 편지 1/.test(await chase.textContent('.thief-status')) &&
+    /이 뜻이에요/.test(await chase.textContent('#card.back')) && await nextCard(chase).isEnabled());
+  await nextCard(chase).click();
+  await answerUntil('.tiles');
+  ok('C024 thief: an unrecovered letter has no penalty and is counted once in the reply',
+    await chase.locator('.run-reply').textContent()==='되찾은 편지 0/1' && await chase.locator('.page .go').isEnabled());
+  await thiefCtx.close();
 
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();
