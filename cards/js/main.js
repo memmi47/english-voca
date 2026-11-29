@@ -11,6 +11,7 @@ import { STORM, indexForms, formDone, hereOf, stormOf, stormBlocks, stormRelease
 import { ORIGINALS_BETWEEN_PROMPTS, reviewPrompt } from './study_prompts.js';
 import { roadProgress } from './road.js';
 import { canSteal, canChase, chooseReply } from './thief.js';
+import { studyEvents, studyEvent, answerEvent } from './events.js';
 
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -204,7 +205,7 @@ async function boot() {
   step('그림'); await loadSprites(); await loadSprites('assets/postal/motion/sprites.svg'); await loadSprites('assets/postal/atlas/sprites.svg'); await loadSprites('assets/postal/wardrobe/sprites.svg'); await loadSprites('assets/postal/kids/sprites.svg'); await loadSprites('assets/postal/feedback/sprites.svg'); await loadSprites('assets/postal/stamps/sprites.svg'); if (G.pack) await loadSprites(G.pack); if (STORM.on) await loadStormSprites(); G.meta = loadMeta();   // the world file may bring its own boss sprites
   if (ITEM_TIERS_FROM) await loadSprites('assets/postal/item-tiers/sprites.svg');
   await loadSprites('assets/postal/carry/sprites.svg');
-  await Promise.all(['badges','thief'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)));
+  await Promise.all(['badges','thief','events'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)));
   addFaces();
   step('소리 목록'); G.sound = new Sound({ off: qs.get('sound') === 'off' }); await G.sound.init(); step('첫 화면');
   const pref = loadPref(); G.reduceMotion = pref.reduceMotion; G.homeProgress = pref.homeProgress; document.body.classList.toggle('motion-quiet', FAST || G.reduceMotion); G.sound.musicOn = pref.music; G.sound.sfx = pref.sfx;
@@ -1092,11 +1093,13 @@ function begin(node, rng) {
   G.reviewPlan = ['tile','monster','review'].includes(node.kind) ? {next:ORIGINALS_BETWEEN_PROMPTS,slot:G.st.runs.length} : null;
   clearPresentation(); G.displayBoss = displayMonster(node, G.run.queue.length); G.ending = false; G.view = 'card'; band(true); G.shieldSeen = 0; G.sound.sfxPlay('step'); G.sound.scene(['castle', 'bat', 'finale'].includes(node.kind) ? 'castle' : 'study', node.kind === 'finale' ? { variant: 'continent-castle' } : {});
   G.thief = { pending: new Set(), stolen: 0, recovered: 0 };
+  G.events = studyEvents(node.kind, node.tag, todayISO());
   G.roadAt = 0; const road = deliveryRoad(node);
   $('#app').innerHTML = `<div class="run${road ? ' road-run' : ''}">
   <header class="hud"><button class="x" data-act="quit" aria-label="그만하기">✕</button>
     <div class="boss monster-panel ${['castle','finale'].includes(node.kind) ? 'guardian' : ''}"><span class="boss-emoji" id="boss"></span><div class="monster-health"><b>몬스터 체력</b><div class="hpbar" role="progressbar" aria-label="몬스터 체력"><i id="hp"></i></div><span id="hp-count"></span><small id="monster-hint"></small></div><span class="floater" id="floater"></span></div>
     <div class="combo" id="combo"></div><div class="left" id="left"></div></header>${road}
+  ${G.events ? `<div class="event-hud"><span id="fever-status" role="status"></span><span class="study-event-fx" aria-live="polite"></span></div><div class="fever-sky" aria-hidden="true"><svg class="spr" viewBox="0 0 48 48" preserveAspectRatio="none"><use href="#c024-fever-sky"/></svg></div>` : ''}
   <section class="stage"><div class="card" id="card"></div></section>
   <footer class="actions" id="actions"></footer><div class="card-motion"></div>${road ? '<div class="thief-flight" aria-hidden="true" hidden></div>' : ''}</div>`;
   const rider = $('.road-rider');
@@ -1290,20 +1293,65 @@ function runReply(node) {
   return `<div class="run-reply"><span class="reply-picture" role="img" aria-label="도착 답장">${reply === 'upside-stamp' ? `<span class="reply-upside">${spr('bat-a',64)}${spr('stamp',40)}</span>` : spr('c024-reply-' + reply,96)}</span>${stolen ? `<b>되찾은 편지 ${recovered}/${stolen}</b>` : ''}</div>`;
 }
 
+function paintStudyEvents() {
+  const events = G.events;
+  if (!events) return;
+  const active = events.feverLeft > 0;
+  const run = $('.run');
+  run.classList.toggle('fever-active', active);
+  run.classList.toggle('fever-choices', active && ['fever','chase'].includes(G.cardEvent));
+  const status = $('#fever-status');
+  const text = active ? `피버 ${4 - events.feverLeft}/3 · 별 ×2` : '';
+  if (status.textContent !== text) status.textContent = text;
+}
+
+function showEventEffect(effect, picked) {
+  const layer = $('.study-event-fx');
+  if (!layer) return;
+  const turn = String(G.run.i);
+  const source = effect === 'hit' ? $(`#card .opt[data-i="${picked}"]`) : $('#card .chest-icon');
+  if (effect) {
+    const hit = effect === 'hit';
+    const message = hit ? '명중!' : effect === 'star' ? '보물 상자 · 별 +3' : `보물 상자 · ${ITEMS[effect].name}`;
+    const art = hit ? spr('c024-paper-shot',48,'event-shot') + spr('c024-hit',48,'event-hit')
+      : ['shake', 'open'].map(pose => spr('c024-chest-' + pose,48,'chest-' + pose)).join('') + spr('c024-loot-' + effect,48,'event-loot');
+    layer.innerHTML = `<span class="event-motion ${hit ? 'shot' : 'opened'}">${art}</span><b>${message}</b>`;
+    if (source && !motionOff()) {
+      const origin = source.getBoundingClientRect();
+      const shot = $('.event-motion');
+      shot.style.setProperty('--aim-x', `${origin.left + origin.width / 2 - innerWidth / 2}px`);
+      shot.style.setProperty('--aim-y', `${origin.top + origin.height / 2 - shot.getBoundingClientRect().top}px`);
+    }
+    later(() => {
+      if (layer.isConnected && layer.dataset.answer === turn) layer.replaceChildren();
+    }, 1250);
+    layer.dataset.answer = turn;
+  }
+}
+
 function optionButtons(it) {
   const prompt = G.reviewPrompt;
   const english = prompt ? !prompt.sentence : isSight(G.byId[it.id]);
   const choices = prompt?.choices || it.options.map((o,i) => ({label:o.ko,i}));
-  const chase = canChase(it, G.thief.pending.has(it.id), prompt, english);
-  const optionList = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${chase ? letterBat(64) : ''}<span>${esc(label)}</span></button>`).join('')}</div>`;
-  if (chase) {
-    const card = $('#card');
-    card.classList.add('bat-chase');
-    $('#tag').textContent = '편지를 되찾아요';
+  const sight = isSight(G.byId[it.id]);
+  const eligible = canChase(it, true, prompt, sight);
+  const chase = eligible && G.thief.pending.has(it.id);
+  G.cardEvent = studyEvent(G.events, G.run.stats.cards, { chase, meaning: !sight, ordinary: eligible && it.role !== 'new' });
+  const fever = G.cardEvent === 'fever' && eligible;
+  const inCard = chase || fever;
+  const fleet = fever ? G.world.bossSprites?.filter(id => document.getElementById(id)) || [] : [];
+  const optionList = `<div class="opts${prompt?.contrast ? ' two-options' : ''}">${choices.map(({label,i}) => `<button class="act opt${english ? ' en' : ''}${label.length >= 15 ? ' long-option' : ''}" ${english ? 'lang="en"' : ''} data-act="opt" data-i="${i}">${chase ? letterBat(64) : fever ? spr(fleet[i % fleet.length] || G.displayBoss.id,64,'fever-target') : ''}<span>${esc(label)}</span></button>`).join('')}</div>`;
+  const card = $('#card');
+  if (inCard) {
+    card.classList.add(chase ? 'bat-chase' : 'fever-shot');
+    $('#tag').textContent = chase ? '편지를 되찾아요' : '피버! 뜻을 골라요';
     card.insertAdjacentHTML('beforeend', optionList);
     fitCardWord();
+  } else if (G.cardEvent === 'chest') {
+    card.classList.add('chest-card');
+    card.insertAdjacentHTML('beforeend',`<span class="chest-icon" role="img" aria-label="보물 상자">${spr('c024-chest-closed',64)}</span>`);
   }
-  $('#actions').innerHTML = (chase ? '' : optionList) + '<button class="link" data-act="opt" data-i="-1">몰라요</button>';
+  $('#actions').innerHTML = (inCard ? '' : optionList) + '<button class="link" data-act="opt" data-i="-1">몰라요</button>';
 }
 const lock = (on) => document.querySelectorAll('.act').forEach((b) => { b.disabled = on; });
 async function speak(force) {
@@ -1326,8 +1374,9 @@ function showCard() {
     plan.next = turn + ORIGINALS_BETWEEN_PROMPTS + 1;
     plan.slot++;
   }
+  G.cardEvent = null;
   front(it, w); if (it.form === 'check') optionButtons(it); else judgeButtons(it);
-  paintHud(); $('#card').classList.add('in');
+  paintStudyEvents(); paintHud(); $('#card').classList.add('in');
   if (G.reviewPrompt) {
     G.sound.stop();
     it.fmt = G.reviewPrompt.type;
@@ -1338,7 +1387,7 @@ function showCard() {
 function onJudge(know) {
   if (G.busy || G.view !== 'card') return; G.sound.sfxPlay('flip'); const it = G.run.current;
   const res = G.run.judge(know);
-  if (res.next === 'verify') { front(it, G.byId[it.id]); optionButtons(it); return; }
+  if (res.next === 'verify') { front(it, G.byId[it.id]); optionButtons(it); paintStudyEvents(); return; }
   reveal(res);
 }
 function onPick(i) {
@@ -1378,8 +1427,11 @@ function reveal(res, picked) {
     if (G.run.items.flame) setTimeout(() => G.sound.sfxPlay('flame'), 120); if (res.combo === 5) setTimeout(() => G.sound.sfxPlay('combo'), 160); }
   else G.sound.blip(res.said === 'wrong' && !shielded ? 'miss' : shielded ? 'shield' : 'retry');
   if (up) setTimeout(() => G.sound.jingle('grade'), 250);
+  const effect = answerEvent(G.events, G.cardEvent, G.run.stats.cards, res);
+  paintStudyEvents();
+  if (effect) showEventEffect(effect, picked);
   paintHud();
-  if (showThiefResult(res, card, picked)) $('.card-motion').replaceChildren();
+  if (showThiefResult(res, card, picked) || effect) $('.card-motion').replaceChildren();
   else playCardMotion(res, line);
   if (res.ok && !prompt) { $('#actions').innerHTML = ''; if (FAST) G.timer = setTimeout(next, 30); else next(); }
   else {                                                 // misses wait for Next; new checks briefly show the meaning after a correct answer
@@ -1397,7 +1449,7 @@ function endRun(reason) {
   clearTimeout(G.timer); G.sound.stop(); const run = G.run; const node = G.node; const rec = run.finish(reason); G.boss = { ...run.boss, day: todayISO(), pid: G.pid };
   const owned = ownedGear();
   const was = stormOf(G.st, G.ix); const heldBefore = !!node.wid && stormBlocks(G.st, node.wid, G.ix);
-  const rw = settleRun(G.st, node, run, rec, todayISO(), mulberry32(Date.now() % 1e9)); const ok = node.scope && node.scope.castle ? [...new Set(G.st.log.filter((e) => e.role === 'castle' && e.ok && Date.parse(e.t) >= run.startedAt).map((e) => e.id))] : [];   // the exam's right answers (for its word game)
+  const rw = settleRun(G.st, node, run, rec, todayISO(), mulberry32(Date.now() % 1e9), G.events?.bonus); const ok = node.scope && node.scope.castle ? [...new Set(G.st.log.filter((e) => e.role === 'castle' && e.ok && Date.parse(e.t) >= run.startedAt).map((e) => e.id))] : [];   // the exam's right answers (for its word game)
   const ww = settleWorld(G.ix, G.st, node, rec, todayISO(), { ok });
   stormAfter(node, rec, was, heldBefore); save(); G.sync?.flush().catch(() => {});
   const defeated = reason === 'done' && (!['castle','finale'].includes(node.kind) || (ww.castle || ww.finale)?.pass);
@@ -1406,8 +1458,13 @@ function endRun(reason) {
   const batNow = rw.batFull && !(node.kind === 'bat' && rw.bat.done);
   const title = { tile: ww.cleared ? '칸 클리어!' : `${n}판 끝!`, monster: rw.monster ? '몬스터를 물리쳤어요!' : '몬스터가 남았어요', castle: ww.key ? '성을 깼어요!' : ww.castle?.final ? '성 시험 통과!' : '성 시험 결과',
     finale: ww.finale?.final ? '큰 성 시험 통과!' : ww.finale?.pass ? '큰 성을 깼어요!' : '큰 성 시험 결과', bat: rw.bat?.done ? '박쥐를 쫓아냈어요!' : '박쥐가 남았어요', review: `${n}판 끝!` , practice: '연습 끝!'}[node.kind];
-  const lines = rw.stars > 0 ? [`<div class="gain">${spr('star', 32)} +${rw.stars}${rw.mult > 1 ? ` <em>(×${rw.mult})</em>` : ''}</div>`] : [];
-  if (rw.item) lines.push(`<div class="gain">${spr(ITEM_SPR[rw.item], 40)} ${ITEMS[rw.item].name}을 얻었어요</div><p class="mut small">지도 아래 아이템 가방에서 골라 다음 판에 써요.</p>`);
+  const lines = rw.stars > 0 ? [`<div class="gain">${spr('star', 32)} +${rw.stars}${rw.mult > 1 ? ` <em>(×${rw.mult})</em>` : ''}${rw.eventStars ? ` <small class="event-stars">(피버·상자 +${rw.eventStars})</small>` : ''}</div>`] : [];
+  const items = [...(rw.item ? [rw.item] : []), ...(rw.eventItems || [])];
+  for (const item of new Set(items)) {
+    const count = items.filter(id => id === item).length;
+    lines.push(`<div class="gain">${spr(ITEM_SPR[item],40)} ${ITEMS[item].name}${count > 1 ? ` ×${count}` : ''}을 얻었어요</div>`);
+  }
+  if (items.length) lines.push('<p class="mut small">지도 아래 아이템 가방에서 골라 다음 판에 써요.</p>');
   if (ww.key) lines.push(`<div class="gain" id="keygain">${spr('key', 32)} ${esc(w.key?.name || '열쇠')}를 얻었어요</div>`);
   if (ww.crown) lines.push(`<div class="gain" id="crowngain">${spr('crown', 32)} 이 세계의 왕관을 얻었어요</div>`);
   if (ww.key && w.outro) lines.push(`<p class="story">${esc(w.outro)}</p>`);
@@ -1435,10 +1492,18 @@ function endRun(reason) {
     else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
   const road = reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : '';
   const reply = reason === 'done' && rec.cards ? runReply(node) : '';
+  const effect = $('.study-event-fx');
+  const keepEffect = reason === 'done' && effect?.dataset.answer === String(run.i - 1) && effect.firstChild;
   $('#app').innerHTML = `<div class="page center ${celebration ? 'celebration' : ''}"><h1 class="title">${title}</h1>${reply ? `<div class="delivery-result">${road}${reply}</div>` : ''}${celebration ? `<div class="celebration-art">${spr(ww.key ? 'c011-castle-world' : 'c011-castle-continent',128)}<span class="celebration-key">${spr('key',48)}</span></div>` : defeated ? `<div class="monster-finished" data-hp="0" data-sprite="${G.displayBoss.id}">${spr(G.displayBoss.id,64)}${!FAST ? spr('c014-smoke',48,'defeat-cloud') + spr('c014-star',28,'defeat-star') : ''}<span>몬스터 체력 0/${G.displayBoss.N}</span></div>` : ''}${lines.join('')}${giftGain}
   <div class="tiles"><div class="result-cards">${resultCards}</div><div><b>1</b><span>몬스터와 한 판</span></div><div><b>${rec.learned}</b><span>새로 배운 카드</span></div></div>
   ${ups.length ? `<p class="mut">등급이 오른 카드</p><div class="minis">${ups.map((c) => miniCard(G.byId[c.id], c.to)).join('')}</div>` : ''}
   <button class="go" data-act="${go[0]}" data-id="${esc(goId)}">${esc(go[1])}</button>${go[0] !== 'today' ? '<p><button class="link" data-act="today">지도에서 보기</button></p>' : ''}</div>`;
+  if (keepEffect) {
+    const hud = document.createElement('div');
+    hud.className = 'event-hud';
+    hud.append(effect);
+    $('#app').append(hud);
+  }
   if (road && G.thief.finalCatch) {
     const { source, caught } = G.thief.finalCatch;
     $('#app').insertAdjacentHTML('beforeend','<div class="thief-flight" aria-hidden="true" hidden></div>');
