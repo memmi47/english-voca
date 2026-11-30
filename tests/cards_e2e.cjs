@@ -2720,6 +2720,190 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     await preview.click('[data-act=dev]');
   }
   await missionCtx.close();
+  // C-027: play a complete relay with a virtual clock, and exercise real media loads separately.
+  async function openRelay(ctx, setup = '', primeAudio = false) {
+    const p = await open(ctx, 'today=2026-11-30&seed=37&' + setup);
+    await p.click('[data-act=parent]');
+    await p.click('[data-act=dev]');
+    if (primeAudio) await p.evaluate(() => window.__cards.sound.unlock());
+    await p.selectOption('#dev-goto', 'd1-01');
+    await p.check('#dev-all');
+    await p.click('[data-act=dev-world]');
+    await p.waitForSelector('[data-act=node][data-id=bonus].open');
+    return p;
+  }
+  async function clockRelay(p) {
+    await p.clock.install({ time: new Date('2026-11-30T12:00:00Z') });
+    await p.clock.pauseAt(new Date('2026-11-30T12:00:01Z'));
+    await p.evaluate(() => document.querySelector('[data-act=node][data-id=bonus]').click());
+    await p.waitForSelector('.lt-run');
+  }
+  async function tapRelay(p, correct, wait, repeat = false) {
+    await p.evaluate(({ correct, repeat }) => {
+      const truth = window.__cards.lt.cur.truth;
+      const b = document.querySelector('[data-act=lt-' + (truth === correct ? 'yes' : 'no') + ']');
+      b.click();
+      if (repeat) b.click();
+    }, { correct, repeat });
+    await p.clock.runFor(wait);
+  }
+
+  const relayCtx = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'no-preference' });
+  const relayPage = await openRelay(relayCtx, 'sound=off');
+  await clockRelay(relayPage);
+  const relayLayouts = [];
+  for (const [width, height, cardX, cardY, buttonX, buttonY, buttonW] of [
+    [1024, 768, 212, 142, 82, 614, 422],
+    [768, 1024, 84, 270, 20, 870, 356],
+  ]) {
+    await relayPage.setViewportSize({ width, height });
+    const actual = await relayPage.evaluate(() => {
+      const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
+      const card = rect('#card'), no = rect('[data-act=lt-no]'), yes = rect('[data-act=lt-yes]');
+      const rail = rect('#lt-rail'), sky = rect('.lt-sky');
+      return {
+        boxes: [card, no, yes].map(({x, y, width, height}) => [x, y, width, height]),
+        separated: rail.top >= card.bottom + 8 && rail.bottom < no.top && sky.bottom < card.top,
+        friendly: document.querySelector('.lt-keeper svg [data-layer=identity]')?.getAttribute('href') === '#c017-scarf-son',
+        scene: window.__cards.sound.sceneId,
+      };
+    });
+    relayLayouts.push(actual.separated && actual.friendly && actual.scene === 'lightning' && isDeepStrictEqual(actual.boxes, [
+      [cardX, cardY, 600, 380], [buttonX, buttonY, buttonW, 130], [buttonX + buttonW + 16, buttonY, buttonW, 130],
+    ]));
+  }
+  ok('C027 B1: night relay leaves the card and both answer controls at their original coordinates in both viewports', relayLayouts.every(Boolean));
+
+  await relayPage.evaluate(() => {
+    const game = window.__cards;
+    window.relayFlashes = [];
+    new MutationObserver(batch => {
+      for (const m of batch) {
+        const kind = m.target.dataset.pulse;
+        if (!kind) {
+          window.relayFlashes.at(-1).duration = Date.now() - game.ltEnd + 60000 - window.relayFlashes.at(-1).at;
+          continue;
+        }
+        const e = m.target.querySelector(kind === 'sky' ? '.lt-sky' : '.lt-stroke');
+        const {width, height} = e.getBoundingClientRect();
+        window.relayFlashes.push({ at: Date.now() - game.ltEnd + 60000, kind, size: width * height });
+      }
+    }).observe(document.querySelector('.lt-run'), { subtree: true, attributes: true, attributeFilter: ['data-pulse'] });
+  });
+  await tapRelay(relayPage, true, 400, true);
+  const firstRelay = await relayPage.evaluate(() => ({
+    total: window.__cards.lt.total, score: window.__cards.lt.score, stage: document.querySelector('#lt-rail').dataset.stop,
+    best: !document.querySelector('#lt-surpassed').hidden,
+  }));
+  for (let i = 0; i < 3; i++) await tapRelay(relayPage, true, 400);
+  const stopBefore = await relayPage.getAttribute('#lt-rail', 'data-stop');
+  await tapRelay(relayPage, false, 400);
+  const wrongRelay = await relayPage.evaluate(() => [document.querySelector('#lt-status').textContent,
+    document.querySelector('#lt-rail').dataset.stop, document.querySelector('#lt-deliveries').textContent]);
+  for (let i = 0; i < 5; i++) await tapRelay(relayPage, true, 400);
+  const delivered = await relayPage.evaluate(() => ({
+    score: window.__cards.lt.score, total: window.__cards.lt.total, best: window.__cards.st.map.best,
+    stop: document.querySelector('#lt-rail').dataset.stop, packages: document.querySelector('#lt-deliveries').textContent,
+    status: document.querySelector('#lt-status').textContent,
+  }));
+  ok('C027 B2: a double tap counts once, a miss resets the streak, and five hits deliver without changing the score or best',
+    isDeepStrictEqual(firstRelay, { total: 1, score: 1, stage: '1', best: true }) &&
+    isDeepStrictEqual(wrongRelay, ['다시 보낼 편지', stopBefore, '0']) &&
+    isDeepStrictEqual(delivered, { score: 9, total: 10, best: 0, stop: '3', packages: '1', status: '번개 배달 완료!' }));
+
+  for (let i = 0; i < 80; i++) await tapRelay(relayPage, true, 160, true);
+  await relayPage.clock.runFor(await relayPage.evaluate(() => window.__cards.ltEnd - Date.now() - 900));
+  const relayReport = await relayPage.evaluate(() => ({
+    flashes: window.relayFlashes, clock: document.querySelector('#lt-clock').textContent,
+    last: !document.querySelector('#lt-last').hidden, total: window.__cards.lt.total,
+    backdrop: getComputedStyle(document.querySelector('.lt-night')).filter,
+  }));
+  const flashGaps = relayReport.flashes.slice(1).map((f, i) => f.at - relayReport.flashes[i].at);
+  ok('C027 B3: the three localized flashes last 120ms and share a cap of three starts in any rolling second',
+    ['answer','delivery','sky'].every(type => relayReport.flashes.some(f => f.kind === type)) &&
+    relayReport.flashes.every((f, i, all) => f.duration === 120 && f.size > 0 && f.size < 10000 &&
+      (i < 3 || f.at - all[i - 3].at >= 1000)) && Math.min(...flashGaps) >= 350 &&
+    relayReport.backdrop === 'none' && relayReport.total === 90, 'minimum ' + Math.min(...flashGaps) + 'ms');
+  const skyByPhase = [0, 50000].map(start => {
+    const times = relayReport.flashes.filter(f => f.kind === 'sky' && (f.at < 50000) === (start === 0)).map(f => f.at);
+    return times.map((t, i) => t - (i ? times[i - 1] : start));
+  });
+  ok('C027 B4: distant lightning uses the 8–12s and final 4–6s intervals; the final-ten marker persists',
+    skyByPhase[0].length >= 4 && skyByPhase[1].length >= 1 &&
+    skyByPhase.every((gaps, i) => gaps.every(ms => ms >= (i ? 4000 : 8000) && ms <= (i ? 6000 : 12000))) &&
+    relayReport.clock === '00:01' && relayReport.last, JSON.stringify(skyByPhase));
+  await relayPage.clock.runFor(1100);
+  ok('C027 B5: the relay ends at 60 seconds with the old result and only the old rewards in storage',
+    await relayPage.evaluate(() => {
+      const game = window.__cards, record = JSON.parse(localStorage.getItem('cards.v0.p.dev'));
+      return game.view === 'end' && game.lt === null && game.ltRelay === null && record.map.best === 89 &&
+        record.map.items.shield === 1 && !Object.hasOwn(record.map, 'deliveries') && !document.querySelector('[data-pulse]');
+    }));
+  await relayCtx.close();
+
+  const quietResults = [];
+  for (const source of ['app', 'system']) {
+    const qrCtx = await browser.newContext({ reducedMotion: source === 'system' ? 'reduce' : 'no-preference' });
+    if (source === 'app') {
+      const pref = await open(qrCtx, 'sound=off');
+      await pref.click('[data-act=parent]');
+      await pref.click('[data-act=reduce-motion]');
+      await pref.close();
+    }
+    const quietRelay = await openRelay(qrCtx, 'sound=off');
+    await clockRelay(quietRelay);
+    await quietRelay.evaluate(() => {
+      window.quietFlashes = 0;
+      new MutationObserver(batch => { window.quietFlashes += batch.length; })
+        .observe(document.querySelector('.lt-run'), { subtree: true, attributes: true, attributeFilter: ['data-pulse'] });
+    });
+    for (let i = 0; i < 5; i++) await tapRelay(quietRelay, true, 400);
+    await quietRelay.clock.runFor(54000);
+    quietResults.push(await quietRelay.evaluate(() => window.quietFlashes === 0 &&
+      document.querySelector('#lt-rail').dataset.stop === '3' &&
+      document.querySelector('#lt-status').textContent === '번개 배달 완료!' &&
+      document.querySelector('#lt-deliveries').textContent === '1' && !document.querySelector('#lt-last').hidden &&
+      getComputedStyle(document.querySelector('.lt-letter')).transitionDuration === '0s'));
+    await qrCtx.close();
+  }
+  ok('C027 B6: game and system reduced motion suppress all three flashes while preserving relay position and labels', quietResults.every(Boolean));
+
+  const audioChecks = {};
+  for (const mode of ['ready', 'late', 'invalid']) {
+    const ctx = await browser.newContext();
+    let finishDownload, sawRequest;
+    const requested = new Promise(resolve => { sawRequest = resolve; });
+    if (mode === 'late') await ctx.route('**/music-gm/lightning.m4a', async route => {
+      sawRequest();
+      await new Promise(resolve => { finishDownload = resolve; });
+      await route.continue();
+    });
+    if (mode === 'invalid') await ctx.route('**/music-gm/lightning.m4a', async route => {
+      sawRequest();
+      await route.fulfill({ status: 200, contentType: 'audio/mp4', body: 'not a recording' });
+    });
+    const p = await openRelay(ctx, '', true);
+    if (mode === 'ready') await p.waitForFunction(() => window.__cards.sound.gmBuffers.has('lightning'));
+    else await requested;
+    if (mode === 'invalid') await p.waitForFunction(() => !window.__cards.sound.lightningLoading);
+    await p.click('[data-act=node][data-id=bonus]');
+    const asset = mode === 'ready' ? 'lightning' : 'play';
+    await p.waitForFunction(asset => window.__cards.sound.music?.assetId === asset, asset);
+    if (mode === 'late') {
+      finishDownload();
+      await p.waitForFunction(() => window.__cards.sound.gmBuffers.has('lightning'));
+    }
+    audioChecks[mode] = await p.evaluate(({asset, mode}) => {
+      const sound = window.__cards.sound, music = sound.music;
+      return sound.sceneId === 'lightning' && sound.seen.has('scene:lightning') &&
+        music?.backend === 'gm' && music.assetId === asset && music.source.loop === (mode !== 'ready') &&
+        (mode !== 'ready' || (music.source.buffer.duration === 60.75 && music.startOffset < 1));
+    }, {asset, mode});
+    await p.click('[data-act=lt-quit]');
+    await ctx.close();
+  }
+  ok('C027 B7: the dedicated scene plays the one-shot GM track when ready and keeps the existing loop if late or unreadable',
+    Object.values(audioChecks).every(Boolean), JSON.stringify(audioChecks));
 
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();

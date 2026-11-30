@@ -57,7 +57,7 @@ export function answerEvent(events, event, answered, { ok, said, combo, stars })
   } else if (ok && combo === 5 && events.feverStarts < 2) {
     events.feverStarts++;
     events.feverLeft = 3;
-    event ||= 'fever';
+    if (!event) event = 'fever';   // no logical assignment: older Safari (cards/js/compat.js)
   }
   if (event) {
     events.stageAt = nextStageAt(events, answered);

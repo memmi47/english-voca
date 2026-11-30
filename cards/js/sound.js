@@ -8,13 +8,16 @@ class RecordedMusic {
   constructor(ctx, dest, entry, buffer, id, assetId) {
     this.ctx = ctx; this.entry = entry; this.track = { id }; this.assetId = assetId; this.file = entry.file; this.backend = 'gm'; this.on = true; this.volume = .5; this.ducked = false;
     this.out = ctx.createGain(); this.out.connect(dest); this.source = ctx.createBufferSource(); this.source.buffer = buffer;
-    this.source.loop = true; this.source.loopStart = entry.loopStart; this.source.loopEnd = entry.loopEnd;
-    this.source.connect(this.out); this.startOffset = entry.startOffset; this.source.start(0, this.startOffset);
+    if (entry.kind === 'loop') { this.source.loop = true; this.source.loopStart = entry.loopStart; this.source.loopEnd = entry.loopEnd; }
+    this.source.onended = () => { this.on = false; this.source.disconnect(); this.out.disconnect(); };
+    this.source.connect(this.out); this.startOffset = entry.startOffset;
+    try { this.source.start(0, this.startOffset); }
+    catch (error) { this.source.disconnect(); this.out.disconnect(); throw error; }
   }
   _apply() { this.gainTarget = this.volume * (this.ducked ? .18 : 1) * this.entry.gain; const p = this.out.gain; p.cancelScheduledValues(this.ctx.currentTime); p.setTargetAtTime(this.gainTarget, this.ctx.currentTime, .05); }
   setVolume(v) { this.volume = v; this._apply(); }
   duck(v) { this.ducked = v; this._apply(); }
-  stop() { if (!this.on) return; this.on = false; const now = this.ctx.currentTime; this.out.gain.setTargetAtTime(0, now, .015); try { this.source.stop(now + .08); } catch {} this.source.onended = () => { this.source.disconnect(); this.out.disconnect(); }; }
+  stop() { if (!this.on) return; this.on = false; const now = this.ctx.currentTime; this.out.gain.setTargetAtTime(0, now, .015); try { this.source.stop(now + .08); } catch {} }
 }
 const PREFER = ['Ava', 'Samantha', 'Allison', 'Zoe', 'Evan', 'Nathan', 'Joelle', 'Noelle', 'Susan', 'Tom', 'Alex', 'Google US English', 'Aria', 'Jenny'];
 const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Zarvox|Trinoids|Whisper|Jester|Organ|Superstar|Good News|Fred|Junior|Kathy|Ralph|Rocko|Shelley|Sandy|Reed|Flo|Eddy|Grandma|Grandpa/i;
@@ -117,18 +120,39 @@ export class Sound {
     return this.gmManifestPromise;
   }
   async _recording(id, options = {}, jingle = false, generation = this.musicGeneration) {
-    const manifest = await this._gmManifest(); if (!manifest || generation !== this.musicGeneration) return null;
+    const current = () => generation === null || generation === this.musicGeneration;
+    const manifest = await this._gmManifest(); if (!manifest || !current()) return null;
     let assetId = options.variant || options.worldId || id; const visited = new Set();
     while (manifest.aliases[assetId]) { if (visited.has(assetId)) return null; visited.add(assetId); assetId = manifest.aliases[assetId]; }
     if (!manifest.tracks[assetId] && options.worldId) assetId = manifest.aliases[id] || id;
     const entry = manifest.tracks[assetId];
-    if (!entry || !/^[a-z0-9-]+\.m4a$/.test(entry.file) || entry.kind !== (jingle ? 'jingle' : 'loop') || !Number.isFinite(entry.gain) || entry.gain < 0) return null;
+    if (!entry || !/^[a-z0-9-]+\.m4a$/.test(entry.file) || entry.kind !== (jingle ? 'jingle' : id === 'lightning' ? 'timed' : 'loop') || !Number.isFinite(entry.gain) || entry.gain < 0) return null;
     const cache = jingle ? this.gmJingles : this.gmBuffers;
     let buffer = cache.get(assetId);
     if (buffer) { cache.delete(assetId); cache.set(assetId, buffer); }
-    else { const response = await this.fetchImpl('assets/postal/music-gm/' + entry.file); if (!response.ok) throw Error('recording'); const encoded = await response.arrayBuffer(); if (generation !== this.musicGeneration) return null; buffer = await this.ctx.decodeAudioData(encoded); if (generation !== this.musicGeneration) return null; cache.set(assetId, buffer); while (cache.size > (jingle ? 7 : 2)) cache.delete(cache.keys().next().value); }
-    if (!jingle && !(Number.isFinite(entry.loopStart) && Number.isFinite(entry.loopEnd) && entry.loopStart >= 0 && entry.loopEnd > entry.loopStart && entry.loopEnd <= buffer.duration && Number.isFinite(entry.startOffset) && entry.startOffset >= 0 && entry.startOffset <= entry.loopStart)) return null;
+    else {
+      const response = await this.fetchImpl('assets/postal/music-gm/' + entry.file);
+      if (!response.ok) throw Error('recording');
+      const encoded = await response.arrayBuffer(); if (!current()) return null;
+      buffer = await this.ctx.decodeAudioData(encoded); if (!current()) return null;
+      if (entry.kind === 'timed' && (entry.duration !== 60.75 || buffer.duration < 60 || entry.startOffset !== 0)) return null;
+      cache.set(assetId, buffer);
+      while (cache.size > (jingle ? 7 : 2)) cache.delete(cache.keys().next().value);
+    }
+    if (entry.kind === 'loop' && !(Number.isFinite(entry.loopStart) && Number.isFinite(entry.loopEnd) && entry.loopStart >= 0 && entry.loopEnd > entry.loopStart && entry.loopEnd <= buffer.duration && Number.isFinite(entry.startOffset) && entry.startOffset >= 0 && entry.startOffset <= entry.loopStart)) return null;
     return { entry, buffer, assetId };
+  }
+  prepareLightning() {
+    if (this.off || !this.musicOn || !this.ctx || this.gmBuffers.has('lightning')) return;
+    if (!this.lightningLoading) {   // no logical assignment (||=): older Safari
+      this.lightningLoading = this._recording('lightning', {}, false, null).catch(() => null)
+        .finally(() => { this.lightningLoading = null; });
+    }
+    return this.lightningLoading;
+  }
+  stopLightning() {
+    this.musicGeneration++;
+    this.music?.stop();
   }
   _duck(reason, on) { if (on) this.duckReasons.add(reason); else this.duckReasons.delete(reason); this.music?.duck(this.duckReasons.size > 0); for (const n of this.jingleNodes) { const target = n.gain * (this.duckReasons.has('word') ? .18 : 1); n.out.gain.setTargetAtTime(target, this.ctx.currentTime, .05); } }
   async jingle(id) {
@@ -156,17 +180,33 @@ export class Sound {
   async scene(id, options = {}) {
     this.sceneId = id; this.sceneOptions = { ...options }; this._note('scene:' + id); const generation = ++this.musicGeneration;
     if (this.off || !this.musicOn || !this.ctx) return;
-    let recording = null; try { recording = await this._recording(id, options); } catch {}
-    if (generation !== this.musicGeneration || !this.musicOn || !this._graph()) return;
-    if (recording) {
-      if (this.music?.on && this.music.backend === 'gm' && this.music.assetId === recording.assetId) return;
-      this.music?.stop(); this.music = new RecordedMusic(this.ctx, this.musicBus, recording.entry, recording.buffer, id, recording.assetId);
-    } else {
-      const fallback = id === 'storm' ? 'study' : id; const t = await this.track(fallback);
-      if (!t || generation !== this.musicGeneration || !this.musicOn) return;
-      if (this.music?.backend === 'chip' && this.music.on && this.music.track.id === id) return;
-      this.music?.stop(); this.music = new this.chip.mod.Music(this.ctx, this.musicBus); this.music.backend = 'chip'; this.music.assetId = fallback; this.music.file = null; this.music.play({ ...t, id });
+    const timed = id === 'lightning';
+    const sources = timed ? ['play'] : [id];
+    if (timed && this.gmBuffers.has('lightning')) sources.unshift('lightning');
+    for (const gmId of sources) {
+      let recording = null;
+      try { recording = await this._recording(gmId, timed ? {} : options); } catch {}
+      if (generation !== this.musicGeneration || !this.musicOn || !this._graph()) return;
+      if (!recording) continue;
+      let { entry } = recording;
+      if (entry.kind === 'timed') {
+        const elapsed = Math.max(0, (Date.now() - options.since) / 1000 || 0);
+        if (elapsed >= 60) return;
+        entry = { ...entry, startOffset: elapsed };
+      } else if (this.music?.on && this.music.backend === 'gm' && this.music.assetId === recording.assetId) return;
+      try {
+        const music = new RecordedMusic(this.ctx, this.musicBus, entry, recording.buffer, id, recording.assetId);
+        this.music?.stop();
+        this.music = music;
+        this.music.setVolume(this.musicVol ?? .5); this.music.duck(this.duckReasons.size > 0);
+        return;
+      } catch (error) { if (!timed) throw error; }
     }
+    const fallback = timed ? 'play' : id === 'storm' ? 'study' : id;
+    const t = await this.track(fallback);
+    if (!t || generation !== this.musicGeneration || !this.musicOn || !this._graph()) return;
+    if (this.music?.backend === 'chip' && this.music.on && this.music.track.id === id) return;
+    this.music?.stop(); this.music = new this.chip.mod.Music(this.ctx, this.musicBus); this.music.backend = 'chip'; this.music.assetId = fallback; this.music.file = null; this.music.play({ ...t, id });
     this.music.setVolume(this.musicVol ?? .5); this.music.duck(this.duckReasons.size > 0);
   }
   setMusic(on) { this.musicOn = on; if (!on) { this.musicGeneration++; this.music?.stop(); } else if (this.sceneId) this.scene(this.sceneId, this.sceneOptions); }
