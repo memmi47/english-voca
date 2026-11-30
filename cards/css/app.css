@@ -740,3 +740,52 @@ button:focus-visible,[role=button]:focus-visible{outline:4px solid #a54e30;outli
   .card.back:has(.example-toggle){padding-bottom:40px}
   .card.back:has(.example-toggle) .line{bottom:44px}
 }
+
+/* Playhouse missions */
+.game:has(.mission) #gstatus:empty{display:none}
+.mission{--mission-paper:#fff0ca;--mission-wood:#98664b;--mission-yard:#86b682;color:var(--ink)}
+.mission-orders,.mission-scenes{list-style:none;margin:0;padding:0}
+.mission-orders{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--mission-paper);border:3px solid var(--ink);border-left:10px solid var(--gold);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;margin:0 0 15px;font:700 22px/1.3 var(--word)}
+.mission-orders li{min-height:37px;display:flex;align-items:flex-end;padding:0 0 3px}
+.mission-word{white-space:nowrap;ruby-position:over}
+.mission-word rt{font:700 12px/1.15 var(--pix);color:var(--teal-d)}
+.river-orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left-width:3px;padding:4px 6px;gap:0}
+.river-orders li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:64px;text-align:center;padding:4px}
+.river-orders li+li{border-left:2px dashed var(--mission-wood)}
+.river-orders b{margin:0 0 auto;font:700 14px/1.3 var(--pix)}
+.mission-workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(168px,240px);gap:14px;align-items:center;background:var(--mission-yard);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 14px}
+.mission-tray{margin:auto;width:100%;max-width:350px;padding:4px 8px 8px;border:3px solid var(--ink);background:var(--mission-wood)}
+.mission-tray-head{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;color:var(--mission-paper)}
+.mission-tray-tail{margin-top:5px;color:var(--mission-paper);font-size:13px}
+.packing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;touch-action:none}
+.packing-grid button,.river-grid button{position:relative;display:grid;place-items:center;min-width:0;height:54px;padding:0;border:2px solid var(--ink);background:#e8b78b;touch-action:none}
+.packing-grid button:empty{background:#dec995}
+.packing-grid [aria-pressed=true]{outline:3px solid #fff0ca;outline-offset:-4px;background:#eab65c}
+.cargo-box .spr{grid-area:1/1}
+.cargo-box .cargo-piece{transform:translateY(-6px)}
+.river-grid{position:relative;width:100%;max-width:calc(var(--river-size) * 72px + 4px);margin:auto;display:grid;grid-template-columns:repeat(var(--river-size),minmax(0,1fr));border:2px solid var(--ink);background:#4f9aa8;touch-action:none}
+.river-grid button{aspect-ratio:1;height:auto;min-height:44px;border-width:1px;background:#4f9aa8;overflow:hidden}
+.river-water{position:absolute;inset:0;width:100%;height:100%}
+.river-place,.river-rock{position:relative;pointer-events:none}
+.river-rock{background:var(--ink);color:var(--mission-paper);border:2px solid var(--mission-paper);font:700 23px/1 var(--word);padding:0 5px 2px}
+.river-grid button.rough{cursor:not-allowed}
+.river-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.river-trail polyline{fill:none;stroke:#fff0ca;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 #233f3a)}
+.river-trail circle{fill:var(--coral);stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.river-rider{position:absolute;transform:translate(-50%,-60%);pointer-events:none}
+.mission button:focus-visible{outline:3px solid #2d3a6b;outline-offset:-3px}
+.mission-scenes{display:grid;gap:6px;text-align:left}
+.mission-scene{display:flex;align-items:center;gap:6px;min-height:61px;padding:4px 7px;background:var(--mission-paper);border:2px solid var(--ink);font-size:14px}
+.mission-scene small{display:block;line-height:1.35;margin-top:3px}
+.mission-scene.ok{background:#bde4dd}
+.mission-scene.oops{background:#f4cebe;border-left:8px solid var(--coral-d)}
+.mission-actions{margin:12px 0 0;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.mission-actions .sec,.mission-actions .go{margin:0;min-width:0;min-height:52px;padding:7px 16px;font-size:19px}
+.mission-actions .go{min-width:min(170px,100%);box-shadow:4px 4px 0 var(--ink)}
+.mission-feedback{margin:11px 0 0;min-height:24px;font-size:15px;font-weight:700;color:var(--fg);text-shadow:1px 1px 0 var(--ink)}
+@media(max-width:600px){
+  .mission-workbench{grid-template-columns:1fr;padding:8px;gap:8px}
+  .mission-scenes{grid-template-columns:repeat(auto-fit,minmax(94px,1fr))}
+  .mission-scene{flex-direction:column;gap:1px;text-align:center;padding:2px;font-size:12px}
+  .mission-orders{font-size:18px}
+}

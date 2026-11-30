@@ -1,7 +1,8 @@
 // Flashcard game: screens. Rules live in deck.js (cards), map.js (review load, items), world.js (worlds, castles); audio in sound.js.
 import { Run, newState, gradeOf, gradeCounts, mulberry32, shuffle, isSight, CFG, firmCount } from './deck.js';
 import { Sound } from './sound.js';
-import { GAME_NAMES, GAME_TYPES, gamePlan, playLevel, mountGame } from './games.js';
+import { GAME_NAMES, GAME_TYPES, gamePlan, choosePlayhouse, mountGame } from './games.js';
+import { MISSION_NAMES, missionCardIds, prepareMission } from './missions.js';
 import { HANG, hangmanPick, spellable, buildCrossword, mountHangman, mountCrossword } from './wordgames.js';
 import { ensureMap, batState, dueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
 import { indexWorlds, worldView, atlasView, currentWorld, nodeRun, finaleRun, settleWorld, enterWorld, stampGame, goldStamp, finishCastle, finishFinale, FINAL, worldWords, worldOpen, reach, setLeftOutKinds, startTile, sortView, sortPage } from './world.js';
@@ -208,7 +209,8 @@ async function boot() {
   step('그림'); await loadSprites(); await loadSprites('assets/postal/motion/sprites.svg'); await loadSprites('assets/postal/atlas/sprites.svg'); await loadSprites('assets/postal/wardrobe/sprites.svg'); await loadSprites('assets/postal/kids/sprites.svg'); await loadSprites('assets/postal/feedback/sprites.svg'); await loadSprites('assets/postal/stamps/sprites.svg'); if (G.pack) await loadSprites(G.pack); if (STORM.on) await loadStormSprites(); G.meta = loadMeta();   // the world file may bring its own boss sprites
   if (ITEM_TIERS_FROM) await loadSprites('assets/postal/item-tiers/sprites.svg');
   await loadSprites('assets/postal/carry/sprites.svg');
-  await Promise.all(['badges','thief','events'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)));
+  await Promise.all([...['badges','thief','events'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)),
+    loadSprites('assets/postal/c026/missions.svg')]);
   addFaces();
   step('소리 목록'); G.sound = new Sound({ off: qs.get('sound') === 'off' }); await G.sound.init(); step('첫 화면');
   const pref = loadPref(); G.reduceMotion = pref.reduceMotion; G.homeProgress = pref.homeProgress; document.body.classList.toggle('motion-quiet', FAST || G.reduceMotion); G.sound.musicOn = pref.music; G.sound.sfx = pref.sfx;
@@ -1691,12 +1693,21 @@ function ltEnd() {
 // one playhouse make its next game one level easier (remembered on this device only, never in the child's record). ----
 const ITEM_SHORT = { shield: '틀려도 연속 정답 유지', flame: '보스 타격 2배' };   // under the bag's icons (user 2026-11-20)
 const GAME_PICS = ['leaf-boss', 'cloud-boss', 'snail-boss', 'bat-friend', 'mushroom', 'fire-flower', 'star', 'key', 'crown', 'flowers', 'tree', 'stamp', 'envelope', 'mailbox'];
-function gameSpec(n) {
+function gameSpec(n, rng) {
   let e = (G.plan && G.plan[G.world.id] && G.plan[G.world.id][n.id]) || { type: n.gameType === 'memory' ? 'memory' : 'mail', base: 1 };
-  const forced = /^(\w+):([1-5])$/.exec(qs.get('gtest') || ''); if (forced && GAME_NAMES[forced[1]]) e = { type: forced[1], base: Number(forced[2]) };   // test-only: ?gtest=type:level
+  const forced = /^(\w+):([1-5])$/.exec(qs.get('gtest') || ''); // test-only: ?gtest=type:level
+  if (forced && Object.hasOwn(GAME_NAMES, forced[1])) {
+    const [_, type, level] = forced;
+    if (Object.hasOwn(MISSION_NAMES, type)) e = { ...e, mission: { type, base: Number(level) } };
+    else e = { type, base: Number(level) };
+  }
   const ws = ensureMap(G.st).worlds[G.world.id] || {}; const key = `${G.world.id}|${n.id}`; const fails = (deviceSeen().gameFails || {})[key] || 0;
   const stamped = !!(ws.stamps && ws.stamps[n.id]);
-  return { ...e, key, stamped, gold: !!(ws.gold && ws.gold[n.id]), fails, level: playLevel(e.base, { stamped, fails }) };
+  return { ...choosePlayhouse(e, G.st.words, stamped, fails, rng), key, stamped, gold: !!(ws.gold && ws.gold[n.id]) };
+}
+function missionArt(id, px, cls = '') {
+  const size = document.getElementById(id)?.viewBox?.baseVal.width || 48;
+  return `<svg class="spr ${cls}" width="${px}" height="${px}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><use href="#${id}" width="${size}" height="${size}"/></svg>`;
 }
 let toneCtx = null;
 function tone(i) {                                         // the playhouse songs (우체통 노래): one short square-wave note per box
@@ -1707,7 +1718,8 @@ function tone(i) {                                         // the playhouse song
 }
 async function startGame(n) {
   await G.sound.unlock(); clearPresentation(); G.view = 'game'; band(false); hideBanner(); G.sound.scene('play');
-  const spec = gameSpec(n); const rng = mulberry32((Number(qs.get('seed')) || Date.now() % 1e9) + 11 + spec.level);
+  const seed = Number(qs.get('seed')) || Date.now() % 1e9;
+  const spec = gameSpec(n, mulberry32(seed + 77)); const rng = mulberry32(seed + 11 + spec.level);
   const pics = [...(G.world.bossSprites || []), ...GAME_PICS].filter((id, i, a) => a.indexOf(id) === i && document.getElementById(id));
   $('#app').innerHTML = `<div class="page center game"><button class="back" data-act="today" aria-label="그만 놀고 지도로">‹</button><h1 class="title">${GAME_NAMES[spec.type]}</h1>
   <p class="game-level" id="glevel"><b>${spec.level}단계</b>${spec.stamped ? ' · 도전판' : ''}${spec.fails >= 2 ? ' · 한 단계 쉽게' : ''}</p><p class="mut" id="gstatus"></p>
@@ -1715,17 +1727,23 @@ async function startGame(n) {
   const g = (G.game = { node: n, spec, api: null }); const done = (won) => { if (G.game !== g) return; g.api.stop(); endGame(g, won); };
   const text = (sel) => (t) => { const e = $(sel); if (e) e.textContent = t; };
   g.api = mountGame(spec.type, { root: $('#gamebox'), level: spec.level, rng, fast: FAST, sfx: (x) => G.sound.sfxPlay(x), tone, spr, mbox: (px) => `<svg class="spr" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><use href="#mailbox" width="64" height="64"/></svg>`,
+    mission: spec.mission, art: missionArt, courier, motionOff,
     pic: (i, px) => spr(pics[i % pics.length], px), win: () => done(true), fail: () => done(false), status: text('#gstatus'), hint: text('#ghint') });
 }
 function stopGame() { if (G.game && G.game.api) G.game.api.stop(); G.game = null; }
 function endGame(g, won) {
-  G.game = null; const seen = deviceSeen(); const fails = seen.gameFails || (seen.gameFails = {});
-  if (won) delete fails[g.spec.key]; else fails[g.spec.key] = (fails[g.spec.key] || 0) + 1; writeDevice();
+  G.game = null;
+  let easier = false;
+  if (!g.spec.mission) {
+    const seen = deviceSeen(); const fails = seen.gameFails || (seen.gameFails = {});
+    if (won) delete fails[g.spec.key]; else fails[g.spec.key] = (fails[g.spec.key] || 0) + 1;
+    writeDevice();
+    easier = !won && fails[g.spec.key] >= 2 && g.spec.level > 1;
+  }
   let fresh = false, gold = false;
   if (won) { fresh = stampGame(G.st, G.world, g.node.id, todayISO()); if (!fresh && g.spec.stamped) gold = goldStamp(G.st, G.world, g.node.id, todayISO()); if (fresh || gold) save(); }
   G.view = 'end'; G.sound.scene(musicOf(G.world), { worldId: G.world.id });
   if (won) { G.sound.sfxPlay('stamp'); if (fresh || gold) setTimeout(() => G.sound.jingle('item'), 200); } else G.sound.sfxPlay('miss');
-  const easier = !won && fails[g.spec.key] >= 2 && g.spec.level > 1;
   const line = won ? (gold ? `${spr('stamp', 40)} 도전 성공! 금 도장을 찍었어요` : fresh ? `${spr('stamp', 40)} 엽서에 놀이 도장을 찍었어요` : `${spr('stamp', 40)} ${g.spec.gold ? '금 도장도 이미 모았어요' : '이 도장은 이미 모았어요'}`)
     : easier ? '괜찮아요! 다음 판은 한 단계 쉬워져요.' : '괜찮아요! 다시 해 봐요.';
   $('#app').innerHTML = `<div class="page center"><h1 class="title">${won ? '잘 놀았어요!' : '아쉬워요!'}</h1><div class="result-face">${courier('idle', 96, G.pid, G.st, won ? 'joy' : 'sad')}</div><div class="gain" id="stampgain">${line}</div>
@@ -1806,9 +1824,12 @@ function devScreen(msg = '') {
   clearPresentation(); stopGame(); G.view = 'dev'; hideBanner(); band(false); G.pid = null; G.st = null;
   const worlds = G.ix.worlds.map((w, i) => `<option value="${esc(w.id)}">${i + 1}. ${esc(G.ix.contOf[w.id].name)} · ${esc(w.name)}</option>`).join('');
   const conts = G.ix.continents.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  const gamesTable = (types, action) => `<table class="devgames">${types.map((t) =>
+    `<tr><th>${GAME_NAMES[t]}</th>${[1, 2, 3, 4, 5].map((l) => `<td><button class="sec" data-act="${action}" data-type="${t}" data-level="${l}">${l}단계</button></td>`).join('')}</tr>`).join('')}</table>`;
   $('#app').innerHTML = `<div class="page dev"><button class="back" data-act="parent" aria-label="부모 기록으로">‹</button><h1 class="title center">개발자 놀이터</h1>
   <p class="center mut">아이들 기록과 따로 이 기기에만 저장되고, Mac 서버로 보내지 않아요.</p><p class="msg small center" id="devmsg">${esc(msg)}</p>
-  <h2>미니게임 (단계 바로 고르기)</h2><table class="devgames">${GAME_TYPES.map((t) => `<tr><th>${GAME_NAMES[t]}</th>${[1, 2, 3, 4, 5].map((l) => `<td><button class="sec" data-act="dev-game" data-type="${t}" data-level="${l}">${l}단계</button></td>`).join('')}</tr>`).join('')}</table>
+  <h2>미니게임 (단계 바로 고르기)</h2>${gamesTable(GAME_TYPES, 'dev-game')}
+  <h2>영어 배달 미션</h2>${gamesTable(Object.keys(MISSION_NAMES), 'dev-mission')}
   <h2>성 마지막 관문</h2>
   <p class="row">세계 <select id="dev-world">${worlds}</select> 그림 <select id="dev-style"><option value="B">B 흔들다리</option><option value="A">A 박쥐</option><option value="C">C 풍선</option></select> <button class="sec" data-act="dev-hang">행맨</button></p>
   <p class="row">대륙 <select id="dev-cont">${conts}</select> <button class="sec" data-act="dev-cross">십자말풀이</button></p>
@@ -1828,9 +1849,13 @@ async function devGame(type, level) {
   await G.sound.unlock(); clearPresentation(); G.view = 'game'; band(false); hideBanner(); G.sound.scene('play'); const w = G.world || G.ix.worlds[0];
   devShell(GAME_NAMES[type], `<b>${level}단계</b> · 놀이터`, 'dev'); $('#gamebox').dataset.game = type; $('#gamebox').dataset.level = level;
   const pics = [...(w.bossSprites || []), ...GAME_PICS].filter((id, i, a) => a.indexOf(id) === i && document.getElementById(id));
-  const g = (G.game = { api: null }); const again = `data-act="dev-game" data-type="${type}" data-level="${level}"`;
+  const isMission = Object.hasOwn(MISSION_NAMES, type);
+  const g = (G.game = { api: null }); const again = `data-act="${isMission ? 'dev-mission' : 'dev-game'}" data-type="${type}" data-level="${level}"`;
   const text = (sel) => (t) => { const e = $(sel); if (e) e.textContent = t; };
-  g.api = mountGame(type, { root: $('#gamebox'), level, rng: mulberry32((Number(qs.get('seed')) || Date.now() % 1e9) + level), fast: FAST, sfx: (x) => G.sound.sfxPlay(x), tone, spr,
+  const rng = mulberry32((Number(qs.get('seed')) || Date.now() % 1e9) + level);
+  const mission = isMission ? prepareMission(type, level, Object.fromEntries(missionCardIds.map((id) => [id, true])), rng) : null;
+  g.api = mountGame(type, { root: $('#gamebox'), level, rng, fast: FAST, sfx: (x) => G.sound.sfxPlay(x), tone, spr,
+    mission, art: missionArt, courier, motionOff,
     mbox: (px) => `<svg class="spr" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><use href="#mailbox" width="64" height="64"/></svg>`,
     pic: (i, px) => spr(pics[i % pics.length], px), status: text('#gstatus'), hint: text('#ghint'),
     win: () => { if (G.game !== g) return; g.api.stop(); G.sound.sfxPlay('stamp'); devDone('이겼어요!', again); },
@@ -2034,6 +2059,7 @@ async function onClick(e) {
     case 'pin-change': G.pin = { mode: 'new', typed: '' }; return paintPin('새 암호를 정해요.');
     case 'dev': return devScreen();
     case 'dev-game': return devGame(b.dataset.type, Number(b.dataset.level));
+    case 'dev-mission': return devGame(b.dataset.type, Number(b.dataset.level));
     case 'dev-hang': case 'dev-cross': { const kind = b.dataset.act.slice(4); const id = b.dataset.id || (kind === 'hang' ? $('#dev-world').value : $('#dev-cont').value); return devFinal(kind, id, b.dataset.style || ($('#dev-style') ? $('#dev-style').value : 'B')); }
     case 'dev-world': return devWorld($('#dev-goto').value, $('#dev-all').checked);
     case 'dev-reset': localStorage.removeItem(KEY(DEV)); return devScreen('놀이터 기록을 지웠어요.');

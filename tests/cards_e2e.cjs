@@ -2589,6 +2589,138 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
     }));
   await exampleCtx.close();
 
+  // C-026: play with a synthetic word record through the same playhouse and stamp path as a child.
+  const packingIds = ['W0502:기본:cake:1', 'W0413:기본:box:1', 'E176:기본:next to:1', 'E175:기본:in front of:1'];
+  const riverIds = ['W0434:기본:bridge:1', 'W0325:기본:bell:1', 'W3888:기본:tower:1'];
+  const missionCtx = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+  const missionPage = async (type, ids) => {
+    const pg = await open(missionCtx, `gtest=${type}:1&today=2026-12-01&triage=off&sound=off&seed=7&fast=1`);
+    await pg.evaluate(gmReach);
+    await pg.evaluate((ids) => {
+      const key = 'cards.v0.p.son', st = JSON.parse(localStorage.getItem(key));
+      for (const id of ids) st.words[id] = { st: 'review', step: 2, due: '2026-12-05', lapses: 1, misses: 1 };
+      localStorage.setItem(key, JSON.stringify(st));
+    }, ids);
+    await pg.click('[data-act=pick][data-id=son]');
+    await pg.waitForSelector('.world');
+    await pg.click('[data-act=node][data-id=G1]');
+    await pg.waitForSelector('#gamebox');
+    return pg;
+  };
+  const peekMission = (pg) => pg.evaluate(() => window.__cards.game.api.peek());
+  const savedMission = (pg) => pg.evaluate(() => ({ memory: JSON.stringify(window.__cards.st), storage: JSON.stringify(localStorage) }));
+  const studyState = (st) => ({
+    words: st.words, log: st.log, verify: st.verify, runs: st.runs, forms: st.forms, bunches: st.bunches,
+    stars: st.map?.stars || 0, bat: st.map?.bat ?? null, keys: st.map?.keys || 0,
+  });
+  const viewportFits = (pg) => pg.locator('.mission').evaluate(el => {
+    const b = el.getBoundingClientRect(), send = el.querySelector('[data-send]').getBoundingClientRect();
+    return b.left >= 0 && b.right <= innerWidth && b.top >= 0 && send.bottom <= innerHeight && send.width >= 44;
+  });
+  const dragCells = async (pg, board, cells) => {
+    for (const [i, cell] of cells.entries()) {
+      const b = await pg.locator(`${board} [data-cell="${cell}"]`).boundingBox();
+      await pg.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: i ? 6 : 1 });
+      if (!i) await pg.mouse.down();
+    }
+    await pg.mouse.up();
+  };
+
+  const pack = await missionPage('packing', packingIds);
+  const beforePack = await state(pack, 'son'), inPack = await savedMission(pack);
+  ok('C026 E1: the packing memo opens in English, with the current courier and room to play at 1024x768',
+    /Put the cake\s+next to the box/.test(await pack.textContent('.mission-orders')) &&
+    await pack.locator('.mission-orders rt').count() === 0 &&
+    await pack.locator('.mission-tray-head use[data-layer=identity]').count() === 1 && await viewportFits(pack));
+  const origLoad = (await peekMission(pack)).load;
+  await pack.click('.packing [data-send]');
+  const firstPack = await pack.locator('.mission-orders rt').count() === 0;
+  await pack.click('.packing [data-send]');
+  ok('C026 E2: two packing attempts keep the same load and records and open just the key-word hints',
+    firstPack && await pack.locator('.mission-orders rt').allTextContents().then(words => isDeepStrictEqual(words, ['케이크', '바로 옆에', '상자'])) &&
+    await pack.locator('.mission-scene.oops').count() === 1 && isDeepStrictEqual((await peekMission(pack)).load, origLoad) &&
+    isDeepStrictEqual(inPack, await savedMission(pack)) &&
+    await pack.locator('.mission').evaluate(el => el.getAnimations({subtree:true}).length === 0));
+  const boxCell = origLoad.indexOf('box');
+  const placeCake = boxCell % 4 ? boxCell - 1 : boxCell + 1;
+  await dragCells(pack, '.packing-grid', [origLoad.indexOf('cake'), placeCake]);
+  await pack.click('.packing [data-send]');
+  await pack.waitForSelector('#stampgain');
+  let saved = await state(pack, 'son');
+  ok('C026 E3: dragging cargo and fixing the condition wins a stamp without learning or star changes',
+    saved.map.worlds['d1-01'].stamps.G1 === '2026-12-01' && isDeepStrictEqual(studyState(saved), studyState(beforePack)));
+  await pack.click('[data-act=game-again]');
+  await pack.waitForSelector('#gamebox[data-game=packing][data-level="2"]');
+  ok('C026 E4: replay after the stamp opens the next mission level with a fresh memo and no hints',
+    /도전판/.test(await pack.textContent('#glevel')) && await pack.locator('.mission-orders li').count() === 2 &&
+    await pack.locator('.mission-orders rt').count() === 0);
+  await pack.close();
+
+  const river = await missionPage('river', riverIds);
+  await river.setViewportSize({ width: 768, height: 1024 });
+  const beforeRiver = await state(river, 'son'), inRiver = await savedMission(river);
+  const { mission: map } = await peekMission(river);
+  const neighbors = (i) => Array.from({ length: map.size ** 2 }, (_, n) => n).filter(n =>
+    !map.rough.includes(n) && Math.abs(n % map.size - i % map.size) + Math.abs(Math.floor(n / map.size) - Math.floor(i / map.size)) === 1);
+  const firstCell = neighbors(map.start)[0];
+  const riverWords = await river.locator('.mission-word [lang=en]').allTextContents();
+  const metForms = Object.keys(beforeRiver.words).map(id => id.split(':')[2]);
+  ok('C026 E5: the river memo is English and a portrait board fits with the send control in view',
+    riverWords.length === 3 && isDeepStrictEqual(riverWords, map.terms) && riverWords.every(form => metForms.includes(form)) &&
+    await river.locator('rt').count() === 0 && await viewportFits(river));
+  await dragCells(river, '.river-grid', [map.start, firstCell]);
+  await river.click('.river [data-send]');
+  const firstRiver = await river.locator('.river-orders rt').count() === 0;
+  await river.click('.river [data-send]');
+  ok('C026 E6: two failed river sends show the missing stage and hints and leave the path and records intact',
+    firstRiver && await river.locator('.river-orders rt').count() === 3 &&
+    ['empty', 'unstamped'].includes((await peekMission(river)).result.status) &&
+    isDeepStrictEqual([map.start, firstCell], (await peekMission(river)).route) &&
+    isDeepStrictEqual(inRiver, await savedMission(river)) &&
+    await river.locator('.river-rider').evaluate(el => el.getAnimations({subtree:true}).length === 0));
+  await river.click('.river [data-undo]');
+  const shortest = (start, end) => {
+    const queue = [[start]], visited = new Set([start]);
+    for (const path of queue) {
+      const i = path[path.length - 1];
+      if (i === end) return path.slice(1);
+      for (const next of neighbors(i)) if (!visited.has(next)) { visited.add(next); queue.push([...path, next]); }
+    }
+    throw new Error('Unreachable river stop');
+  };
+  let at = map.start;
+  for (const stop of map.stops) {
+    for (const cell of shortest(at, stop)) await river.locator(`.river-grid [data-cell="${cell}"]`).press('Enter');
+    at = stop;
+  }
+  await river.click('.river [data-send]');
+  await river.waitForSelector('#stampgain');
+  saved = await state(river, 'son');
+  ok('C026 E7: the revised route wins on keyboard input with just a stamp as the reward',
+    saved.map.worlds['d1-01'].stamps.G1 === '2026-12-01' && isDeepStrictEqual(studyState(saved), studyState(beforeRiver)));
+  await river.close();
+
+  const fallback = await missionPage('packing', ['E176:기본:next to:1']);
+  ok('C026 E8: a house with too few met cards opens its ordinary game', await fallback.locator('#gamebox[data-game=memory] .memcard').count() === 6);
+  await fallback.close();
+  const preview = await open(missionCtx, 'today=2026-12-01&triage=off&sound=off&seed=7&fast=1');
+  await preview.click('[data-act=parent]');
+  await preview.click('[data-act=dev]');
+  ok('C026 E9: both five-level mission previews are available alongside the eight ordinary games',
+    await preview.locator('[data-act=dev-mission]').count() === 10 && await preview.locator('[data-act=dev-game]').count() === 40);
+  const missionScreens = '/tmp/c026-screens';
+  fs.mkdirSync(missionScreens, { recursive: true });
+  for (const type of ['packing', 'river']) for (let level = 1; level <= 5; level++) {
+    await preview.click(`[data-act=dev-mission][data-type=${type}][data-level="${level}"]`);
+    await preview.waitForSelector(`#gamebox[data-game=${type}][data-level="${level}"] .mission`);
+    for (const [width, height] of [[1024, 768], [768, 1024]]) {
+      await preview.setViewportSize({ width, height });
+      await preview.screenshot({ path: `${missionScreens}/${type}-${level}-${width}x${height}.png`, animations: 'disabled' });
+    }
+    await preview.click('[data-act=dev]');
+  }
+  await missionCtx.close();
+
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();
   const fails = results.filter((r) => r[0] === 'FAIL').length;
