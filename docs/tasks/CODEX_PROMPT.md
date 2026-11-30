@@ -407,7 +407,7 @@ C-027 의 1단계(설계)만 한다: 개발자 놀이터에서 지금 번개 집
 끝나면 커밋하고 codex/lightning-design 을 push 한다. 보고: 직접 해 본 관찰, 안 표, 추천 묶음과 이유, 시안·음악 파일 경로, 확인하지 못한 것.
 ```
 
-## C-027 2단계 (2026-11-30, Sol에게. 사용자 확인 뒤)
+## C-027 2단계 (2026-11-30, Sol에게. 사용자 확정)
 
 ```text
 저장소 memmi47/english-voca, 기준 브랜치 claude/modest-mccarthy-3gadjk(최신을 받는다). 작업 브랜치 codex/lightning 을 여기서 만든다.
