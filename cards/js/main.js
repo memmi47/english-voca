@@ -4,7 +4,7 @@ import { Sound } from './sound.js';
 import { GAME_NAMES, GAME_TYPES, gamePlan, choosePlayhouse, mountGame } from './games.js';
 import { MISSION_NAMES, missionCardIds, prepareMission } from './missions.js';
 import { HANG, hangmanPick, spellable, buildCrossword, mountHangman, mountCrossword } from './wordgames.js';
-import { ensureMap, batState, dueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
+import { ensureMap, batState, dueCount, overdueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
 import { indexWorlds, worldView, atlasView, currentWorld, nodeRun, finaleRun, settleWorld, enterWorld, stampGame, goldStamp, finishCastle, finishFinale, FINAL, worldWords, worldOpen, reach, setLeftOutKinds, startTile, sortView, sortPage } from './world.js';
 import { Sync, mergeCards } from './sync.js';
 import { loadRecord, compact, totals, readBackup, migrate, setAside } from './store.js';
@@ -16,6 +16,7 @@ import { studyEvents, studyEvent, answerEvent } from './events.js';
 
 import { cardExample, splitExample } from './examples.js';
 import { mountRelay } from './lightning.js';
+import { weeklyCheck } from './weekly.js';
 
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -1983,13 +1984,26 @@ function pinKey(k) {
   try { localStorage.setItem(PIN_KEY, JSON.stringify({ h: pinHash(t) })); } catch { return paintPin('이 기기에 저장하지 못했어요.'); }
   G.parentOk = true; G.pin = null; G.pmsg = '암호를 정했어요.'; return parent();
 }
+// "이번 주 점검" (user 2026-11-30): the last 7 days from the record, for the tuning left to real use (weekly.js).
+const KIND_KO = { tile: '마을', monster: '몬스터', review: '복습', bat: '박쥐 시험', castle: '성', finale: '큰 성', practice: '연습', storm: '회오리' };
+function weeklyHtml(st) {
+  const day = todayISO(); const w = weeklyCheck(st, day, { dueNow: dueCount(st, day), overdueNow: overdueCount(st, day), gameType: (wid, node) => G.plan?.[wid]?.[node]?.type });
+  const pc = (x) => (x == null ? '-' : Math.round(x * 100) + '%');
+  const rows = Object.entries(w.byKind).sort((a, b) => b[1].runs - a[1].runs).map(([k, b]) => `<tr><td>${KIND_KO[k] || k}</td><td>${b.runs}</td><td>${b.left}</td><td>${w.chained[k] || 0}</td><td>${b.wall ? (b.cards / (b.wall / 6e4)).toFixed(1) : '-'}</td><td>${b.fresh}</td><td>${b.cards ? pc(b.reviews / b.cards) : '-'}</td></tr>`).join('');
+  return `<section class="weekly" aria-label="이번 주 점검"><h3>이번 주 점검 <small class="mut">(${w.from} ~ ${w.to})</small></h3>
+    <p class="small">공부한 날 ${w.days}/7 · 하루 평균 ${w.perDay}분 · 판 ${w.runs} · 새 단어 ${w.fresh} · 복습 비중 ${pc(w.reviewShare)} · 복습 정답률 ${pc(w.reviewAcc)} · 박쥐 시험 정답률 ${pc(w.batAcc)} · 중간에 그만둔 판 ${w.left} (${pc(w.leftShare)}) · 지금 밀린 복습 ${w.overdueNow ?? '-'}장 · 놀이집 도장 ${w.playhouse.wins} (영어 미션 ${w.playhouse.missions}) · 번개 최고 ${w.lightningBest}${w.lightningDay ? ` (마지막 ${w.lightningDay})` : ''}</p>
+    ${rows ? `<table><tr><th>판 종류</th><th>판</th><th>중간에 그만둠</th><th>바로 이어서 함</th><th>분당 카드</th><th>새 단어</th><th>복습 비중</th></tr>${rows}</table>` : '<p class="small mut">이번 주 기록 없음</p>'}
+    ${w.signals.length ? `<ul class="signals">${w.signals.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="small mut">조정이 필요한 신호 없음</p>'}
+    <p class="small mut">"바로 이어서 함"은 앞 판이 끝나고 30초 안에 시작한 판입니다. 피버·보물 상자 같은 판 안의 사건, 번개 판 수, 예문 보기, 미션 시도는 기록에 남지 않아 셀 수 없습니다.</p></section>`;
+}
 function parent() {
   clearPresentation(); G.view = 'parent'; hideBanner(); band(false); const pct = (a, b) => (b ? Math.round(a / b * 100) + '%' : '-');
   const block = (id) => { const st = load(id); const c = gradeCounts(st, G.words); const R = st.runs; const m = ensureMap(st); const a = atlasView(G.ix, st); const all = a.flatMap((x) => x.worlds);
     const T = totals(st); const tot = { cards: T.cards, wall: T.wall, claims: T.claims, v: T.verifies, vok: T.verifyOk, rv: T.reviews, rok: T.reviewOk, sp: T.spots, spok: T.spotOk, bd: T.bunchDone, bok: T.bunchOk };
     return `<h2>${esc(name(id))}</h2><p class="small">오늘 ${Math.floor(R.filter((run) => run.day === todayISO()).reduce((sum, run) => sum + run.wall, 0) / 6e4)}분 · 쓸 수 있는 별 ${walletStars(st)} (모은 별 ${m.stars}) · 열쇠 ${all.filter((w) => w.castle).length}/${all.length} · 왕관 ${all.filter((w) => w.crown).length} · 큰 성 ${a.filter((x) => x.finale.status === 'cleared').length}/${a.length} · 만난 카드 ${Object.keys(st.words).length}/${new Set(G.ix.worlds.flatMap(worldWords)).size} · 번개 최고 ${m.best} · 밀린 복습 ${dueCount(st, todayISO())}장 · 박쥐 ${m.bat.fill}/${m.bat.cap} · 금 ${c[3]} · 은 ${c[2]} · 동 ${c[1]} · 아직 ${c[0]} / 전체 ${T.n}판, 카드 ${tot.cards}장, 분당 ${tot.wall ? (tot.cards / (tot.wall / 6e4)).toFixed(1) : '-'}장, "알아요" 확인 정답률 ${pct(tot.vok, tot.v)} (${tot.vok}/${tot.v}), 복습 정답률 ${pct(tot.rok, tot.rv)} (${tot.rok}/${tot.rv}), 넘긴 단어 확인 정답률 ${pct(tot.spok, tot.sp)} (${tot.spok}/${tot.sp}), 묶음 확인 ${tot.bok}/${tot.bd}</p>
     ${formsLine(st)}
-    <table><tr><th>날짜</th><th>판</th><th>칸</th><th>카드</th><th>시간</th><th>분당</th><th>카드당</th><th>알아요</th><th>확인</th><th>새 카드 앎/모름</th><th>배움</th><th>복습</th><th>보스</th></tr>
+    ${weeklyHtml(st)}
+    <table class="runs"><tr><th>날짜</th><th>판</th><th>칸</th><th>카드</th><th>시간</th><th>분당</th><th>카드당</th><th>알아요</th><th>확인</th><th>새 카드 앎/모름</th><th>배움</th><th>복습</th><th>보스</th></tr>
     ${R.slice(-60).map((r) => `<tr><td>${r.day}</td><td>${r.n}</td><td>${esc(r.tag || '-')}</td><td>${r.cards}</td><td>${Math.round(r.wall / 1000)}초</td><td>${r.wall ? (r.cards / (r.wall / 6e4)).toFixed(1) : '-'}</td><td>${r.cards ? (r.wall / r.cards / 1000).toFixed(1) : '-'}초</td>
       <td>${r.claims}</td><td>${r.verifyOk}/${r.verifies}</td><td>${r.known}/${r.unknown}</td><td>${r.learned}</td><td>${r.reviewOk}/${r.reviews}</td><td>${r.bosses}</td></tr>`).join('') || '<tr><td colspan="13">기록 없음</td></tr>'}</table>${R.length > 60 ? `<p class="small mut">최근 60판만 표시. 전체는 내보내기 파일에 있습니다.</p>` : ''}
     <p class="row"><button class="sec" data-act="export" data-id="${id}">기록 내보내기(파일)</button><label class="sec filebtn">파일에서 복원<input type="file" accept=".json,application/json" data-restore="${id}" hidden></label>

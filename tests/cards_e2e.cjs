@@ -126,7 +126,8 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   // 4. the other child is untouched; parent view lists the runs; home privacy mode hides all progress numbers
   ok('sibling record untouched', (await state(page, 'daughter')) === null);
   await toMap(page); await page.click('[data-act=home]'); await page.click('[data-act=parent]');
-  ok('parent view shows runs, tile names, the check accuracy and stars', (await page.$$('.parent table tr')).length >= 3 && /확인 정답률/.test(await page.textContent('.parent')) && /별 \d+/.test(await page.textContent('.parent')) && /A1/.test(await page.textContent('.parent table')));
+  ok('parent view shows runs, tile names, the check accuracy and stars', (await page.$$('.parent table tr')).length >= 3 && /확인 정답률/.test(await page.textContent('.parent')) && /별 \d+/.test(await page.textContent('.parent')) && /A1/.test(await page.textContent('.parent table.runs')));   // table.runs: the run list (the weekly table comes first since 2026-11-30)
+  ok('weekly check (user 2026-11-30): the parent page shows this week\'s days, runs by kind and what cannot be counted', await page.evaluate(() => { const w = document.querySelector('.parent .weekly'); return !!w && /공부한 날 1\/7/.test(w.textContent) && /마을/.test(w.querySelector('table')?.textContent || '') && /기록에 남지 않아/.test(w.textContent); }));
   await page.click('[data-act=home-progress]');
   await page.click('[data-act=home]');
   ok('home screen shows no numbers when the parent hides progress', !/\d/.test(await page.textContent('.profiles')));
