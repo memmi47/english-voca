@@ -103,6 +103,78 @@ def compose(scene,j=0):
     tracks[i]=[(t,d,n+delta,v) for t,d,n,v in tracks[i]]
  return {'scene':scene,'kind':'loop','bars':bars,'beatsPerBar':4,'tempoUs':tempo,'bpm':60000000/tempo,'transpose':transpose,'leadProgram':programs[0],'accompaniment':'P'+str(j%2),'drums':drum,'programs':programs,'channels':[x+1 for x in channels],'title':TITLES[scene]},tracks,channels
 
+def compose_lightning():
+    """C-027: thirty bars at 144 BPM and seven at 168, played once."""
+    opening = [
+      ('Dm', 'R:.5 F4:.5 A4:.75 G4:.25 E4:.5 F4:.5 R:1'),
+      ('G',  'B4:.75 A4:.25 G4:.5 R:.5 D5:1 B4:.5 R:.5'),
+      ('Am', 'E4:.5 R:.5 A4:.5 C5:.5 G4:1 E4:.5 R:.5'),
+      ('C',  'G4:.75 E4:.25 D4:.5 E4:.5 C4:1 R:1'),
+      ('Dm', 'R:.5 F4:.5 A4:.75 G4:.25 E4:.5 C5:.5 A4:.5 R:.5'),
+      ('G',  'G4:.5 B4:.5 A4:1 G4:.5 E4:.5 R:1'),
+    ]
+    closing = [
+      ('Dm', 'A4:.5 R:.5 F4:.5 E4:.5 D4:1 F4:.5 R:.5'),
+      ('G',  'R:.5 A4:.5 B4:.75 A4:.25 G4:.5 D5:.5 R:1'),
+      ('C',  'E5:.5 D5:.5 G4:1 E4:.5 G4:.5 E4:.5 R:.5'),
+      ('Am', 'R:.5 C5:.5 G4:.5 A4:.5 B4:1 A4:.5 R:.5'),
+      ('Dm', 'F4:.75 E4:.25 D4:1 A4:.5 G4:.5 F4:.5 R:.5'),
+      ('G',  'B4:.5 D5:.5 G4:.5 A4:.5 B4:1 E4:.5 R:.5'),
+      ('Dm', 'A4:.5 G4:.5 F4:.5 E4:.5 D4:1 R:1'),
+    ]
+
+    # Two contrasting phrases and a return to the opening motif before the final ten seconds.
+    middle = [
+        ('F',  'A4:.5 C5:.5 R:.5 G4:.5 A4:1 F4:.5 R:.5'),
+        ('C',  'E4:.5 R:.5 G4:.75 A4:.25 G4:.5 E4:.5 D4:.5 R:.5'),
+        ('Gm', 'Bb4:.5 G4:.5 D5:.75 C5:.25 Bb4:.5 G4:.5 R:1'),
+        ('Dm', 'F4:.75 E4:.25 D4:1 F4:.5 A4:.5 R:1'),
+        ('F',  'R:.5 A4:.5 C5:.5 D5:.5 C5:1 A4:.5 R:.5'),
+        ('A',  'E4:.5 C#5:.5 A4:1 E4:.5 C#4:.5 R:1'),
+    ]
+    return_phrase = [
+        ('Dm', 'F4:.5 A4:.5 D5:.75 C5:.25 A4:.5 F4:.5 E4:.5 R:.5'),
+        ('G',  'G4:.5 R:.5 B4:.5 D5:.5 G4:1 B4:.5 R:.5'),
+        ('Am', 'A4:.75 C5:.25 E5:.5 D5:.5 C5:.5 A4:.5 E4:.5 R:.5'),
+        ('C',  'G4:.5 E4:.5 C5:1 D5:.5 B4:.5 G4:.5 R:.5'),
+        ('Dm', 'R:.5 F4:.5 A4:.5 G4:.5 F4:1 E4:.5 R:.5'),
+        ('A',  'E4:.5 A4:.5 C#5:1 B4:.5 A4:.5 E4:.5 R:.5'),
+    ]
+    bars = opening + middle + return_phrase + middle + opening + closing
+    programs = [5, 28, 38, 45, 0]
+    channels = [0, 1, 2, 3, 9]
+    tracks = [[] for _ in channels]
+    for i, (chord, line) in enumerate(bars):
+        start = i * 4
+        final = i >= 30
+        last = i == len(bars) - 1
+        notes, beats = parse(line)
+        assert beats == 4
+        low, _, fifth = triad(chord, 2)
+        root, third, upper = triad(chord, 3)
+        for t, length, note in notes:
+            add(tracks[0], start + t, length, note, 67 if final else 70, .88)
+        for t, length, note in [(0, 1.35, low), (1.5, .35, fifth), (2.5, .52 if last else .85, low)]:
+            add(tracks[2], start + t, length, note, 61, .92)
+        for t, note in [(.5, root), (1.75, upper), (2.5, third), (3.5, upper)]:
+            if not last or t < 3:
+                add(tracks[1], start + t, .21, note + 12, 47)
+        if i % 2 == 1 or final:
+            for t, note in [(1, third), (2.75, upper)]:
+                add(tracks[3], start + t, .35, note, 43)
+        drums = [(0, 36, 47), (2, 36, 44), (1, 37, 41), (3, 37, 42)]
+        hats = [.5, 1.5, 2.5, 3.5] if final else [.5, 2.5]
+        for t, note, velocity in drums + [(t, 42, 30) for t in hats]:
+            if not last or t < 3:
+                add(tracks[4], start + t, .11, note, velocity, 1)
+
+    meta = dict(scene='lightning', kind='timed', title='마지막 통을 보내는 밤',
+                bars=len(bars), beatsPerBar=4, bpm=144, tempoUs=round(60_000_000 / 144),
+                tempoChanges=[dict(beat=120, bpm=168, tempoUs=round(60_000_000 / 168))],
+                programs=programs, channels=[ch + 1 for ch in channels],
+                volumes=[92, 76, 86, 69, 67], bodySamples=60 * 44100, tailSamples=33075)
+    return meta, tracks, channels
+
 def vlq(n):
  out=[n&127];n>>=7
  while n:out.insert(0,(n&127)|128);n>>=7
@@ -114,10 +186,14 @@ def chunk(events,end):
 
 def write_midi(path,meta,tracks,channels,cycles=1):
  beats=meta['bars']*4; end=round((beats*cycles+4)*480)
- chunks=[chunk([(0,0,b'\xff\x51\x03'+meta['tempoUs'].to_bytes(3,'big'))],end)]
+ tempos=[(0,0,b'\xff\x51\x03'+meta['tempoUs'].to_bytes(3,'big'))]
+ for change in meta.get('tempoChanges',[]):
+  tempos.append((round(change['beat']*480),0,b'\xff\x51\x03'+change['tempoUs'].to_bytes(3,'big')))
+ chunks=[chunk(tempos,end)]
  for i,(notes,ch) in enumerate(zip(tracks,channels)):
   pg=0 if ch==9 else meta['programs'][i]
-  events=[(0,0,bytes([0xb0|ch,cc,val])) for cc,val in [(0,0),(32,0),(7,100),(10,64 if i==2 or ch==9 else 48 if i==1 else 80 if i==3 else 64),(11,100)]]+[(0,0,bytes([0xc0|ch,pg]))]
+  volume=meta['volumes'][i] if 'volumes' in meta else 100
+  events=[(0,0,bytes([0xb0|ch,cc,val])) for cc,val in [(0,0),(32,0),(7,volume),(10,64 if i==2 or ch==9 else 48 if i==1 else 80 if i==3 else 64),(11,100)]]+[(0,0,bytes([0xc0|ch,pg]))]
   for cycle in range(cycles):
    for t,d,n,v in notes:
     tick=round((cycle*beats+t)*480);off=round((cycle*beats+min(t+d,beats))*480)
@@ -140,10 +216,11 @@ def main():
   add(parts[2],0,.5,r,62);add(parts[2],max(0,beats-1),min(1,beats),r,62);add(parts[3],last[0],last[1],a+12,44)
   scores[id]=({'scene':id,'kind':'jingle','bars':beats/4,'beatsPerBar':4,'tempoUs':round(60000000/bpm),'bpm':bpm,'programs':programs,'channels':[1,2,3,4]},parts,[0,1,2,3])
  for id,score in FANFARES.items():scores[id]=compose_fanfare(id,score)
+ scores['lightning']=compose_lightning()
  for id,(meta,tracks,channels) in scores.items():
   if not args.render_dir:write_midi(MID/(id+'.mid'),meta,tracks,channels)
   if args.render_dir:write_midi(args.render_dir/(id+'.mid'),meta,tracks,channels,3 if meta['kind']=='loop' else 1)
-  entry={**meta,'file':id+'.m4a','gain':1,'sampleRate':44100,'loopSamples':round(meta['bars']*4*meta['tempoUs']*44100/1000000),'preRollSamples':round(4*meta['tempoUs']*44100/1000000) if meta['kind']=='loop' else 0, 'sourceMidiSha256':hashlib.sha256((MID/(id+'.mid')).read_bytes()).hexdigest()}
+  entry={**meta,'file':id+'.m4a','gain':1,'sampleRate':44100,'loopSamples':meta.get('bodySamples',round(meta['bars']*4*meta['tempoUs']*44100/1000000)),'preRollSamples':round(4*meta['tempoUs']*44100/1000000) if meta['kind']=='loop' else 0, 'sourceMidiSha256':hashlib.sha256((MID/(id+'.mid')).read_bytes()).hexdigest()}
   entry['tailSamples']=meta.get('tailSamples',round(4*meta['tempoUs']*44100/1000000))
   entries[id]=entry
  aliases={'meadow':'p1-01','sea':'p2-01','sky':'p3-01','d1-01':'p1-01','d1-02':'p1-02','d2-01':'p2-01'}

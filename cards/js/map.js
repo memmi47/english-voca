@@ -174,14 +174,21 @@ export function takeBag(state) {
 // (function words) are left out.
 export class Lightning {
   constructor({ state, words, rng, seconds = 60 }) {
-    this.all = words.filter((w) => w.ko); this.pool = shuffle(this.all.filter((w) => SEEN_OK(state.words[w.id])), rng); this.rng = rng;
+    this.pool = shuffle(words.filter((w) => w.ko && SEEN_OK(state.words[w.id])), rng); this.rng = rng;
     this.seconds = seconds; this.score = 0; this.total = 0; this.i = 0; this.cur = null;
   }
   get ready() { return this.pool.length >= LIGHTNING_MIN; }
   next() {
     const w = this.pool[this.i++ % this.pool.length]; const truth = this.rng() < 0.5;
     let shown = w;
-    if (!truth) { for (let k = 0; k < 50; k++) { const x = this.all[Math.floor(this.rng() * this.all.length)]; if (x.id !== w.id && x.ko !== w.ko && !confusable(w, x)) { shown = x; break; } } if (shown === w) shown = this.all.find((x) => x.ko !== w.ko && !confusable(w, x)) || w; }
+    if (!truth) {
+      const usable = (x) => x.id !== w.id && x.ko !== w.ko && !confusable(w, x);
+      for (let k = 0; k < 50; k++) {
+        const x = this.pool[Math.floor(this.rng() * this.pool.length)];
+        if (usable(x)) { shown = x; break; }
+      }
+      if (shown === w) shown = this.pool.find(usable) || w;
+    }
     this.cur = { id: w.id, form: w.form, ko: shown.ko, truth: shown === w }; return this.cur;
   }
   answer(says) { const ok = says === this.cur.truth; this.total++; if (ok) this.score++; return ok; }

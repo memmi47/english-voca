@@ -3184,6 +3184,79 @@
       "truePeakDb": -11.6,
       "rmsDb": -24.05838,
       "samplePeakDb": -11.616209
+    },
+    "lightning": {
+      "scene": "lightning",
+      "kind": "timed",
+      "title": "마지막 통을 보내는 밤",
+      "bars": 37,
+      "beatsPerBar": 4,
+      "bpm": 144,
+      "tempoUs": 416667,
+      "tempoChanges": [
+        {
+          "beat": 120,
+          "bpm": 168,
+          "tempoUs": 357143
+        }
+      ],
+      "programs": [
+        5,
+        28,
+        38,
+        45,
+        0
+      ],
+      "channels": [
+        1,
+        2,
+        3,
+        4,
+        10
+      ],
+      "volumes": [
+        92,
+        76,
+        86,
+        69,
+        67
+      ],
+      "bodySamples": 2646000,
+      "tailSamples": 33075,
+      "file": "lightning.m4a",
+      "gain": 1,
+      "sampleRate": 44100,
+      "loopSamples": 2646000,
+      "preRollSamples": 0,
+      "sourceMidiSha256": "676b3d95a1f1761e983fdd96868dd281a4e18c3a27b0db681542577956d3cf89",
+      "frames": 2679075,
+      "duration": 60.75,
+      "encodedDelaySamples": 1024,
+      "decodedOffsetSamples": 0,
+      "ffmpegDecodedFrames": 2679808,
+      "offsetWindowLags": [
+        0,
+        0,
+        0
+      ],
+      "offsetCorrelations": [
+        0.999059,
+        0.99926,
+        0.995908
+      ],
+      "loopStart": 0,
+      "loopEnd": null,
+      "loopPhaseSamples": 0,
+      "startOffset": 0,
+      "rendered": true,
+      "audioSha256": "85e726c2e3df26355d3cc2b5298c48571d7b28eba95e47941be3c7203afa2557",
+      "bytes": 753536,
+      "normalizationTarget": -24.0,
+      "normalizationMetric": "loudnessLufs",
+      "loudnessLufs": -24.0,
+      "truePeakDb": -11.7,
+      "rmsDb": -25.674543,
+      "samplePeakDb": -11.68726
     }
   },
   "rendering": {

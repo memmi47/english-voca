@@ -14,6 +14,7 @@ import { canSteal, canChase, chooseReply } from './thief.js';
 import { studyEvents, studyEvent, answerEvent } from './events.js';
 
 import { cardExample, splitExample } from './examples.js';
+import { mountRelay } from './lightning.js';
 
 const qs = new URLSearchParams(globalThis.location?.search);
 const todayISO = () => qs.get('today') || new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -209,6 +210,7 @@ async function boot() {
   if (ITEM_TIERS_FROM) await loadSprites('assets/postal/item-tiers/sprites.svg');
   await loadSprites('assets/postal/carry/sprites.svg');
   await Promise.all(['badges','thief','events'].map(name => loadSprites(`assets/postal/c024/${name}.svg`)));
+  await loadSprites('assets/postal/lightning/sprites.svg');
   addFaces();
   step('소리 목록'); G.sound = new Sound({ off: qs.get('sound') === 'off' }); await G.sound.init(); step('첫 화면');
   const pref = loadPref(); G.reduceMotion = pref.reduceMotion; G.homeProgress = pref.homeProgress; document.body.classList.toggle('motion-quiet', FAST || G.reduceMotion); G.sound.musicOn = pref.music; G.sound.sfx = pref.sfx;
@@ -365,6 +367,7 @@ function today(id, msg = '', wid = null) {
   if (first || wid || released) save();
   rememberPetUnlock(); applyTheme(w); G.sound.scene(musicOf(w), { worldId: w.id });
   const v = worldView(G.ix, w, st, todayISO()); const c = gradeCounts(st, G.words);
+  if (v.bonus.status === 'open') G.sound.prepareLightning();
   const ev = G.stormEv && G.stormEv.pid === id && G.stormEv.wid === w.id ? G.stormEv : null; G.stormEv = null;   // what the last run did to the whirlwind, shown once
   const sw = STORM.on ? stormOf(st, G.ix) : null; const storm = sw && sw.wid === w.id ? sw : null; const held = stormBlocks(st, w.id, G.ix);
   if (ev && ev.event === 'caught' && held && !v.bat.full) return caught();
@@ -1568,7 +1571,7 @@ function endRun(reason) {
   // were rarely pressed). Only when nothing more important comes next, and never right after the same kind of run.
   if (go[0] === 'today' && G.world && !G.readonly && !G.stormEv && !stormBlocks(G.st, G.world.id, G.ix)) { const after = worldView(G.ix, G.world, G.st, todayISO());
     if (after.monster.present && node.kind !== 'monster' && !after.bat.full) { go = ['chain', `몬스터가 나타났어요! 물리치면 별 2배`]; goId = 'monster'; }
-    else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; } }
+    else if (after.bonus.status === 'open' && !after.bat.full) { const goal = lightningGoal(G.st); go = ['chain', `번개 라운드 준비 완료!${goal ? ` (${goal})` : ''}`]; goId = 'bonus'; G.sound.prepareLightning(); } }
   const road = reason === 'done' && rec.cards ? deliveryRoad(node, true, ww.cleared) : '';
   const reply = reason === 'done' && rec.cards ? runReply(node) : '';
   const endEffects = reason === 'done'
@@ -1662,23 +1665,73 @@ function stormEnd(reason) {
 
 // ---- lightning round (bonus house): true / false pairs, 60 seconds, touches no word ----
 async function startLightning() {
+  if (G.view === 'lightning') return;
   if (G.readonly || !catchUp()) return banner(`<span>${NEWER}</span><button data-act="reload">새로 고침</button>`);
-  await G.sound.unlock(); const rng = mulberry32((Number(qs.get('seed')) || Date.now() % 1e9) + 7);
-  G.lt = new Lightning({ state: G.st, words: G.words, rng, seconds: LT_SECONDS }); if (!G.lt.ready) return today(G.pid, MSG.bonusLocked);
-  G.view = 'lightning'; band(true); G.ltEnd = Date.now() + LT_SECONDS * 1000; G.sound.scene('play');
-  $('#app').innerHTML = `<div class="run"><header class="hud"><button class="x" data-act="lt-quit" aria-label="그만하기">✕</button><div class="ltbar"><i id="ltbar"></i></div><div class="combo" id="ltscore">0</div></header>
-  <section class="stage"><div class="card" id="card"></div></section>
+  await G.sound.unlock();
+  if (G.view === 'lightning') return;
+  const seed = Number(qs.get('seed')) || Date.now() % 1e9;
+  G.lt = new Lightning({ state: G.st, words: G.words, rng: mulberry32(seed + 7), seconds: LT_SECONDS });
+  if (!G.lt.ready) return today(G.pid, MSG.bonusLocked);
+  const best = ensureMap(G.st).best;
+  G.view = 'lightning'; band(true);
+  const starts = Date.now();
+  G.ltEnd = starts + LT_SECONDS * 1000;
+  G.sound.prepareLightning();
+  G.sound.scene('lightning', { since: starts });
+  const glyph = (id, px, cls = '') => `<svg class="spr ${cls}" width="${px}" height="${px}" viewBox="0 0 48 48" aria-hidden="true"><use href="#${id}"/></svg>`;
+  $('#app').innerHTML = `<div class="run lt-run" aria-label="번개 우편 중계소"><div class="lt-night" aria-hidden="true"></div>
+  <header class="hud lt-hud"><button class="x" data-act="lt-quit" aria-label="그만하기">✕</button>
+    <h1 class="lt-title">${glyph('lt-bolt', 23)}번개 우편 중계소</h1>
+    <div class="lt-time"><span>남은 시간 <b id="lt-clock">00:${String(LT_SECONDS).padStart(2, '0')}</b></span>
+      <div class="ltbar" aria-hidden="true"><i id="ltbar"></i></div></div>
+    <div class="lt-marks"><strong id="lt-last" hidden>마지막 10초</strong><strong id="lt-surpassed" hidden>내 기록 넘김</strong></div>
+    <div class="lt-tally"><span>맞힌 수 <b id="ltscore">0</b></span><span>내 최고 <b>${best}</b></span></div>
+  </header>
+  <section class="stage lt-stage" id="lt-stage">
+    ${glyph('lt-bolt', 32, 'lt-sky')}
+    <div class="card" id="card"></div>
+    <div class="lt-rail" id="lt-rail" data-stop="0">
+      <div class="lt-keeper" aria-hidden="true">${courier('idle', 44)}${glyph('c024-watch-before', 44, 'lt-tower')}</div>
+      <div class="lt-wire" aria-hidden="true">
+        <div class="lt-stops"><i></i><i></i><i></i><i></i></div>
+        <svg class="lt-stroke" viewBox="0 0 192 26" preserveAspectRatio="none"><path d="M1 1 4 8 16 8 10 13 27 13 22 18 48 18 44 21 73 21 70 25 192 25"/></svg>
+        ${glyph('c024-sealed-letter', 30, 'lt-letter')}
+        ${big('mailbox')}
+      </div>
+      <div class="lt-caption"><b>배달 완료 <span id="lt-deliveries">0</span>통</b><span id="lt-status" aria-live="polite"></span></div>
+    </div>
+  </section>
   <footer class="actions"><button class="act no" data-act="lt-no">아니에요 ✕</button><button class="act yes" data-act="lt-yes">맞아요 ○</button></footer></div>`;
+  G.ltRelay = mountRelay($('.lt-run'), starts, G.ltEnd, best, mulberry32(seed + 271), motionOff);
   ltNext(); G.timer = setInterval(ltTick, 100);
 }
-function ltNext() { const c = G.lt.next(); $('#card').className = 'card in'; $('#card').innerHTML = `<div class="tag">단어와 뜻이 맞을까요?</div><div class="word">${esc(c.form)}</div><div class="ko mid">${esc(c.ko)}</div>`; fitCardWord(); G.sound.play(c.id, c.form); }
-function ltTick() { const left = G.ltEnd - Date.now(); const bar = $('#ltbar'); if (bar) bar.style.width = `${Math.max(0, left) / (LT_SECONDS * 10)}%`; if (left <= 0) ltEnd(); }
+function ltNext() {
+  const c = G.lt.next(); G.ltPending = false;
+  $('#card').innerHTML = `<div class="tag">단어와 뜻이 맞을까요?</div><div class="word">${esc(c.form)}</div><div class="ko mid">${esc(c.ko)}</div>`;
+  fitCardWord(); G.sound.play(c.id, c.form);
+}
+function ltTick() {
+  const now = Date.now();
+  if (now >= G.ltEnd) ltEnd();
+  else G.ltRelay.tick(now);
+}
 function ltAnswer(says) {
-  if (G.view !== 'lightning') return; const ok = G.lt.answer(says); G.sound.blip(ok ? 'hit' : 'miss'); $('#ltscore').textContent = G.lt.score;
-  $('#card').classList.add(ok ? 'okflash' : 'badflash'); setTimeout(() => { if (G.view === 'lightning') ltNext(); }, FAST ? 10 : 160);
+  if (G.view !== 'lightning' || G.ltPending) return;
+  const now = Date.now();
+  if (now >= G.ltEnd) return ltEnd();
+  const run = G.lt; G.ltPending = true;
+  const ok = run.answer(says);
+  G.sound.blip(ok ? 'hit' : 'miss'); G.ltRelay.answer(ok, run.score, now);
+  setTimeout(() => { if (G.view === 'lightning' && G.lt === run && Date.now() < G.ltEnd) ltNext(); }, FAST ? 10 : 160);
+}
+function closeLightning() {
+  clearInterval(G.timer);
+  G.ltRelay?.stop();
+  G.ltRelay = null;
+  G.sound.stopLightning();
 }
 function ltEnd() {
-  clearInterval(G.timer); if (G.view !== 'lightning') return; G.view = 'end'; band(false); G.sound.stop(); G.sound.sfxPlay('lightning-end'); G.sound.scene(musicOf(G.world), { worldId: G.world.id });
+  if (G.view !== 'lightning') return; closeLightning(); G.view = 'end'; band(false); G.sound.stop(); G.sound.sfxPlay('lightning-end'); G.sound.scene(musicOf(G.world), { worldId: G.world.id });
   const r = settleLightning(G.st, G.lt, todayISO()); save(); G.sync?.flush().catch(() => {}); const sc = G.lt.score;
   $('#app').innerHTML = `<div class="page center"><h1 class="title">번개 끝!</h1><div class="tiles"><div><b>${sc}</b><span>맞힌 수</span></div><div><b>${G.st.map.best}</b><span>내 최고 기록</span></div></div>
   ${r.newBest ? '<div class="gain">새 기록!</div>' : ''}${r.item ? `<div class="gain">${spr(ITEM_SPR[r.item], 40)} ${ITEMS[r.item].name}을 얻었어요</div><p class="mut small">지도 아래 아이템 가방에서 골라 다음 판에 써요.</p>` : r.first ? '<p class="mut">3개 이상 맞히면 아이템을 줘요</p>' : ''}
@@ -2014,7 +2067,7 @@ async function onClick(e) {
     case 'game-again': { const n = worldView(G.ix, G.world, G.st, todayISO()).nodes.find((x) => x.id === b.dataset.id); return n && n.status !== 'locked' ? startGame(n) : today(G.pid); }
     case 'lt-yes': return ltAnswer(true);
     case 'lt-no': return ltAnswer(false);
-    case 'lt-quit': clearInterval(G.timer); G.lt = null; return today(G.pid);
+    case 'lt-quit': closeLightning(); G.sound.stop(); G.lt = null; return today(G.pid);
     case 'yes': return onJudge(true);
     case 'no': return onJudge(false);
     case 'example': return toggleExample(b);

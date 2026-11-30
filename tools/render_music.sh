@@ -20,7 +20,7 @@ if not SF.is_file(): raise SystemExit('SoundFont not found: '+str(SF))
 m = json.loads((OUT/'manifest.json').read_text())
 if hashlib.sha256(SF.read_bytes()).hexdigest() != m['soundfont']['sha256']:
     raise SystemExit('SoundFont hash differs from the licensed/pinned GeneralUser GS 2.0.3. See docs/research/music_gm.md.')
-if len(m['tracks']) != 44: raise SystemExit('Expected 44 recordings (42 existing + 2 fanfares)')
+if len(m['tracks']) != 45: raise SystemExit('Expected 45 recordings (42 existing + 2 fanfares + lightning)')
 requested = os.environ.get('GM_TRACKS', '').strip()
 selected = set(requested.split(',')) if requested else set(m['tracks'])
 if not selected or selected - set(m['tracks']):
@@ -142,12 +142,12 @@ with tempfile.TemporaryDirectory(prefix='postal-gm-render-') as temp:
             data=bytes(body[-p*FRAME:])+bytes(body)+bytes(body[:2*p*FRAME])
         else:
             need=n+tail
-            if len(full)//FRAME<need:raise RuntimeError('Short rendered jingle: '+tid)
+            if len(full)//FRAME<need:raise RuntimeError('Short rendered one-shot: '+tid)
             data=full[:need*FRAME]
         raw=work/'crop.raw';raw.write_bytes(data)
         before=measure(raw,p,n,work,tid)
         target=-27. if tid=='study' else -24.
-        metric='loudnessLufs' if loop else 'rmsDb'
+        metric='loudnessLufs' if t['kind'] in ('loop','timed') else 'rmsDb'
         if not math.isfinite(before[metric]):raise RuntimeError('Silent body: '+tid)
         gain=target-before[metric]
         if before['truePeakDb']+gain>-6.0:raise RuntimeError(f'{tid}: target loudness conflicts with peak cap; adjust score velocity (gain {gain}, peak {before["truePeakDb"]})')
