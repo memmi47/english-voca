@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>물길 우체국 · C-024 미션 시안</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#203e38;background:#e9e5cc}
+body{max-width:790px;margin:auto;padding:18px}
+h1{font:800 clamp(25px,5vw,40px)/1.1 system-ui;margin:8px 0}
+p{margin:6px 0}
+header{display:flex;align-items:center;justify-content:space-between}
+small{color:#52685d}
+.ticket{background:#fffae9;border:2px solid #294a40;padding:12px 18px;box-shadow:3px 3px #bac3a7;margin:12px 0}
+#clues{display:flex;justify-content:space-between;gap:6px;border-top:1px dashed #a2aa8e;margin-top:8px;padding-top:8px}
+#clues span{flex:1;font-size:13px}
+#clues strong{display:block;color:#195d56;font:bold clamp(19px,4vw,30px)/1.2 Georgia,serif}
+#board{isolation:isolate;position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);width:100%;aspect-ratio:5/2.5;border:3px solid #294a40;background:#b5d1a9;touch-action:none;user-select:none}
+.cell{appearance:none;margin:0;padding:0;min-width:0;border:1px dashed #69866a77;background:transparent;color:#294a40;position:relative;font:inherit;cursor:pointer}
+.cell.water{background:repeating-linear-gradient(0deg,#93c6c4 0 6px,#a5d0ce 6px 9px);cursor:default}
+.cell.bridge{background:#93c6c4}
+.cell svg{height:73%;width:80%;shape-rendering:crispEdges;position:relative;z-index:1;vertical-align:middle;pointer-events:none}
+.cell .map-name{position:absolute;bottom:0;left:0;right:0;font-size:clamp(9px,2vw,13px);font-weight:700;background:#ffffdda3;z-index:2}
+.route{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:2}
+.cell:focus-visible,button:focus-visible{outline:3px solid #893f1c;outline-offset:-3px}
+#rider{position:absolute;width:10%;height:23%;transform:translate(-50%,-55%);pointer-events:none;z-index:4;filter:drop-shadow(1px 2px #f8efb7)}
+#rider svg{width:100%;height:100%;shape-rendering:crispEdges}
+#parcel{position:absolute;right:-3%;bottom:1%;background:#fff1cb;border:1px solid #233f3a;padding:0 4px;font-size:12px;white-space:nowrap}
+#legend{font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions button{font:700 16px system-ui;border:2px solid #294a40;background:#fff9e4;color:#294a40;padding:9px 13px;cursor:pointer}
+.actions .send{background:#245e54;color:#fff9e4}
+button:disabled{opacity:.55}
+#status{min-height:1.6em;font-weight:700}
+#cargo{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+#cargo span{border-bottom:3px solid #abb9a0;padding:3px}
+#cargo .done{border-color:#37816a;color:#145c51}
+[hidden]{display:none!important}
+@media(max-width:450px){body{padding:10px}.ticket{padding:8px 12px}#board{aspect-ratio:5/3.3}}
+nav a,#loading header a {color:#195d56;line-height:2;font-weight:700}
+#loading{margin-top:32px;border-top:3px dashed #8d9f8d;padding:16px 0 28px}
+#loading h2{font-size:clamp(21px,4vw,32px);margin:4px 0}
+#loading .ticket p{font:clamp(19px,3vw,27px)/1.45 Georgia,serif;color:#195d56}
+#loading summary{cursor:pointer;font-size:14px;line-height:2}
+#hold{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;touch-action:none;user-select:none;background:#866044;border:5px solid #866044;border-radius:8px;margin:10px 0}
+.bin{min-width:0;min-height:75px;display:grid;align-content:center;justify-items:center;gap:4px;border:2px dashed #ad997c;background:#f5e5c6;color:#644d37;font:600 14px/1.25 system-ui;cursor:pointer}
+.bin[aria-pressed=true]{box-shadow:inset 0 0 0 4px #215f56;background:#d9ead7}
+.bin:focus-visible{outline:3px solid #893f1c;outline-offset:-3px}
+.parcel-icon{position:relative;width:38px;height:25px;display:block;pointer-events:none}
+.piece-cake{border:2px solid #774836;background:repeating-linear-gradient(0deg,#eabc74 0 5px,#af5059 5px 8px);border-top:6px solid #fff3d9;border-radius:8px 8px 2px 2px}
+.piece-cake::before{content:"";position:absolute;left:15px;top:-12px;background:#b33d54;width:7px;height:7px;border-radius:50%}
+.piece-towel{height:18px;background:repeating-linear-gradient(0deg,#547b98 0 4px,#b8d9d5 4px 6px);border:2px solid #345a70;border-radius:5px;align-self:end}
+.piece-pillow{border:3px double #986230;background:#f9c06c;border-radius:38% 25%;transform:rotate(-7deg)}
+#load-result{font-weight:700;min-height:3em}
+@media(prefers-reduced-motion:no-preference){
+ #hold[data-jolt="slide"] .piece-cake{animation:cart-slide .45s ease-out}
+ #hold[data-jolt="bump"] .piece-cake{animation:cart-bump .45s ease-out}
+ @keyframes cart-slide{50%{transform:translateX(10px) rotate(8deg)}}
+ @keyframes cart-bump{50%{transform:translateY(-9px) rotate(-6deg)}}
+}
+#radio{padding:16px 0 28px;border-top:3px dashed #8d9f8d}
+#radio h2{font-size:clamp(21px,4vw,32px);margin:.2em 0}
+#wire-line{background:#f3e3bc;border-bottom:2px dashed #8d7459;align-items:center;min-height:58px;padding:6px}
+#wire-pool{min-height:47px}
+#wire-stage{display:flex;gap:12px;flex-wrap:wrap}
+#wire-stage span{border-bottom:4px solid #609688;padding:3px}
+#wire-result{min-height:3em;font-weight:700}
+</style>
+<header id="route-mission"><h1>물길 우체국</h1><small>미션 체험 시안</small></header>
+<nav aria-label="미션 이동"><a href="#loading">케이크 짐 싣기</a>　<a href="#radio">전보 짓기</a></nav>
+<section class="ticket" aria-label="배달 의뢰">
+<b id="order">첫 번째 의뢰</b>
+<p id="route-order">편지를 싣고, 경유지에서 도장을 받아, 받는 곳까지 한 번에 배달해요.</p>
+<div id="clues"></div>
+</section>
+<div id="board" role="group" aria-label="배달 지도"></div>
+<div class="actions">
+<button class="send" id="send">이 길로 배달</button><button id="undo">한 칸 되돌리기</button><button id="reset">길 다시 그리기</button><button id="another" hidden>답장 배달하기</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="cargo" aria-label="배달 상태"></div>
+<p><label>배달부 <select id="look"><option value="son">목도리</option><option value="daughter">하트 모자</option></select></label> · <label id="legend"><input type="checkbox" id="labels"> 장소 이름 보기</label></p>
+<section id="loading" aria-labelledby="loading-title">
+  <header><h2 id="loading-title">답장 속 부탁 · 케이크 배달</h2><a href="#route-mission">물길 지도로</a></header>
+  <p>돌길 건너 집에서 생일잔치가 열려요. 짐칸에서 케이크가 밀리거나 접시가 덜컹거리지 않게 실어 주세요.</p>
+  <div class="ticket"><b>빵집에서 보낸 메모</b>
+    <p lang="en">Put the <b>towel under</b> the cake.<br>Keep the cake <b>between the pillows</b>.</p>
+    <details><summary>우리말 힌트</summary>수건은 케이크 바로 아래에, 베개는 케이크 양옆에 바짝 놓아 주세요.</details>
+  </div>
+  <p id="load-help">옮길 짐을 누르고 놓을 칸을 누르세요. 짐이 있는 칸은 서로 자리를 바꿔요. 끌어 놓아도 돼요.</p>
+  <div id="hold" role="group" aria-label="수레 짐칸 두 층" aria-describedby="load-help"></div>
+  <div class="actions"><button class="send" type="button" id="road-test">수레 출발</button><button type="button" id="load-reset">짐 다시 싣기</button></div>
+  <p id="load-result" role="status" aria-live="polite"></p>
+</section>
+<section id="radio" aria-labelledby="radio-title">
+  <h2 id="radio-title">다리 앞 전보국</h2>
+  <p id="wire-order"></p>
+  <div class="ticket">
+    <b>전보 원고</b>
+    <p>낱말을 누르는 순서대로 전보가 돼요. 원고 속 낱말을 누르면 빼서 다시 쓸 수 있어요.</p>
+    <div id="wire-pool" class="actions" aria-label="남은 낱말"></div>
+    <div id="wire-line" class="actions" role="group" aria-label="보낼 전보"></div>
+    <p>전보 끝에 붙은 장소　<span lang="en">across the <b>bridge</b>.</span></p>
+    <details><summary>낱말 뜻 보기</summary><span lang="en">follows</span>는 ‘~의 뒤를 따라간다’예요.</details>
+  </div>
+  <div class="actions"><button type="button" class="send" id="wire-send">전보 보내기</button><button type="button" id="wire-turn">앞뒤 낱말 바꾸기</button><button type="button" id="wire-next" hidden>돌아오는 길 안내</button><button type="button" id="wire-reset">첫 의뢰 다시</button></div>
+  <div id="wire-stage" aria-label="다리를 건너는 순서"></div>
+  <p id="wire-result" role="status" aria-live="polite"></p>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol xmlns="http://www.w3.org/2000/svg" id="courier-teal-idle" viewBox="0 0 48 48"><rect x="10" y="40" width="25" height="3" fill="#D8D7BA" /><rect x="12" y="35" width="7" height="5" fill="#233F3A" /><rect x="25" y="35" width="7" height="5" fill="#233F3A" /><rect x="14" y="29" width="6" height="8" fill="#387D74" /><rect x="24" y="29" width="6" height="8" fill="#387D74" /><rect x="10" y="20" width="24" height="13" fill="#233F3A" /><rect x="12" y="21" width="20" height="10" fill="#FFF0CA" /><rect x="13" y="22" width="5" height="9" fill="#387D74" /><rect x="27" y="22" width="4" height="9" fill="#387D74" /><rect x="11" y="9" width="22" height="14" fill="#233F3A" /><rect x="13" y="10" width="18" height="12" fill="#E8B78B" /><rect x="16" y="14" width="2" height="3" fill="#233F3A" /><rect x="26" y="14" width="2" height="3" fill="#233F3A" /><rect x="20" y="19" width="5" height="1" fill="#98664B" /><rect x="12" y="3" width="20" height="7" fill="#233F3A" /><rect x="14" y="4" width="16" height="6" fill="#387D74" /><rect x="9" y="9" width="27" height="3" fill="#233F3A" /><rect x="10" y="9" width="25" height="2" fill="#387D74" /><rect x="19" y="5" width="8" height="4" fill="#FFF0CA" /><rect x="20" y="6" width="6" height="1" fill="#EAB65C" /><rect x="14" y="22" width="3" height="2" fill="#98664B" /><rect x="17" y="23" width="3" height="2" fill="#98664B" /><rect x="20" y="24" width="3" height="2" fill="#98664B" /><rect x="23" y="25" width="3" height="2" fill="#98664B" /><rect x="26" y="26" width="3" height="2" fill="#98664B" /><rect x="28" y="26" width="10" height="10" fill="#233F3A" /><rect x="29" y="27" width="8" height="8" fill="#98664B" /><rect x="29" y="27" width="8" height="3" fill="#EAB65C" /><rect x="32" y="30" width="2" height="2" fill="#FFF0CA" /><rect x="8" y="24" width="4" height="8" fill="#233F3A" /><rect x="8" y="25" width="3" height="6" fill="#E8B78B" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="courier-gold-idle" viewBox="0 0 48 48"><rect x="10" y="40" width="25" height="3" fill="#D8D7BA" /><rect x="12" y="35" width="7" height="5" fill="#233F3A" /><rect x="25" y="35" width="7" height="5" fill="#233F3A" /><rect x="14" y="29" width="6" height="8" fill="#387D74" /><rect x="24" y="29" width="6" height="8" fill="#387D74" /><rect x="10" y="20" width="24" height="13" fill="#233F3A" /><rect x="12" y="21" width="20" height="10" fill="#FFF0CA" /><rect x="13" y="22" width="5" height="9" fill="#EAB65C" /><rect x="27" y="22" width="4" height="9" fill="#EAB65C" /><rect x="11" y="9" width="22" height="14" fill="#233F3A" /><rect x="13" y="10" width="18" height="12" fill="#E8B78B" /><rect x="16" y="14" width="2" height="3" fill="#233F3A" /><rect x="26" y="14" width="2" height="3" fill="#233F3A" /><rect x="20" y="19" width="5" height="1" fill="#98664B" /><rect x="12" y="3" width="20" height="7" fill="#233F3A" /><rect x="14" y="4" width="16" height="6" fill="#EAB65C" /><rect x="9" y="9" width="27" height="3" fill="#233F3A" /><rect x="10" y="9" width="25" height="2" fill="#EAB65C" /><rect x="19" y="5" width="8" height="4" fill="#FFF0CA" /><rect x="20" y="6" width="6" height="1" fill="#EAB65C" /><rect x="14" y="22" width="3" height="2" fill="#98664B" /><rect x="17" y="23" width="3" height="2" fill="#98664B" /><rect x="20" y="24" width="3" height="2" fill="#98664B" /><rect x="23" y="25" width="3" height="2" fill="#98664B" /><rect x="26" y="26" width="3" height="2" fill="#98664B" /><rect x="28" y="26" width="10" height="10" fill="#233F3A" /><rect x="29" y="27" width="8" height="8" fill="#98664B" /><rect x="29" y="27" width="8" height="3" fill="#EAB65C" /><rect x="32" y="30" width="2" height="2" fill="#FFF0CA" /><rect x="8" y="24" width="4" height="8" fill="#233F3A" /><rect x="8" y="25" width="3" height="6" fill="#E8B78B" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c017-hair-son" viewBox="0 0 48 48"><rect x="12" y="12" width="3" height="4" fill="#49352F" /><rect x="15" y="12" width="4" height="2" fill="#49352F" /><rect x="20" y="12" width="3" height="1" fill="#49352F" /><rect x="25" y="12" width="4" height="2" fill="#49352F" /><rect x="30" y="12" width="3" height="4" fill="#49352F" /><rect x="32" y="12" width="4" height="3" fill="#49352F" /><rect x="34" y="13" width="3" height="2" fill="#795044" /><rect x="14" y="12" width="2" height="2" fill="#795044" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c017-scarf-son" viewBox="0 0 48 48"><rect x="12" y="21" width="18" height="5" fill="#233F3A" /><rect x="13" y="21" width="16" height="3" fill="#B63839" /><rect x="22" y="24" width="7" height="4" fill="#B63839" /><rect x="28" y="22" width="6" height="4" fill="#B63839" /><rect x="33" y="20" width="6" height="4" fill="#233F3A" /><rect x="34" y="20" width="5" height="3" fill="#B63839" /><rect x="38" y="19" width="4" height="3" fill="#233F3A" /><rect x="38" y="19" width="3" height="2" fill="#E56B59" /><rect x="15" y="22" width="7" height="1" fill="#E56B59" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c017-hair-daughter" viewBox="0 0 48 48"><rect x="10" y="12" width="4" height="7" fill="#49352F" /><rect x="8" y="17" width="5" height="11" fill="#49352F" /><rect x="7" y="23" width="5" height="8" fill="#49352F" /><rect x="8" y="28" width="4" height="2" fill="#795044" /><rect x="31" y="12" width="4" height="7" fill="#49352F" /><rect x="34" y="17" width="5" height="11" fill="#49352F" /><rect x="35" y="23" width="5" height="8" fill="#49352F" /><rect x="35" y="28" width="4" height="2" fill="#795044" /><rect x="8" y="17" width="5" height="3" fill="#E976A1" /><rect x="34" y="17" width="5" height="3" fill="#E976A1" /><rect x="9" y="17" width="2" height="1" fill="#FFE3ED" /><rect x="35" y="17" width="2" height="1" fill="#FFE3ED" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c017-heart-daughter" viewBox="0 0 48 48"><rect x="20" y="3" width="3" height="1" fill="#9C315B" /><rect x="25" y="3" width="3" height="1" fill="#9C315B" /><rect x="19" y="4" width="10" height="2" fill="#9C315B" /><rect x="20" y="6" width="8" height="1" fill="#9C315B" /><rect x="21" y="7" width="6" height="1" fill="#9C315B" /><rect x="22" y="8" width="4" height="1" fill="#9C315B" /><rect x="23" y="9" width="2" height="1" fill="#9C315B" /><rect x="20" y="4" width="3" height="1" fill="#E976A1" /><rect x="25" y="4" width="3" height="1" fill="#E976A1" /><rect x="20" y="5" width="8" height="1" fill="#E976A1" /><rect x="21" y="6" width="6" height="1" fill="#E976A1" /><rect x="22" y="7" width="4" height="1" fill="#E976A1" /><rect x="23" y="8" width="2" height="1" fill="#E976A1" /><rect x="20" y="4" width="2" height="1" fill="#FFE3ED" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-house-before" viewBox="0 0 48 48"><path fill="#233F3A" d="M19 6h6v1h-6zM31 6h5v1h-5zM18 7h1v1h-1zM25 7h1v1h-1zM31 7h1v4h-1zM35 7h1v8h-1zM17 8h1v1h-1zM26 8h1v1h-1zM16 9h1v1h-1zM27 9h1v1h-1zM15 10h1v1h-1zM28 10h2v1h-2zM14 11h1v1h-1zM30 11h2v1h-2zM13 12h1v1h-1zM31 12h1v1h-1zM12 13h1v1h-1zM32 13h1v1h-1zM11 14h1v1h-1zM33 14h1v1h-1zM10 15h1v1h-1zM34 15h2v1h-2zM9 16h1v1h-1zM35 16h1v1h-1zM8 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM37 18h2v1h-2zM6 19h1v1h-1zM39 19h1v1h-1zM5 20h1v1h-1zM40 20h1v1h-1zM4 21h1v1h-1zM41 21h1v1h-1zM3 22h1v3h-1zM42 22h1v3h-1zM3 25h40v1h-40zM8 26h1v16h-1zM39 26h1v16h-1zM12 27h11v1h-11zM12 28h1v4h-1zM17 28h1v4h-1zM22 28h1v4h-1zM25 29h9v1h-9zM25 30h1v12h-1zM33 30h1v12h-1zM12 32h11v1h-11zM12 33h1v3h-1zM17 33h1v3h-1zM22 33h1v3h-1zM10 36h14v1h-14zM10 37h1v1h-1zM23 37h1v1h-1zM10 38h14v1h-14zM5 42h36v1h-36zM5 43h1v1h-1zM40 43h1v1h-1zM5 44h36v1h-36z" /><path fill="#B75B49" d="M19 7h6v1h-6zM32 7h3v6h-3zM18 8h8v1h-8zM17 9h2v1h-2zM26 9h1v1h-1zM16 10h2v1h-2zM27 10h1v1h-1zM15 11h2v1h-2zM20 11h5v1h-5zM28 11h2v1h-2zM14 12h2v1h-2zM19 12h7v1h-7zM29 12h2v1h-2zM13 13h2v1h-2zM18 13h9v1h-9zM30 13h2v1h-2zM33 13h2v1h-2zM12 14h2v1h-2zM17 14h11v1h-11zM31 14h2v1h-2zM34 14h1v1h-1zM11 15h2v1h-2zM16 15h13v1h-13zM32 15h2v1h-2zM10 16h1v1h-1zM15 16h15v1h-15zM34 16h1v1h-1zM9 17h1v1h-1zM13 17h19v1h-19zM35 17h1v1h-1zM8 18h1v1h-1zM12 18h21v1h-21zM36 18h1v1h-1zM7 19h1v1h-1zM11 19h23v1h-23zM37 19h2v1h-2zM6 20h1v1h-1zM10 20h2v1h-2zM17 20h2v1h-2zM24 20h2v1h-2zM31 20h4v1h-4zM38 20h2v1h-2zM5 21h1v1h-1zM9 21h27v1h-27zM39 21h2v1h-2zM4 22h1v1h-1zM8 22h29v1h-29zM40 22h2v1h-2zM4 23h2v1h-2zM7 23h31v1h-31zM39 23h3v1h-3zM4 24h38v1h-38zM11 37h12v1h-12z" /><path fill="#EA8067" d="M19 9h7v1h-7zM18 10h9v1h-9zM17 11h3v1h-3zM25 11h3v1h-3zM16 12h3v1h-3zM26 12h3v1h-3zM15 13h3v1h-3zM27 13h3v1h-3zM14 14h3v1h-3zM28 14h3v1h-3zM13 15h3v1h-3zM29 15h3v1h-3zM11 16h4v1h-4zM30 16h4v1h-4zM10 17h3v1h-3zM32 17h3v1h-3zM9 18h3v1h-3zM33 18h3v1h-3zM8 19h3v1h-3zM34 19h3v1h-3zM7 20h3v1h-3zM35 20h3v1h-3zM6 21h3v1h-3zM36 21h3v1h-3zM5 22h3v1h-3zM37 22h3v1h-3zM6 23h1v1h-1zM38 23h1v1h-1z" /><path fill="#96674C" d="M12 20h5v1h-5zM19 20h5v1h-5zM26 20h5v1h-5zM26 30h7v1h-7zM26 31h1v8h-1zM32 31h1v8h-1zM26 39h7v3h-7zM6 43h34v1h-34z" /><path fill="#D7A471" d="M9 26h3v10h-3zM37 26h2v15h-2zM9 36h1v3h-1zM9 39h3v2h-3zM9 41h16v1h-16zM34 41h5v1h-5z" /><path fill="#F4CF92" d="M12 26h25v1h-25zM23 27h14v2h-14zM23 29h2v7h-2zM34 29h3v12h-3zM24 36h1v3h-1zM12 39h13v2h-13z" /><path fill="#57617B" d="M13 28h4v4h-4zM18 28h4v4h-4zM13 33h4v3h-4zM18 33h4v3h-4z" /><path fill="#44877B" d="M27 31h5v8h-5z" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-watch-before" viewBox="0 0 48 48"><path fill="#233F3A" d="M26 1h14v1h-14zM23 2h4v1h-4zM38 2h1v1h-1zM25 3h2v3h-2zM36 3h2v1h-2zM35 4h2v1h-2zM22 5h1v2h-1zM37 5h2v1h-2zM25 6h16v1h-16zM21 7h1v1h-1zM25 7h2v4h-2zM28 7h1v1h-1zM20 8h1v2h-1zM29 8h1v2h-1zM16 10h4v1h-4zM30 10h3v1h-3zM16 11h1v7h-1zM20 11h9v1h-9zM32 11h1v7h-1zM25 12h2v1h-2zM28 12h1v4h-1zM20 16h9v1h-9zM14 18h20v1h-20zM14 19h1v2h-1zM33 19h1v2h-1zM14 21h20v1h-20zM14 22h1v19h-1zM34 22h1v19h-1zM19 26h11v2h-11zM19 28h1v13h-1zM28 28h2v13h-2zM13 41h22v1h-22zM13 43h22v1h-22z" /><path fill="#EA8067" d="M27 2h11v1h-11zM27 3h9v1h-9zM27 4h8v1h-8zM27 5h10v1h-10z" /><path fill="#866BA7" d="M23 3h2v4h-2zM22 7h3v1h-3zM27 7h1v1h-1zM21 8h4v2h-4zM27 8h2v2h-2zM20 10h5v1h-5zM27 10h3v1h-3zM17 11h3v6h-3zM29 11h3v6h-3zM17 17h15v1h-15zM15 22h19v4h-19zM15 26h4v15h-4zM30 26h4v15h-4z" /><path fill="#57617B" d="M20 12h5v1h-5zM27 12h1v1h-1zM20 13h8v3h-8zM15 19h18v2h-18zM20 30h8v1h-8zM20 34h8v1h-8zM20 38h8v1h-8zM13 42h22v1h-22z" /><path fill="#C1A9D3" d="M20 28h8v2h-8zM20 31h8v3h-8zM20 35h8v3h-8zM20 39h8v2h-8z" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-box-closed" viewBox="0 0 48 48"><path fill="#233F3A" d="M36 7h9v1h-9zM36 8h2v3h-2zM44 8h1v3h-1zM36 11h9v1h-9zM36 12h1v4h-1zM38 12h1v6h-1zM10 15h25v1h-25zM9 16h1v1h-1zM35 16h2v1h-2zM8 17h1v2h-1zM36 17h1v2h-1zM38 18h2v1h-2zM7 19h1v1h-1zM36 19h3v1h-3zM40 19h1v6h-1zM6 20h1v12h-1zM9 20h29v1h-29zM9 21h1v10h-1zM37 21h1v10h-1zM12 22h22v2h-22zM41 25h1v7h-1zM19 26h10v1h-10zM19 27h1v4h-1zM28 27h1v4h-1zM9 31h29v1h-29zM7 32h1v1h-1zM40 32h1v1h-1zM8 33h1v1h-1zM39 33h1v2h-1zM9 34h1v1h-1zM10 35h29v1h-29zM20 36h1v10h-1zM26 36h1v10h-1zM20 46h7v1h-7z" /><path fill="#F4BE58" d="M38 8h6v3h-6z" /><path fill="#96674C" d="M37 12h1v7h-1zM20 27h1v1h-1zM27 27h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM22 29h2v1h-2zM25 29h1v1h-1zM24 30h1v1h-1zM21 36h1v8h-1zM23 36h3v8h-3zM21 44h5v2h-5z" /><path fill="#B75B49" d="M10 16h25v1h-25zM9 17h27v2h-27zM8 19h28v1h-28zM39 19h1v1h-1zM7 20h2v12h-2zM38 20h2v5h-2zM38 25h3v7h-3zM8 32h32v1h-32zM9 33h30v1h-30zM10 34h29v1h-29z" /><path fill="#EA8067" d="M10 21h27v1h-27zM10 22h2v2h-2zM34 22h3v2h-3zM10 24h27v2h-27zM10 26h9v5h-9zM29 26h8v5h-8z" /><path fill="#FFF1CB" d="M21 27h6v1h-6zM20 28h1v1h-1zM22 28h4v1h-4zM27 28h1v1h-1zM20 29h2v1h-2zM24 29h1v1h-1zM26 29h2v1h-2zM23 30h1v1h-1zM25 30h3v1h-3z" /><path fill="#DBAB77" d="M20 30h3v1h-3zM22 36h1v8h-1z" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-flier-bell" viewBox="0 0 48 48"><path fill="#233F3A" d="M21 10h7v1h-7zM21 11h1v4h-1zM27 11h1v4h-1zM19 15h2v1h-2zM28 15h2v1h-2zM17 16h2v1h-2zM30 16h1v1h-1zM15 17h2v1h-2zM31 17h2v1h-2zM14 18h1v2h-1zM33 18h1v2h-1zM13 20h1v2h-1zM34 20h1v3h-1zM12 22h1v3h-1zM18 23h14v1h-14zM35 23h1v3h-1zM18 24h1v3h-1zM31 24h1v3h-1zM11 25h1v4h-1zM36 26h1v2h-1zM18 27h14v1h-14zM37 28h1v1h-1zM10 29h1v1h-1zM38 29h1v1h-1zM9 30h2v1h-2zM39 30h2v1h-2zM7 31h2v1h-2zM41 31h2v1h-2zM5 32h2v1h-2zM43 32h2v1h-2zM4 33h1v3h-1zM44 33h1v3h-1zM22 35h5v1h-5zM4 36h18v1h-18zM27 36h18v1h-18zM19 37h1v3h-1zM29 37h1v3h-1zM20 40h2v1h-2zM27 40h2v1h-2zM22 41h5v1h-5z" /><path fill="#F4BE58" d="M22 11h5v4h-5zM21 15h7v1h-7zM19 16h11v1h-11zM17 17h14v1h-14zM15 18h5v1h-5zM21 18h12v1h-12zM15 19h3v1h-3zM22 19h11v1h-11zM14 20h3v1h-3zM20 20h14v1h-14zM14 21h1v1h-1zM19 21h15v1h-15zM13 22h2v1h-2zM17 22h17v1h-17zM13 23h1v2h-1zM16 23h2v2h-2zM32 23h3v3h-3zM12 25h1v2h-1zM15 25h3v2h-3zM32 26h4v2h-4zM14 27h4v1h-4zM14 28h23v1h-23zM11 29h27v1h-27zM11 30h28v1h-28zM9 31h32v1h-32zM7 32h36v1h-36zM5 33h1v2h-1zM42 33h2v2h-2zM5 35h17v1h-17zM27 35h17v1h-17z" /><path fill="#FFF1CB" d="M20 18h1v1h-1zM18 19h4v1h-4zM17 20h3v1h-3zM15 21h4v1h-4zM15 22h2v1h-2zM14 23h2v2h-2zM20 24h3v2h-3zM27 24h3v2h-3zM13 25h2v2h-2zM12 27h2v2h-2z" /><path fill="#96674C" d="M19 24h1v2h-1zM23 24h4v2h-4zM30 24h1v2h-1zM19 26h12v1h-12z" /><path fill="#DBAB77" d="M6 33h36v2h-36zM5 40h7v1h-7zM34 40h7v1h-7z" /><path fill="#B75B49" d="M22 36h5v1h-5zM20 37h9v3h-9zM22 40h5v1h-5z" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-house-after" viewBox="0 0 48 48"><path fill="#57617B" d="M36 2h2v1h-2zM36 3h1v1h-1zM33 4h4v2h-4z" /><path fill="#233F3A" d="M19 6h6v1h-6zM31 6h5v1h-5zM18 7h1v1h-1zM25 7h1v1h-1zM31 7h1v4h-1zM35 7h1v8h-1zM17 8h1v1h-1zM26 8h1v1h-1zM16 9h1v1h-1zM27 9h1v1h-1zM15 10h1v1h-1zM28 10h2v1h-2zM14 11h1v1h-1zM30 11h2v1h-2zM13 12h1v1h-1zM31 12h1v1h-1zM12 13h1v1h-1zM32 13h1v1h-1zM11 14h1v1h-1zM33 14h1v1h-1zM10 15h1v1h-1zM34 15h2v1h-2zM9 16h1v1h-1zM35 16h1v1h-1zM8 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM37 18h2v1h-2zM6 19h1v1h-1zM39 19h1v1h-1zM5 20h1v1h-1zM40 20h1v1h-1zM4 21h1v1h-1zM41 21h1v1h-1zM3 22h1v3h-1zM42 22h1v3h-1zM5 23h2v1h-2zM5 24h1v1h-1zM7 24h2v1h-2zM3 25h2v1h-2zM8 25h35v1h-35zM4 26h1v3h-1zM8 26h1v2h-1zM39 26h1v6h-1zM12 27h11v1h-11zM9 28h1v2h-1zM12 28h1v4h-1zM17 28h1v4h-1zM22 28h1v4h-1zM3 29h1v2h-1zM25 29h9v1h-9zM8 30h2v1h-2zM25 30h1v12h-1zM33 30h1v12h-1zM4 31h1v1h-1zM6 31h3v1h-3zM5 32h1v1h-1zM8 32h1v10h-1zM12 32h11v1h-11zM12 33h1v3h-1zM17 33h1v3h-1zM22 33h1v3h-1zM39 33h1v9h-1zM10 36h14v1h-14zM10 37h1v1h-1zM23 37h1v1h-1zM10 38h14v1h-14zM5 42h36v1h-36zM5 43h1v1h-1zM40 43h1v1h-1zM5 44h36v1h-36z" /><path fill="#B75B49" d="M19 7h6v1h-6zM32 7h3v6h-3zM18 8h8v1h-8zM17 9h2v1h-2zM26 9h1v1h-1zM16 10h2v1h-2zM27 10h1v1h-1zM15 11h2v1h-2zM20 11h5v1h-5zM28 11h2v1h-2zM14 12h2v1h-2zM19 12h7v1h-7zM29 12h2v1h-2zM13 13h2v1h-2zM18 13h9v1h-9zM30 13h2v1h-2zM33 13h2v1h-2zM12 14h2v1h-2zM17 14h11v1h-11zM31 14h2v1h-2zM34 14h1v1h-1zM11 15h2v1h-2zM16 15h13v1h-13zM32 15h2v1h-2zM10 16h1v1h-1zM15 16h15v1h-15zM34 16h1v1h-1zM9 17h1v1h-1zM13 17h19v1h-19zM35 17h1v1h-1zM8 18h1v1h-1zM12 18h21v1h-21zM36 18h1v1h-1zM7 19h1v1h-1zM11 19h23v1h-23zM37 19h2v1h-2zM6 20h1v1h-1zM10 20h2v1h-2zM17 20h2v1h-2zM24 20h2v1h-2zM31 20h4v1h-4zM38 20h2v1h-2zM5 21h1v1h-1zM9 21h27v1h-27zM39 21h2v1h-2zM4 22h1v3h-1zM8 22h29v1h-29zM40 22h2v1h-2zM7 23h31v1h-31zM39 23h3v1h-3zM9 24h33v1h-33zM11 37h12v1h-12z" /><path fill="#EA8067" d="M19 9h7v1h-7zM18 10h9v1h-9zM17 11h3v1h-3zM25 11h3v1h-3zM16 12h3v1h-3zM26 12h3v1h-3zM15 13h3v1h-3zM27 13h3v1h-3zM14 14h3v1h-3zM28 14h3v1h-3zM13 15h3v1h-3zM29 15h3v1h-3zM11 16h4v1h-4zM30 16h4v1h-4zM10 17h3v1h-3zM32 17h3v1h-3zM9 18h3v1h-3zM33 18h3v1h-3zM8 19h3v1h-3zM34 19h3v1h-3zM7 20h3v1h-3zM35 20h3v1h-3zM6 21h3v1h-3zM36 21h3v1h-3zM5 22h3v1h-3zM37 22h3v1h-3zM38 23h1v1h-1z" /><path fill="#96674C" d="M12 20h5v1h-5zM19 20h5v1h-5zM26 20h5v1h-5zM26 30h7v1h-7zM26 31h1v8h-1zM32 31h1v8h-1zM26 39h7v3h-7zM6 43h34v1h-34z" /><path fill="#F4BE58" d="M6 24h1v1h-1zM5 25h3v3h-3zM5 28h4v1h-4zM13 28h4v4h-4zM18 28h4v4h-4zM4 29h5v1h-5zM41 29h1v2h-1zM4 30h4v1h-4zM5 31h1v1h-1zM40 31h3v1h-3zM38 32h7v1h-7zM13 33h4v3h-4zM18 33h4v3h-4zM40 33h3v1h-3zM41 34h1v2h-1z" /><path fill="#D7A471" d="M9 26h3v2h-3zM37 26h2v6h-2zM10 28h2v3h-2zM9 31h3v5h-3zM37 32h1v1h-1zM37 33h2v8h-2zM9 36h1v3h-1zM9 39h3v2h-3zM9 41h16v1h-16zM34 41h5v1h-5z" /><path fill="#F4CF92" d="M12 26h25v1h-25zM23 27h14v2h-14zM23 29h2v7h-2zM34 29h3v12h-3zM24 36h1v3h-1zM12 39h13v2h-13z" /><path fill="#44877B" d="M27 31h5v8h-5z" /></symbol><symbol xmlns="http://www.w3.org/2000/svg" id="c024-watch-after" viewBox="0 0 48 48"><path fill="#233F3A" d="M26 1h14v1h-14zM23 2h4v1h-4zM38 2h1v1h-1zM25 3h2v3h-2zM36 3h2v1h-2zM35 4h2v1h-2zM22 5h1v2h-1zM37 5h2v1h-2zM25 6h16v1h-16zM21 7h1v1h-1zM25 7h2v4h-2zM28 7h1v1h-1zM20 8h1v2h-1zM29 8h1v2h-1zM16 10h4v1h-4zM30 10h3v1h-3zM16 11h1v7h-1zM20 11h9v1h-9zM32 11h1v7h-1zM25 12h2v1h-2zM28 12h1v4h-1zM20 16h9v1h-9zM14 18h20v1h-20zM14 19h1v2h-1zM33 19h1v2h-1zM14 21h20v1h-20zM14 22h1v6h-1zM34 22h1v19h-1zM31 25h2v1h-2zM19 26h12v1h-12zM17 27h1v1h-1zM19 27h11v1h-11zM14 28h3v1h-3zM19 28h5v4h-5zM25 28h5v4h-5zM14 29h1v10h-1zM19 32h3v9h-3zM27 32h3v7h-3zM32 38h1v1h-1zM14 39h3v1h-3zM27 39h5v1h-5zM14 40h1v1h-1zM17 40h1v1h-1zM27 40h3v1h-3zM13 41h22v1h-22zM13 43h22v1h-22z" /><path fill="#EA8067" d="M27 2h11v1h-11zM27 3h9v1h-9zM27 4h8v1h-8zM27 5h10v1h-10z" /><path fill="#866BA7" d="M23 3h2v4h-2zM22 7h3v1h-3zM27 7h1v1h-1zM21 8h4v2h-4zM27 8h2v2h-2zM20 10h5v1h-5zM27 10h3v1h-3zM17 11h3v6h-3zM29 11h3v6h-3zM17 17h15v1h-15zM15 22h19v3h-19zM15 25h16v1h-16zM33 25h1v14h-1zM15 26h4v1h-4zM15 27h2v1h-2zM18 27h1v14h-1zM32 39h2v1h-2zM15 40h2v1h-2zM30 40h4v1h-4z" /><path fill="#F4BE58" d="M20 12h5v1h-5zM27 12h1v1h-1zM20 13h8v3h-8zM22 32h2v8h-2zM25 32h2v8h-2zM22 40h5v1h-5z" /><path fill="#57617B" d="M15 19h18v2h-18zM13 42h22v1h-22z" /><path fill="#C1A9D3" d="M31 26h2v1h-2zM30 27h3v11h-3zM17 28h1v1h-1zM15 29h3v10h-3zM30 38h2v1h-2zM17 39h1v1h-1z" /><path fill="#FFF1CB" d="M24 28h1v12h-1z" /></symbol><symbol id="c024-river-bridge" viewBox="0 0 48 48"><path fill="#233f3a" d="M1 12h3v7h40v-7h3v24h-4v-5H5v5H1z"/><path fill="#d4a579" d="M3 21h42v7H3z"/><path fill="#855f49" d="M9 20h2v9H9zm9 0h2v9h-2zm9 0h2v9h-2zm9 0h2v9h-2z"/><path fill="#91664e" d="M3 13h42v3H3z"/></symbol><symbol id="c024-river-ferry" viewBox="0 0 48 48"><path fill="#926147" stroke="#233f3a" d="M3 27h42l-9 10H13z"/><path fill="#fff1cb" stroke="#233f3a" d="M21 4v20H7z"/><path fill="#ce795b" d="M24 8v16h12z"/></symbol></svg>
+<script>
+const board = document.querySelector('#board')
+const $ = id => document.getElementById(id)
+const orders = [[7, 3, 4], [4, 7, 10]]
+const roles = ['싣는 곳', '도장 받는 곳', '받는 곳']
+const places = {
+  3: ['bell','종','flier-bell'], 4: ['tower','탑','watch-before'],
+  5: ['depot','우체국','box-closed'], 7: ['bridge','다리','river-bridge'],
+  10: ['house','집','house-before'], 12: ['ferry','나루','river-ferry']
+}
+const water = new Set([2])
+const cells = []
+let order, route, progress, carried, travelling, completed, timer, tracing
+function sprite(id) { return '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#c024-'+id+'" width="48" height="48"/></svg>' }
+function point(n) { return [n%5*20+10, Math.floor(n/5)*100/3+100/6] }
+for (let n=0;n<15;n++) {
+  const cell=document.createElement('button')
+  const place=places[n]
+  cell.className='cell'+(water.has(n)?' water':n%5===2?' bridge':'')
+  cell.type='button'
+  cell.setAttribute('aria-label', (Math.floor(n/5)+1)+'행 '+(n%5+1)+'열 '+(place?.[1] || (water.has(n)?'강물':'길')))
+  cell.dataset.n=n
+  if(place) cell.innerHTML=sprite(place[2])+'<span class="map-name" hidden>'+place[1]+'</span>'
+  cell.addEventListener('click', e=>{ if(e.detail===0) add(n) }) // keyboard and assistive activation
+  cells.push(cell)
+  board.append(cell)
+}
+board.insertAdjacentHTML('beforeend','<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="trail" fill="none" stroke="#9b4c33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg><div id="rider"><svg id="front" viewBox="0 0 48 48" aria-hidden="true"></svg><b id="parcel" hidden></b></div>')
+function showFront() {
+  const daughter=$('look').value==='daughter'
+  const layers=daughter?['courier-gold-idle','c017-hair-daughter','c017-heart-daughter']:['courier-teal-idle','c017-hair-son','c017-scarf-son']
+  $('front').innerHTML=layers.map(id=>'<use href="#'+id+'"/>').join('')
+}
+$('look').onchange=showFront
+showFront()
+function position(n) {
+  const [x,y]=point(n)
+  $('rider').style.left=x+'%'
+  $('rider').style.top=y+'%'
+}
+function draw() {
+  $('trail').setAttribute('points',route.map(n=>point(n).join(',')).join(' '))
+  $('undo').disabled=completed || travelling || route.length<2
+  $('send').disabled=completed || (!travelling && route.length<2)
+  $('reset').textContent=completed?'첫 의뢰 다시':'의뢰 처음부터'
+  $('send').textContent=travelling?'결과 바로 보기':'이 길로 배달'
+  $('another').hidden=!completed || order!==0
+  $('parcel').hidden=progress===0 || completed
+  $('parcel').textContent=progress===1?(order?'케이크':'편지'):'✓ 도장'
+  cells[4].querySelector('use').setAttribute('href',order || completed?'#c024-watch-after':'#c024-watch-before')
+  cells[10].querySelector('use').setAttribute('href',order && completed?'#c024-house-after':'#c024-house-before')
+  $('cargo').innerHTML=[order?'케이크 싣기':'편지 싣기','경유 도장','배달 완료'].map((s,i)=>'<span class="'+(progress>i?'done':'')+'">'+(progress>i?'✓ ':'· ')+s+'</span>').join('')
+}
+function begin(i) {
+  clearTimeout(timer)
+  order=i; completed=false
+  $('order').textContent=i?'두 번째 의뢰 · 탑에서 온 답장':'첫 번째 의뢰'
+  $('clues').innerHTML=orders[i].map((n,j)=>'<span>'+roles[j]+'<strong lang="en">'+places[n][0]+'</strong></span>').join('')
+  $('route-order').innerHTML=i?'답장에 작은 부탁이 적혀 있어요. <b lang="en">cake</b>를 집으로 배달해 주세요.':'편지를 싣고, 경유지에서 도장을 받아, 받는 곳까지 한 번에 배달해요.'
+  clearRoute()
+}
+function clearRoute() {
+  clearTimeout(timer)
+  travelling=false; tracing=false; progress=0; carried=0
+  route=[order===0?5:4]
+  position(route[0])
+  $('status').textContent='옆 칸을 이어서 누르거나 한 줄로 그리세요. 건너온 길도 다시 쓸 수 있어요.'
+  draw()
+}
+function adjacent(a,b) { return Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))===1 }
+function add(n) {
+  if (completed || travelling || route[route.length-1]===n) return
+  if (water.has(n) || !adjacent(route[route.length-1],n)) {
+    $('status').textContent='강물은 다리나 나루로 건너요. 마지막 점에서 옆 칸으로 이어요.'
+    return
+  }
+  position(route[0]); route.push(n)
+  $('status').textContent='길이 이어졌어요. 준비되면 배달을 출발시키세요.'
+  draw()
+}
+function cellAt(e) {
+  const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell')
+  if(b && board.contains(b)) add(Number(b.dataset.n))
+}
+board.onpointerdown=e=>{ if(!e.isPrimary || e.button!==0) return; tracing=true; board.setPointerCapture(e.pointerId); cellAt(e) }
+board.onpointermove=e=>{ if(e.isPrimary && tracing) cellAt(e) }
+board.onpointerup=board.onpointercancel=()=>{tracing=false}
+$('undo').onclick=()=>{route.pop(); position(route[0]); draw()}
+$('reset').onclick=()=>completed?begin(0):clearRoute()
+$('labels').onchange=e=>board.querySelectorAll('.map-name').forEach(n=>{n.hidden=!e.target.checked})
+$('another').onclick=()=>begin(1)
+let step
+function travel(instant=false) {
+  clearTimeout(timer)
+  while(step<route.length) {
+    const n=route[step++]
+    position(n)
+    if(n===orders[order][progress]) progress++
+    draw()
+    if(progress===3) {
+      travelling=false; completed=true
+      $('status').textContent=order?'케이크를 실은 수레가 집에 도착했어요. 왕복 배달 완료!':'도장 찍힌 편지가 탑에 도착했어요. 받는 사람이 답장을 맡겼어요.'
+      draw(); return
+    }
+    if(!instant && step<route.length) {timer=setTimeout(()=>travel(),245);return}
+  }
+  travelling=false
+  carried=progress
+  route=[route[route.length-1]]
+  $('status').textContent=['빈 가방으로 도착했어요. 짐을 싣는 곳을 길에 넣어 보세요.','짐은 실었어요. 싣고 난 뒤 경유 도장을 받을 길이 필요해요.','도장까지 받았어요. 마지막 배달지를 길에 이어 보세요.'][progress]
+  draw()
+}
+$('send').onclick=()=>{
+  if(travelling) {travel(true);return}
+  step=0; progress=carried; travelling=true
+  travel(matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+// A road trial checks the arrangement as a whole; either middle column can hold the cake.
+const hold = $('hold')
+const parcels = {cake:'케이크', towel:'수건', pillow:'베개'}
+const initialLoad = ['pillow',null,'towel',null,'cake',null,null,'pillow']
+let load, selected, pressed
+const bins = initialLoad.map((_,i)=>{
+  const bin=document.createElement('button')
+  bin.type='button'
+  bin.className='bin'
+  bin.dataset.slot=i
+  bin.addEventListener('click',e=>{ if(e.detail===0) chooseSlot(i) })
+  hold.append(bin)
+  return bin
+})
+function showLoad() {
+  bins.forEach((bin,i)=>{
+    const piece=load[i]
+    const name=parcels[piece] || '빈칸'
+    bin.innerHTML=piece?'<span aria-hidden="true" class="parcel-icon piece-'+piece+'"></span>'+name:name
+    bin.setAttribute('aria-label',(i<4?'위층 ':'아래층 ')+(i%4+1)+'번째 칸 · '+name)
+    bin.setAttribute('aria-pressed',String(selected===i))
+  })
+}
+function resetLoad() {
+  load=initialLoad.slice()
+  selected=null
+  pressed=null
+  delete hold.dataset.jolt
+  $('load-result').textContent='짐을 다 실으면 수레를 출발시키세요.'
+  showLoad()
+}
+function moveLoad(from,to) {
+  const piece=load[from]
+  load[from]=load[to]
+  load[to]=piece
+  selected=null
+  delete hold.dataset.jolt
+  $('load-result').textContent=parcels[piece]+' 자리를 옮겼어요.'
+  showLoad()
+}
+function chooseSlot(i) {
+  if(selected!==null && selected!==i) {moveLoad(selected,i);return}
+  selected=selected===i || !load[i]?null:i
+  $('load-result').textContent=selected===null?'옮길 짐을 고르세요.':parcels[load[i]]+'를 어디에 놓을까요?'
+  showLoad()
+}
+function slotAt(e) {
+  const bin=document.elementFromPoint(e.clientX,e.clientY)?.closest('.bin')
+  return bin && hold.contains(bin)?Number(bin.dataset.slot):null
+}
+hold.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0) return
+  pressed=slotAt(e)
+  if(pressed!==null) hold.setPointerCapture(e.pointerId)
+}
+hold.onpointerup=e=>{
+  if(!e.isPrimary || pressed===null) return
+  const from=pressed, to=slotAt(e)
+  pressed=null
+  if(to===null) return
+  if(to!==from && load[from]) moveLoad(from,to)
+  else if(to===from) chooseSlot(to)
+}
+hold.onpointercancel=()=>{pressed=null}
+$('road-test').onclick=()=>{
+  const cake=load.indexOf('cake'), col=cake%4
+  const softBase=cake<4 && load[cake+4]==='towel'
+  const snug=col>0 && col<3 && load[cake-1]==='pillow' && load[cake+1]==='pillow'
+  selected=null
+  showLoad()
+  hold.dataset.jolt=softBase?(snug?'safe':'slide'):'bump'
+  $('load-result').textContent=softBase && snug?'케이크가 기울지 않고 집까지 왔어요. 촛불을 켜고 잔치를 시작해요!':
+    (softBase?'턱을 넘을 때 수건이 접시를 받쳤어요.':'턱을 넘자 수건이 받쳐 주지 못해 접시가 덜컹했어요.')+' '+
+    (snug?'모퉁이에서는 양옆 베개가 케이크를 잡아 주었어요.':'모퉁이에서 케이크가 베개 없는 쪽으로 밀렸어요.')
+}
+$('load-reset').onclick=resetLoad
+resetLoad()
+const strips=['the dog','follows','the cat']
+const animal={0:'개',2:'고양이'}
+let dispatch=[], homeward=false
+function drawTelegram() {
+  for (const [id, group] of [['wire-pool',[0,1,2].filter(n=>!dispatch.includes(n))],['wire-line',dispatch]]) {
+    const line=$(id)
+    line.replaceChildren()
+    group.forEach(n=>{
+      const word=document.createElement('button')
+      word.type='button'; word.lang='en'; word.textContent=strips[n]
+      word.onclick=()=>{
+        dispatch=id==='wire-pool'?[...dispatch,n]:dispatch.filter(other=>other!==n)
+        $('wire-result').textContent=''; $('wire-stage').replaceChildren()
+        drawTelegram()
+      }
+      line.append(word)
+    })
+    if(id==='wire-line' && !group.length) line.textContent='여기에 전보가 이어져요.'
+  }
+  $('wire-send').disabled=dispatch.length!==3
+  $('wire-turn').disabled=dispatch.length!==3
+  $('wire-next').hidden=true
+  $('wire-order').textContent=homeward?'돌아오는 길은 개가 잘 알아요. 이번에는 개가 앞장서서 둘 다 집으로 돌아오게 전보를 고쳐 주세요.':'안개가 낀 다리예요. 길을 아는 고양이가 앞장서고 겁이 난 개가 그 뒤로 따라오게 전보를 지어 주세요.'
+}
+function clearAir() {
+  $('wire-stage').replaceChildren()
+  $('wire-result').textContent=''
+  drawTelegram()
+}
+$('wire-turn').onclick=()=>{dispatch.reverse();clearAir()}
+$('wire-reset').onclick=()=>{dispatch=[];homeward=false;clearAir()}
+$('wire-next').onclick=()=>{homeward=true;clearAir()}
+$('wire-send').onclick=()=>{
+  const scene=$('wire-stage')
+  scene.replaceChildren()
+  if(dispatch[1]!==1){
+    $('wire-result').textContent='전보국에서 되물었어요. 누가 누구를 따라가는지 말할 수 있게 follows를 두 동물 사이에 넣어 주세요.'
+    return
+  }
+  const [follower,,leader]=dispatch
+  for(const label of ['먼저 건너는 '+animal[leader], '그 뒤를 따르는 '+animal[follower]]){
+    const actor=document.createElement('span')
+    actor.textContent=label;scene.append(actor)
+  }
+  const arrived=leader===(homeward?0:2)
+  $('wire-result').textContent=arrived?(homeward?'이번에는 개가 앞장서서 둘 다 집으로 돌아왔어요.':'고양이의 발자국을 따라 개도 다리를 건넜어요. 돌아오는 길 안내가 도착했어요.'):(animal[leader]+'가 앞장섰다가 길을 몰라 멈췄어요. 전보는 그대로 있으니 안내할 동물을 바꿔 보세요.')
+  $('wire-next').hidden=!arrived || homeward
+}
+drawTelegram()
+begin(0)
+</script>
+</html>
