@@ -2906,6 +2906,74 @@ const toMap = async (page) => { await page.click('[data-act=today]'); await page
   ok('C027 B7: the dedicated scene plays the one-shot GM track when ready and keeps the existing loop if late or unreadable',
     Object.values(audioChecks).every(Boolean), JSON.stringify(audioChecks));
 
+  // C-028: the prototype is launched through its own playground action.
+  {
+    const oneCtx = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+    const onePage = await open(oneCtx, 'sound=off&seed=1');
+    const initialStorage = await onePage.evaluate(() => JSON.stringify(localStorage));
+    await onePage.click('[data-act=parent]');
+    await onePage.click('[data-act=dev]');
+    await onePage.click('[data-act=dev-mission-prototype]');
+    const guide = await onePage.locator('.oneshot-guide').innerText();
+    await onePage.getByRole('button', {name: '여기를 눌러요'}).click();
+    await onePage.waitForSelector('.oneshot-board');
+    const firstOrder = await onePage.locator('.oneshot-order li span').allTextContents();
+    const enoughRoom = [];
+    for (const [width, height] of [[1024, 768], [768, 1024]]) {
+      await onePage.setViewportSize({ width, height });
+      enoughRoom.push(await onePage.evaluate(() => {
+        const board = document.querySelector('.oneshot-board').getBoundingClientRect();
+        const controls = document.querySelector('.oneshot-actions').getBoundingClientRect();
+        return board.width >= 320 && board.bottom < controls.top && controls.bottom <= innerHeight;
+      }));
+    }
+    ok('C028 B1: playground starts with a guided click and shows the English-only ticket and controls in both viewports',
+      guide.includes('옆 칸을 눌러') && isDeepStrictEqual(firstOrder, ['bridge', 'tree']) && enoughRoom.every(Boolean) &&
+      await onePage.locator('.oneshot-order rt').count() === 0 && await onePage.locator('.oneshot-site use[href="#bridge"]').count() === 1);
+
+    const cells = '#gamebox .oneshot-board [data-cell]';
+    const step = cell => onePage.click(`${cells}[data-cell="${cell}"]`);
+    const route = async path => { for (const cell of path) await step(cell); };
+    const submit = () => onePage.click('.oneshot [data-send]');
+    const track = onePage.locator('.oneshot-track polyline');
+    await step(13);
+    const beforeRepeat = await track.getAttribute('points');
+    await step(12);
+    const repeated = (await track.getAttribute('points')) === beforeRepeat && (await onePage.textContent('.oneshot-status')).includes('이미 지난 칸');
+    await route([14, 15, 11, 7, 3]);
+    await submit();
+    const retained = await onePage.textContent('.oneshot-status');
+    const firstFailureHasNoGloss = await onePage.locator('.oneshot-order rt').count() === 0;
+    await submit();
+    const glosses = await onePage.locator('.oneshot-order rt').allTextContents();
+    const noShadow = await track.evaluate(node => getComputedStyle(node).filter === 'none');
+    ok('C028 B2: no revisit or line shadow; a shortcut fails and the second submission shows word hints while keeping the route',
+      repeated && retained.includes('순서대로') && firstFailureHasNoGloss && isDeepStrictEqual(glosses, ['다리', '나무']) &&
+      noShadow && (await track.getAttribute('points')).split(' ').length === 7);
+
+    for (let i = 0; i < 6; i++) await onePage.click('.oneshot [data-undo]');
+    const drag = async path => {
+      const boxes = await Promise.all(path.map(cell => onePage.locator(`${cells}[data-cell="${cell}"]`).boundingBox()));
+      await onePage.mouse.move(boxes[0].x + boxes[0].width / 2, boxes[0].y + boxes[0].height / 2);
+      await onePage.mouse.down();
+      for (const box of boxes.slice(1)) await onePage.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {steps: 5});
+      await onePage.mouse.up();
+    };
+    await drag([12, 8, 4, 0, 1, 2, 6, 7, 3]);
+    await submit();
+    const firstDelivered = (await onePage.textContent('.oneshot-status')).includes('편지가 도착');
+    await submit();
+    const secondOrder = await onePage.locator('.oneshot-order li span').allTextContents();
+    await route([14, 13, 12, 8, 9, 5, 4, 0]);
+    await submit();
+    await submit();
+    ok('C028 B3: drag and clicks finish both letters with no playground, learning, or stamp writes',
+      firstDelivered && isDeepStrictEqual(secondOrder, ['castle', 'post office']) &&
+      (await onePage.locator('#app h1').textContent()) === '편지 두 통 배달 완료!' &&
+      (await onePage.evaluate(() => JSON.stringify(localStorage))) === initialStorage);
+    await oneCtx.close();
+  }
+
   ok('no uncaught page errors / console errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await browser.close(); server.kill();
   const fails = results.filter((r) => r[0] === 'FAIL').length;
