@@ -38,7 +38,7 @@ function packingLine([item, relation, target], hints) {
 }
 
 // Delegate to the board so drawing and dragging survive edits to its cells.
-function trackPointer(board, handlers) {
+export function trackPointer(board, handlers) {
   let active = null;
   const cellAt = (ev) => {
     const cell = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-cell]');

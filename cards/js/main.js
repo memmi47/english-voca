@@ -3,6 +3,8 @@ import { Run, newState, gradeOf, gradeCounts, mulberry32, shuffle, isSight, CFG,
 import { Sound } from './sound.js';
 import { GAME_NAMES, GAME_TYPES, gamePlan, choosePlayhouse, mountGame } from './games.js';
 import { MISSION_NAMES, missionCardIds, prepareMission } from './missions.js';
+import { prototypeOrders, PROTOTYPE_PLACES } from './mission_prototype.js';
+import { mountMissionPrototype, PROTOTYPE_TITLE } from './mission_prototype_view.js';
 import { HANG, hangmanPick, spellable, buildCrossword, mountHangman, mountCrossword } from './wordgames.js';
 import { ensureMap, batState, dueCount, overdueCount, settleRun, chooseBag, takeBag, Lightning, settleLightning, ITEMS, LIGHTNING_MIN, TRIAGE, triagePlan, triageScope, setHardness, buyItem, nextPrice, walletStars } from './map.js';
 import { indexWorlds, worldView, atlasView, currentWorld, nodeRun, finaleRun, settleWorld, enterWorld, stampGame, goldStamp, finishCastle, finishFinale, FINAL, worldWords, worldOpen, reach, setLeftOutKinds, startTile, sortView, sortPage } from './world.js';
@@ -1884,6 +1886,8 @@ function devScreen(msg = '') {
   <p class="center mut">아이들 기록과 따로 이 기기에만 저장되고, Mac 서버로 보내지 않아요.</p><p class="msg small center" id="devmsg">${esc(msg)}</p>
   <h2>미니게임 (단계 바로 고르기)</h2>${gamesTable(GAME_TYPES, 'dev-game')}
   <h2>영어 배달 미션</h2>${gamesTable(Object.keys(MISSION_NAMES), 'dev-mission')}
+  <h2>영어 배달 시안</h2>
+  <p><button class="sec" data-act="dev-mission-prototype">${PROTOTYPE_TITLE} · 1단계</button></p>
   <h2>성 마지막 관문</h2>
   <p class="row">세계 <select id="dev-world">${worlds}</select> 그림 <select id="dev-style"><option value="B">B 흔들다리</option><option value="A">A 박쥐</option><option value="C">C 풍선</option></select> <button class="sec" data-act="dev-hang">행맨</button></p>
   <p class="row">대륙 <select id="dev-cont">${conts}</select> <button class="sec" data-act="dev-cross">십자말풀이</button></p>
@@ -1914,6 +1918,23 @@ async function devGame(type, level) {
     pic: (i, px) => spr(pics[i % pics.length], px), status: text('#gstatus'), hint: text('#ghint'),
     win: () => { if (G.game !== g) return; g.api.stop(); G.sound.sfxPlay('stamp'); devDone('이겼어요!', again); },
     fail: () => { if (G.game !== g) return; g.api.stop(); G.sound.sfxPlay('miss'); devDone('졌어요', again); } });
+}
+function devMissionPrototype() {
+  clearPresentation(); G.view = 'game'; band(false); hideBanner(); G.sound.scene('play');
+  devShell(PROTOTYPE_TITLE, '놀이터 시안', 'dev');
+  // Fixture isolated from both children and the saved playground world record.
+  const met = Object.fromEntries(Object.values(PROTOTYPE_PLACES).map(place => [place.id, true]));
+  const seed = Number(qs.get('seed')) || Date.now() % 1e9;
+  const g = (G.game = { api: null });
+  g.api = mountMissionPrototype({
+    root: $('#gamebox'), orders: prototypeOrders(met, mulberry32(seed)), art: missionArt, courier,
+    sfx: (name) => G.sound.sfxPlay(name),
+    win: () => {
+      if (G.game !== g) return;
+      g.api.stop();
+      devDone('편지 두 통 배달 완료!', 'data-act="dev-mission-prototype"');
+    },
+  });
 }
 async function devFinal(kind, id, style) {
   await G.sound.unlock(); clearPresentation(); G.view = 'final'; band(false); hideBanner(); G.sound.scene('castle');
@@ -2125,6 +2146,7 @@ async function onClick(e) {
     case 'pin': return pinKey(b.dataset.k);
     case 'pin-change': G.pin = { mode: 'new', typed: '' }; return paintPin('새 암호를 정해요.');
     case 'dev': return devScreen();
+    case 'dev-mission-prototype': return devMissionPrototype();
     case 'dev-game': return devGame(b.dataset.type, Number(b.dataset.level));
     case 'dev-mission': return devGame(b.dataset.type, Number(b.dataset.level));
     case 'dev-hang': case 'dev-cross': { const kind = b.dataset.act.slice(4); const id = b.dataset.id || (kind === 'hang' ? $('#dev-world').value : $('#dev-cont').value); return devFinal(kind, id, b.dataset.style || ($('#dev-style') ? $('#dev-style').value : 'B')); }
