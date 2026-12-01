@@ -9,6 +9,9 @@ const ORDINARY_GAMES = { memory: '그림 짝 맞추기', mail: '우체통에 편
   updown: '몇 번지일까', simon: '우체통 노래', quick: '빨리 뽑기', order: '1부터 차례로' };
 export const GAME_TYPES = Object.keys(ORDINARY_GAMES);
 export const GAME_NAMES = { ...ORDINARY_GAMES, ...MISSION_NAMES };
+// Missions that may be placed in playhouses. User 2026-12-01: the water route (river) was hard to understand at once and
+// not fun, so it is out of the playhouses; its slots keep their ordinary game. Its code stays for a redesign (C-026).
+export const MISSIONS_ON = { packing: true, river: false };
 // The first worlds of the first continent bring the games in, two at a time (each starts at level 1 there).
 export const DEBUT = [['memory', 'mail'], ['whack', 'shell'], ['updown', 'simon'], ['quick', 'order']];
 
@@ -56,7 +59,7 @@ export function gamePlan(ix) {
     if (nodes.length >= 2 && wi >= DEBUT.length && (wi % 2 === 0 || wi === 9 || wi === 23)) {
       const type = missionTypes[missions % missionTypes.length];
       const node = nodes[Math.floor(missions / missionTypes.length) % 2];
-      out[w.id][node.id].mission = { type, base: missions < missionTypes.length ? 1 : base };
+      if (MISSIONS_ON[type]) out[w.id][node.id].mission = { type, base: missions < missionTypes.length ? 1 : base };
       missions++;
     }
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) pairs[pk(picks[i], picks[j])] = (pairs[pk(picks[i], picks[j])] || 0) + 1;

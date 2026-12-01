@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indexWorlds } from '../cards/js/world.js';
-import { gamePlan, GAME_NAMES, GAME_TYPES, choosePlayhouse } from '../cards/js/games.js';
+import { gamePlan, GAME_NAMES, GAME_TYPES, MISSIONS_ON, choosePlayhouse } from '../cards/js/games.js';
 import {
   MISSION_LEVELS, missionCardIds, missionWord, packingResult, routeStep, riverResult, prepareMission,
 } from '../cards/js/missions.js';
@@ -70,18 +70,21 @@ test('C026 M7: all five levels can get a packing order from the ordinary learnin
   }
 });
 
-test('C026 M5: 15 mission sites alternate by type and retain all eight original games as distinct fallbacks', () => {
+test('C026 M5: the 15 mission sites keep their order; only the missions switched on (MISSIONS_ON) are placed, the rest keep their ordinary game', () => {
   const world = indexWorlds(read('worlds.json'));
   const plan = gamePlan(world);
   const byWorld = world.worlds.map((w) => Object.values(plan[w.id]));
   const total = byWorld.flat();
   const missions = total.filter((e) => e.mission);
   assert.equal(total.length, 60);
-  assert.equal(missions.length / total.length, .25);
+  // User 2026-12-01: the water route is out of the playhouses. The cake packing keeps its 8 sites; the 7 river sites keep their game.
+  assert.deepEqual(MISSIONS_ON, { packing: true, river: false });
+  assert.equal(missions.length, 8);
+  assert.ok(missions.every((e) => e.mission.type === 'packing'));
   assert.equal(world.worlds[byWorld.findIndex((rows) => rows.some((row) => row.mission))].id, 'p1-05');
-  assert.ok(missions.every((e, i) => i === 0 || e.mission.type !== missions[i - 1].mission.type));
   assert.ok(byWorld.every((rows) => rows.filter((e) => e.mission).length <= 1));
-  assert.deepEqual(missions.slice(0, 2).map((e) => [e.mission.type, e.mission.base]), [['packing', 1], ['river', 1]]);
+  assert.deepEqual(missions.slice(0, 1).map((e) => [e.mission.type, e.mission.base]), [['packing', 1]]);
+  assert.equal(byWorld.findIndex((rows) => rows.some((row) => row.mission?.type === 'river')), -1);
   assert.deepEqual([...new Set(total.map((e) => e.type))].sort(), [...GAME_TYPES].sort());
   assert.deepEqual([...new Set(total.filter((e) => !e.mission).map((e) => e.type))].sort(), [...GAME_TYPES].sort());
   assert.equal(Object.keys(GAME_NAMES).length, 10);
